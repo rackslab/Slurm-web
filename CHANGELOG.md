@@ -60,6 +60,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Add charts of CPU, memory, GPU and GPU memory usage over job lifetime in
     job details page, for the selected run of requeued jobs, when jobs metrics
     are available on the cluster (#288).
+  - Add fullscreen view of jobs metrics charts, like resources diagrams, with
+    navigation between CPU and GPU, usage and memory (#288).
 - pkgs:
   - Add dependency on _paramiko_ external library in _dev_ extra package.
   - Add dependency on three.js in frontend.
