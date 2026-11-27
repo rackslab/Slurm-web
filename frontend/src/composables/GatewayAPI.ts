@@ -25,6 +25,7 @@ import type {
 } from '@/composables/gateway/types/cluster'
 import type {
   JobMetrics,
+  JobMetricsDetail,
   JobMetricsQuery,
   MetricCacheResult,
   MetricJobState,
@@ -201,12 +202,21 @@ export function useGatewayAPI() {
     return await restAPI.post<JobControlResult>(`/agents/${cluster}/job/${job}/release`, {})
   }
 
-  /* Return job metrics of a run of requeued job (latest run by default). */
-  async function job_metrics(cluster: string, query: JobMetricsQuery): Promise<JobMetrics> {
+  /* Return job metrics of a run of requeued job (latest run by default), with optional
+   * detail per node or GPU and time range. */
+  async function job_metrics(
+    cluster: string,
+    query: JobMetricsQuery
+  ): Promise<JobMetrics | JobMetricsDetail> {
     const parameters = new URLSearchParams()
     if (query.run !== undefined) parameters.set('run', query.run.toString())
+    if (query.detail) parameters.set('detail', 'true')
+    if (query.start !== undefined) parameters.set('start', query.start.toString())
+    if (query.end !== undefined) parameters.set('end', query.end.toString())
     const suffix = parameters.size ? `?${parameters.toString()}` : ''
-    return await restAPI.get<JobMetrics>(`/agents/${cluster}/job/${query.job}/metrics${suffix}`)
+    return await restAPI.get<JobMetrics | JobMetricsDetail>(
+      `/agents/${cluster}/job/${query.job}/metrics${suffix}`
+    )
   }
 
   async function cache_stats(cluster: string): Promise<CacheStatistics> {
