@@ -11,6 +11,8 @@ import { init_plugins, getMockClusterDataPoller } from '../lib/common'
 import jobRunning from '../assets/job-running.json'
 import jobRequeued from '../assets/job-requeued.json'
 import jobHeld from '../assets/job-held.json'
+import jobPending from '../assets/job-pending.json'
+import JobMetricsCharts from '@/components/job/JobMetricsCharts.vue'
 import type { RouterMock } from 'vue-router-mock'
 import JobFieldRaw from '@/components/job/JobFieldRaw.vue'
 import type { SlurmJobDetail } from '@/composables/gateway/slurm/types'
@@ -32,7 +34,7 @@ describe('JobView.vue', () => {
         permissions: { roles: [], actions: [] },
         racksdb: true,
         infrastructure: 'foo',
-        metrics: { builtin: true, jobs: false },
+        metrics: { builtin: true, jobs: true },
         cache: true,
         slurmdbd: {
           jobs_max_hours: 168
@@ -268,5 +270,74 @@ describe('JobView.vue', () => {
     expect(wrapper.get('#job-state-reason').text()).toBe('JobHeldAdmin')
     expect(wrapper.find('#job-release-button').exists()).toBe(true)
     expect(wrapper.find('#job-hold-button').exists()).toBe(false)
+  })
+  test('display job metrics charts for started job', () => {
+    mockClusterDataPoller.data.value = jobRunning
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: { cluster: 'foo', id: 1234 },
+      global: { stubs: { JobMetricsCharts: true } }
+    })
+    const charts = wrapper.findComponent(JobMetricsCharts)
+    expect(charts.exists()).toBe(true)
+    expect(charts.props('cluster')).toBe('foo')
+    expect(charts.props('id')).toBe(1234)
+  })
+  test('display job metrics charts of previous run selected in URL', () => {
+    // Latest run of requeued job is pending, previous run is finished.
+    mockClusterDataPoller.data.value = jobRequeued as unknown as SlurmJobDetail
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: { cluster: 'foo', id: 1234, run: 1 },
+      global: { stubs: { JobMetricsCharts: true } }
+    })
+    const charts = wrapper.findComponent(JobMetricsCharts)
+    expect(charts.exists()).toBe(true)
+    expect(charts.props('job')).toEqual(jobRequeued.previous_runs[0])
+    expect(charts.props('run')).toBe(1)
+  })
+  test('hide job metrics charts of pending latest run of requeued job', () => {
+    mockClusterDataPoller.data.value = jobRequeued as unknown as SlurmJobDetail
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: { cluster: 'foo', id: 1234 },
+      global: { stubs: { JobMetricsCharts: true } }
+    })
+    expect(wrapper.findComponent(JobMetricsCharts).exists()).toBe(false)
+  })
+  test('display job metrics charts of latest run of requeued job without run', () => {
+    mockClusterDataPoller.data.value = {
+      ...jobRunning,
+      previous_runs: jobRequeued.previous_runs
+    } as unknown as SlurmJobDetail
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: { cluster: 'foo', id: 1234, run: 2 },
+      global: { stubs: { JobMetricsCharts: true } }
+    })
+    const charts = wrapper.findComponent(JobMetricsCharts)
+    expect(charts.props('job').job_id).toBe(jobRunning.job_id)
+    expect(charts.props('job').time).toEqual(jobRunning.time)
+    // Latest run is not given to follow the latest run when job is requeued again.
+    expect(charts.props('run')).toBeUndefined()
+  })
+  test('hide job metrics charts for pending job', () => {
+    mockClusterDataPoller.data.value = jobPending
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: { cluster: 'foo', id: 1234 },
+      global: { stubs: { JobMetricsCharts: true } }
+    })
+    expect(wrapper.findComponent(JobMetricsCharts).exists()).toBe(false)
+  })
+  test('hide job metrics charts without job metrics on cluster', () => {
+    useRuntimeStore().availableClusters[0].metrics.jobs = false
+    mockClusterDataPoller.data.value = jobRunning
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: { cluster: 'foo', id: 1234 },
+      global: { stubs: { JobMetricsCharts: true } }
+    })
+    expect(wrapper.findComponent(JobMetricsCharts).exists()).toBe(false)
   })
 })
