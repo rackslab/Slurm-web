@@ -38,6 +38,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   statistics requests to agents (#272).
 - gateway: Add `/api/agents/<cluster>/job/<id>/{cancel,hold,release}`
   endpoints to proxy job control requests to agents (#282).
+- gateway: Add `/api/agents/<cluster>/job/<id>/metrics` endpoint to proxy jobs
+  metrics requests to agents (#288).
 - front:
   - Support `jobs-coord-view` and `jobs-past-coord-view` permissions in jobs
     menu, scope toggles and node jobs (#260).
@@ -128,6 +130,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Report `metrics` in `/info` endpoint as an object with `builtin` boolean
     for metrics built into Slurm-web and `jobs` boolean for availability of
     jobs metrics (#288).
+- gateway: Report `metrics` in clusters list as an object with `builtin` and
+  `jobs` booleans (#288).
 
 ### Fixed
 - front:

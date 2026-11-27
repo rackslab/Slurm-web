@@ -99,7 +99,10 @@ async def get_cluster(agent):
             "name": agent.cluster,
             "racksdb": agent.racksdb.enabled,
             "infrastructure": agent.racksdb.infrastructure,
-            "metrics": agent.metrics,
+            "metrics": {
+                "builtin": agent.metrics.builtin,
+                "jobs": agent.metrics.jobs,
+            },
             "cache": agent.cache,
             "slurmdbd": {
                 "jobs_max_hours": agent.slurmdbd.jobs_max_hours,
@@ -279,6 +282,12 @@ def job_hold(cluster: str, job: int):
 @validate_cluster
 def job_release(cluster: str, job: int):
     return proxy_agent(cluster, f"job/{job}/release", request.token)
+
+
+@check_jwt
+@validate_cluster
+def job_metrics(cluster: str, job: int):
+    return proxy_agent(cluster, f"job/{job}/metrics", request.token)
 
 
 @check_jwt

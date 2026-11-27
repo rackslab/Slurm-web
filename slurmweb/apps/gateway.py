@@ -50,6 +50,10 @@ SlurmwebAgentSlurmdbdSettings = collections.namedtuple(
     "SlurmwebAgentSlurmdbdSettings", ["jobs_max_hours"]
 )
 
+SlurmwebAgentMetricsSettings = collections.namedtuple(
+    "SlurmwebAgentMetricsSettings", ["builtin", "jobs"]
+)
+
 
 class SlurmwebAgent:
     def __init__(
@@ -57,7 +61,7 @@ class SlurmwebAgent:
         version: str,
         cluster: str,
         racksdb: SlurmwebAgentRacksDBSettings,
-        metrics: bool,
+        metrics: SlurmwebAgentMetricsSettings,
         cache: bool,
         slurmdbd: SlurmwebAgentSlurmdbdSettings,
         url: str,
@@ -77,12 +81,14 @@ class SlurmwebAgent:
                 data["version"],
                 data["cluster"],
                 SlurmwebAgentRacksDBSettings(**data["racksdb"]),
-                data["metrics"],
+                SlurmwebAgentMetricsSettings(
+                    builtin=data["metrics"]["builtin"], jobs=data["metrics"]["jobs"]
+                ),
                 data["cache"],
                 SlurmwebAgentSlurmdbdSettings(**data["slurmdbd"]),
                 url,
             )
-        except KeyError as err:
+        except (KeyError, TypeError) as err:
             raise SlurmwebAgentError(
                 "Unable to parse cluster info fields from agent"
             ) from err
@@ -138,6 +144,9 @@ class SlurmwebAppGateway(SlurmwebWebApp, RFLTokenizedWebApp):
         ),
         SlurmwebAppRoute("/api/agents/<cluster>/jobs", views.jobs),
         SlurmwebAppRoute("/api/agents/<cluster>/jobs/past", views.jobs_past),
+        SlurmwebAppRoute(
+            "/api/agents/<cluster>/job/<int:job>/metrics", views.job_metrics
+        ),
         SlurmwebAppRoute("/api/agents/<cluster>/job/<int:job>", views.job),
         SlurmwebAppRoute(
             "/api/agents/<cluster>/job/<int:job>/cancel",
