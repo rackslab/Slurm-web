@@ -1,7 +1,10 @@
 {
   "cache": true,
   "cluster": "nova",
-  "metrics": true,
+  "metrics": {
+    "builtin": true,
+    "jobs": true
+  },
   "racksdb": {
     "enabled": true,
     "infrastructure": "nova",

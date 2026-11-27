@@ -2,7 +2,10 @@
   {
     "cache": true,
     "infrastructure": "nova",
-    "metrics": true,
+    "metrics": {
+      "builtin": true,
+      "jobs": true
+    },
     "name": "nova",
     "permissions": {
       "actions": [
@@ -30,7 +33,10 @@
   {
     "cache": true,
     "infrastructure": "vortex",
-    "metrics": false,
+    "metrics": {
+      "builtin": false,
+      "jobs": false
+    },
     "name": "vortex",
     "permissions": {
       "actions": [
@@ -58,7 +64,10 @@
   {
     "cache": true,
     "infrastructure": "quark",
-    "metrics": false,
+    "metrics": {
+      "builtin": false,
+      "jobs": false
+    },
     "name": "quark",
     "permissions": {
       "actions": [
@@ -86,7 +95,10 @@
   {
     "cache": true,
     "infrastructure": "zenith",
-    "metrics": true,
+    "metrics": {
+      "builtin": true,
+      "jobs": true
+    },
     "name": "zenith",
     "permissions": {
       "actions": [
@@ -114,7 +126,10 @@
   {
     "cache": true,
     "infrastructure": "titan",
-    "metrics": true,
+    "metrics": {
+      "builtin": true,
+      "jobs": false
+    },
     "name": "titan",
     "permissions": {
       "actions": [
