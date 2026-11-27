@@ -15,6 +15,7 @@ import { useJobMetricLine } from '@/composables/charts/JobMetricLine'
 import type {
   JobMetricRange,
   JobMetricSeries,
+  JobMetricTimeAxis,
   JobMetricUnit
 } from '@/composables/charts/JobMetricLine'
 
@@ -30,8 +31,13 @@ const props = withDefaults(
     fullscreenRoute?: RouteLocationRaw
     /* True when the chart is displayed in fullscreen view */
     fullscreen?: boolean
+    /* Origin of relative times in timestamp (milliseconds), start of the range
+     * by default. */
+    origin?: number
+    /* True to display times relative to origin on x-axis */
+    relative?: boolean
   }>(),
-  { fullscreenRoute: undefined, fullscreen: false }
+  { fullscreenRoute: undefined, fullscreen: false, origin: undefined, relative: false }
 )
 
 const router = useRouter()
@@ -50,7 +56,14 @@ function openFullscreen() {
   if (props.fullscreenRoute) router.push(props.fullscreenRoute)
 }
 
-useJobMetricLine(chartCanvas, props.unit, toRef(props, 'series'), toRef(props, 'range'))
+const axis = computed(
+  (): JobMetricTimeAxis => ({
+    origin: props.origin ?? props.range.min,
+    relative: props.relative
+  })
+)
+
+useJobMetricLine(chartCanvas, props.unit, toRef(props, 'series'), toRef(props, 'range'), axis)
 </script>
 
 <template>
