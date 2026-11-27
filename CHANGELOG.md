@@ -57,6 +57,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Add buttons in job page to cancel active jobs, hold pending jobs and
     release held jobs, after confirmation, depending on `jobs-cancel` and
     `jobs-hold` permissions (#282).
+  - Add charts of CPU, memory, GPU and GPU memory usage over job lifetime in
+    job details page, for the selected run of requeued jobs, when jobs metrics
+    are available on the cluster (#288).
 - pkgs:
   - Add dependency on _paramiko_ external library in _dev_ extra package.
   - Add dependency on three.js in frontend.

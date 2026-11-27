@@ -24,6 +24,8 @@ import JobFieldExitCode from '@/components/job/JobFieldExitCode.vue'
 import JobResources from '@/components/job/JobResources.vue'
 import JobRunSelector from '@/components/job/JobRunSelector.vue'
 import JobControlButtons from '@/components/job/JobControlButtons.vue'
+import JobMetricsCharts from '@/components/job/JobMetricsCharts.vue'
+import { useRuntimeStore } from '@/stores/runtime'
 import type { SlurmJobDetail } from '@/composables/gateway/slurm/types'
 import { jobAllocatedGPU, jobRequestedGPU } from '@/composables/gateway/slurm/job'
 
@@ -31,6 +33,7 @@ const { cluster, id, run } = defineProps<{ cluster: string; id: number; run?: nu
 
 const route = useRoute()
 const router = useRouter()
+const runtimeStore = useRuntimeStore()
 
 const JobsFields = [
   'user',
@@ -94,6 +97,12 @@ const selectedRunIndex = computed({
 
 /* Job run currently displayed */
 const job = computed((): SlurmJobDetail | undefined => runs.value[selectedRunIndex.value])
+
+/* Run number (1-based) of the displayed run when it is not the latest run, so that
+ * jobs metrics follow the latest run when the job is requeued again. */
+const selectedRun = computed((): number | undefined =>
+  selectedRunIndex.value < runs.value.length - 1 ? selectedRunIndex.value + 1 : undefined
+)
 
 /* Slurm keeps the state reason in accounting after the job leaves the pending
  * state, it is relevant for pending jobs only. */
@@ -217,6 +226,15 @@ const jobFieldsContent = computed(
   }
 )
 
+/* Jobs metrics are displayed when enabled on the cluster and the displayed run of
+ * the job is started. */
+const showMetrics = computed((): boolean => {
+  const description = runtimeStore.getCluster(cluster)
+  if (!description?.metrics.jobs) return false
+  if (!job.value?.time.start) return false
+  return job.value.time.start * 1000 <= Date.now()
+})
+
 /* highlight this field for some time */
 function highlightField(field: JobField) {
   displayTags.value[field].highlight = true
@@ -330,6 +348,13 @@ onMounted(() => {
           </div>
         </div>
       </div>
+      <JobMetricsCharts
+        v-if="showMetrics"
+        :cluster="cluster"
+        :id="id"
+        :job="job"
+        :run="selectedRun"
+      />
     </div>
   </ClusterMainLayout>
 </template>
