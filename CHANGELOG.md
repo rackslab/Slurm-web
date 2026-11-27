@@ -127,6 +127,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Mention renamed authorization policy actions in upgrade guide.
   - Split metrics page in a section with an index page and a built-in metrics
     page (#288).
+  - Add jobs metrics page with CEEMS exporter integration (#288).
 - agent:
   - Return JSON error responses for HTTP/400 Bad Request errors.
   - Report state of active jobs from slurmctld in job endpoint, instead of

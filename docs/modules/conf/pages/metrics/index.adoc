@@ -9,3 +9,7 @@ xref:metrics/builtin.adoc[Built-in metrics]:: Metrics of Slurm resources and job
 states and cache statistics, exported by Slurm-web agent and collected by
 Prometheus, to display charts with historical values in dashboard and cache
 statistics pages.
+
+xref:metrics/jobs.adoc[Jobs metrics]:: Metrics of resources usage by individual
+jobs (CPU, memory, GPU and GPU memory), collected by third-party exporters on
+compute nodes, to display charts in job details page.
