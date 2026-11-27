@@ -4,8 +4,11 @@ import { mount } from '@vue/test-utils'
 import { useRuntimeStore } from '@/stores/runtime'
 import JobView from '@/views/JobView.vue'
 import JobBackButton from '@/components/job/JobBackButton.vue'
+import JobRunSelector from '@/components/job/JobRunSelector.vue'
+import JobStatusBadge from '@/components/job/JobStatusBadge.vue'
 import { init_plugins, getMockClusterDataPoller } from '../lib/common'
 import jobRunning from '../assets/job-running.json'
+import jobRequeued from '../assets/job-requeued.json'
 import type { RouterMock } from 'vue-router-mock'
 import JobFieldRaw from '@/components/job/JobFieldRaw.vue'
 import type { SlurmJobDetail } from '@/composables/gateway/slurm/types'
@@ -88,5 +91,95 @@ describe('JobView.vue', () => {
     // #user hash in route while group field is not highlighted.
     expect(wrapper.get('dl div#user').classes('bg-slurmweb-light')).toBe(true)
     expect(wrapper.get('dl div#group').classes('bg-slurmweb-light')).toBe(false)
+  })
+  test('run selector hidden without previous runs', () => {
+    mockClusterDataPoller.data.value = jobRunning
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: {
+        cluster: 'foo',
+        id: 1234
+      }
+    })
+    expect(wrapper.findComponent(JobRunSelector).exists()).toBe(false)
+  })
+  test('display latest run of requeued job by default', () => {
+    mockClusterDataPoller.data.value = jobRequeued as unknown as SlurmJobDetail
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: {
+        cluster: 'foo',
+        id: 1234
+      }
+    })
+    const selector = wrapper.getComponent(JobRunSelector)
+    expect(selector.get('#run-label').text()).toBe('Run 2 of 2')
+    expect(wrapper.get('dl div#nodes dd').text()).toBe(jobRequeued.nodes)
+    expect(wrapper.getComponent(JobStatusBadge).props('status')).toEqual(jobRequeued.state.current)
+  })
+  test('display previous run of requeued job selected in URL', () => {
+    mockClusterDataPoller.data.value = jobRequeued as unknown as SlurmJobDetail
+    mockClusterDataPoller.loaded.value = true
+    const previousRun = jobRequeued.previous_runs[0]!
+    const wrapper = mount(JobView, {
+      props: {
+        cluster: 'foo',
+        id: 1234,
+        run: 1
+      }
+    })
+    const selector = wrapper.getComponent(JobRunSelector)
+    expect(selector.get('#run-label').text()).toBe('Run 1 of 2')
+    expect(wrapper.get('dl div#nodes dd').text()).toBe(previousRun.nodes)
+    expect(wrapper.get('dl div#exit-code dd').text()).toContain(previousRun.exit_code.status[0])
+    expect(wrapper.getComponent(JobStatusBadge).props('status')).toEqual(['NODE_FAIL'])
+  })
+  test.each([5, 0, NaN])('display latest run of requeued job with invalid run %s', (run) => {
+    mockClusterDataPoller.data.value = jobRequeued as unknown as SlurmJobDetail
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: {
+        cluster: 'foo',
+        id: 1234,
+        run: run
+      }
+    })
+    expect(wrapper.getComponent(JobRunSelector).get('#run-label').text()).toBe('Run 2 of 2')
+    expect(wrapper.get('dl div#nodes dd').text()).toBe(jobRequeued.nodes)
+  })
+  test('select previous run of requeued job in URL', async () => {
+    mockClusterDataPoller.data.value = jobRequeued as unknown as SlurmJobDetail
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: {
+        cluster: 'foo',
+        id: 1234
+      }
+    })
+    await wrapper.getComponent(JobRunSelector).get('#run-previous').trigger('click')
+    expect(router.push).toHaveBeenCalledWith({
+      name: 'job',
+      params: { cluster: 'foo', id: 1234 },
+      query: { run: 1 },
+      hash: ''
+    })
+  })
+  test('select latest run of requeued job removes run from URL', async () => {
+    mockClusterDataPoller.data.value = jobRequeued as unknown as SlurmJobDetail
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: {
+        cluster: 'foo',
+        id: 1234,
+        run: 1
+      }
+    })
+    await wrapper.getComponent(JobRunSelector).get('#run-next').trigger('click')
+    expect(router.push).toHaveBeenCalledWith({
+      name: 'job',
+      params: { cluster: 'foo', id: 1234 },
+      query: {},
+      hash: ''
+    })
   })
 })
