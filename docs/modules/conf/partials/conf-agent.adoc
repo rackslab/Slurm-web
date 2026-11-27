@@ -1378,5 +1378,39 @@ compatible) is enabled.
 
 |-
 
+|jobs
+|bool
+|Enable metrics of resources usage by individual jobs, displayed in job
+details page. These metrics are exported by CEEMS exporter.
+
+CPU and memory usage metrics are computed with metrics of compute units
+exported by CEEMS exporter. GPU usage metrics are provided by CEEMS
+recording rules for GPU, they must be loaded in Prometheus to get these
+metrics.
+
+This parameter is used only when `enabled` is _yes_.
+
+
+
+
+
+*Default:* `False`
+
+|-
+
+|ceems_job
+|str
+|Name of Prometheus job which scrapes CEEMS exporter metrics.
+
+This parameter is used only when `jobs` is _yes_.
+
+
+
+
+
+*Default:* `ceems`
+
+|-
+
 
 |===
