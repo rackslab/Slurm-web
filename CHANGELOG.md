@@ -29,6 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     operations are logged with the user login. Errors reported by slurmctld
     in status of job cancel responses are detected (#282).
   - Invalidate cached job and jobs list after job control operations (#282).
+  - Query metrics of resources usage by individual jobs (CPU, memory, GPU and
+    GPU memory) exported by CEEMS in Prometheus, using CEEMS GPU recording
+    rules, and serve them on new `/job/<id>/metrics` endpoint with the same
+    permissions as job details, for the latest run of the job or the run of
+    requeued job selected with `run` query parameter (#288).
 - gateway: Add `/api/agents/<cluster>/diag` endpoint to proxy scheduling
   statistics requests to agents (#272).
 - gateway: Add `/api/agents/<cluster>/job/<id>/{cancel,hold,release}`
@@ -120,6 +125,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Report state of active jobs from slurmctld in job endpoint, instead of
     state recorded by slurmdbd which is not updated on some events such as
     job holds (#282).
+  - Report `metrics` in `/info` endpoint as an object with `builtin` boolean
+    for metrics built into Slurm-web and `jobs` boolean for availability of
+    jobs metrics (#288).
 
 ### Fixed
 - front:

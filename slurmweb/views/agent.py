@@ -6,6 +6,7 @@
 
 from typing import Any, Callable, Dict, Optional, Tuple
 import logging
+import time
 
 from flask import Response, current_app, jsonify, abort, request
 from rfl.web.tokens import rbac_action, check_jwt
@@ -42,7 +43,10 @@ def version():
 def info():
     data = {
         "cluster": current_app.settings.service.cluster,
-        "metrics": current_app.settings.metrics.enabled,
+        "metrics": {
+            "builtin": current_app.settings.metrics.enabled,
+            "jobs": current_app.job_metrics is not None,
+        },
         "cache": current_app.settings.cache.enabled,
         "racksdb": {
             "enabled": current_app.racksdb_active,
@@ -300,6 +304,55 @@ def job_hold(job: int):
 @check_jwt
 def job_release(job: int):
     return job_control(job, "release")
+
+
+@check_jwt
+def job_metrics(job: int):
+    if current_app.job_metrics is None:
+        error = "Jobs metrics are disabled, unable to query values"
+        logger.warning(error)
+        abort(501, error)
+
+    # Parse optional query parameter: run of requeued job.
+    run = request.args.get("run")
+    if run is not None:
+        try:
+            run = int(run)
+        except ValueError:
+            abort(400, f"Invalid run parameter {run}")
+
+    allowed = jobs_scope("user")
+    if allowed is None:
+        abort(403, "User is not allowed to view jobs")
+    job_data = slurmrest("job", job)
+    if not allowed(job_data):
+        abort(404, "Job not found")
+
+    # Select the run of requeued job given in run parameter, as the 1-based index of
+    # all runs sorted by submission time. The latest run is selected by default.
+    if run is not None:
+        runs = job_data.get("previous_runs", []) + [job_data]
+        if run < 1 or run > len(runs):
+            abort(404, f"Run {run} of job {job} not found")
+        job_data = runs[run - 1]
+
+    # Select time range of the job. Return an empty set of metrics if the job is not
+    # started yet. For running jobs, the end time is either 0 or the expected end
+    # time in the future, then the range ends now.
+    times = job_data.get("time") or {}
+    start = times.get("start") or 0
+    end = times.get("end") or 0
+    now = int(time.time())
+    if not start or start > now:
+        return jsonify({})
+    if not end or end > now:
+        end = now
+
+    try:
+        return jsonify(current_app.job_metrics.request(job, start, end))
+    except SlurmwebMetricsDBError as err:
+        logger.warning(str(err))
+        abort(500, str(err))
 
 
 @check_jwt
