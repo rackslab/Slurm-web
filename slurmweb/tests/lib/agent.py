@@ -71,6 +71,9 @@ jwt_key={{ slurmrestd_key }}
 {% if metrics %}
 [metrics]
 enabled=yes
+{% if jobs_metrics %}
+jobs=yes
+{% endif %}
 {% endif %}
 
 {% if cache %}
@@ -100,6 +103,7 @@ class TestAgentConfBase(unittest.TestCase):
         metrics=False,
         cache=False,
         policy_ini=None,
+        jobs_metrics=False,
     ):
         # Generate JWT signing key
         self.key = tempfile.NamedTemporaryFile(mode="w+")
@@ -141,6 +145,7 @@ class TestAgentConfBase(unittest.TestCase):
                 racksdb=racksdb,
                 metrics=metrics,
                 cache=cache,
+                jobs_metrics=jobs_metrics,
             )
         )
         self.conf.seek(0)
@@ -173,6 +178,7 @@ class TestAgentBase(TestSlurmrestdClient):
         metrics=False,
         cache=False,
         policy_ini=None,
+        jobs_metrics=False,
         racksdb_format_error=False,
         racksdb_schema_error=False,
         racksdb_import_error=False,
@@ -194,6 +200,7 @@ class TestAgentBase(TestSlurmrestdClient):
             metrics=metrics,
             cache=cache,
             policy_ini=policy_ini,
+            jobs_metrics=jobs_metrics,
         )
 
         if racksdb is not False:

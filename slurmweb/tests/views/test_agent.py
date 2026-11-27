@@ -56,7 +56,7 @@ class TestAgentViews(TestAgentBase):
         self.assertIn("infrastructure", response.json["racksdb"])
         self.assertEqual(response.json["racksdb"]["infrastructure"], "test")
         self.assertIn("metrics", response.json)
-        self.assertIsInstance(response.json["metrics"], bool)
+        self.assertEqual(response.json["metrics"], {"builtin": False, "jobs": False})
         self.assertIn("cache", response.json)
         self.assertIsInstance(response.json["cache"], bool)
         self.assertIn("version", response.json)
