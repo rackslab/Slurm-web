@@ -1,9 +1,15 @@
-import { describe, test, beforeEach, expect } from 'vitest'
+import { describe, test, beforeEach, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import type { RouterMock } from 'vue-router-mock'
 import { init_plugins } from '../../lib/common'
 import JobMetricChart from '@/components/job/JobMetricChart.vue'
 import type { JobMetricSeries } from '@/composables/charts/JobMetricLine'
+
+const useJobMetricLine = vi.hoisted(() => vi.fn())
+vi.mock('@/composables/charts/JobMetricLine', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/composables/charts/JobMetricLine')>()),
+  useJobMetricLine
+}))
 
 const series: JobMetricSeries[] = [
   {
@@ -42,6 +48,7 @@ function isHidden(style: string | undefined): boolean {
 describe('JobMetricChart.vue', () => {
   beforeEach(() => {
     router = init_plugins()
+    useJobMetricLine.mockReset()
   })
   test('display title and chart in card', () => {
     const wrapper = mountChart()
@@ -98,5 +105,13 @@ describe('JobMetricChart.vue', () => {
     const container = wrapper.get('canvas').element.parentElement
     expect(container?.classList).toContain('flex-1')
     expect(container?.classList).not.toContain('h-56')
+  })
+  test('absolute times from start of range by default', () => {
+    mountChart()
+    expect(useJobMetricLine.mock.calls[0][4].value).toEqual({ origin: 1000000, relative: false })
+  })
+  test('relative times from origin', () => {
+    mountChart({ origin: 990000, relative: true })
+    expect(useJobMetricLine.mock.calls[0][4].value).toEqual({ origin: 990000, relative: true })
   })
 })

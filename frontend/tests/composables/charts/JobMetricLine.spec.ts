@@ -1,21 +1,127 @@
 import { describe, expect, test } from 'vitest'
+import { DateTime } from 'luxon'
 import {
   jobMetricBytesStep,
   jobMetricFormatValue,
-  jobMetricTimeUnit
+  jobMetricTickLabel,
+  jobMetricTicks,
+  jobMetricTickStep
 } from '@/composables/charts/JobMetricLine'
 
-describe('jobMetricTimeUnit', () => {
-  test('minute up to 2 hours', () => {
-    expect(jobMetricTimeUnit({ min: 0, max: 60 * 1000 })).toBe('minute')
-    expect(jobMetricTimeUnit({ min: 0, max: 2 * 3600 * 1000 })).toBe('minute')
+/* Timestamp in milliseconds of local date and time */
+function local(iso: string): number {
+  return DateTime.fromISO(iso).toMillis()
+}
+
+describe('jobMetricTickStep', () => {
+  test('limited number of ticks', () => {
+    expect(jobMetricTickStep({ min: 0, max: 40 * 1000 })).toBe(5)
+    expect(jobMetricTickStep({ min: 0, max: 3 * 60 * 1000 })).toBe(30)
+    expect(jobMetricTickStep({ min: 0, max: 3600 * 1000 })).toBe(600)
+    expect(jobMetricTickStep({ min: 0, max: 30 * 3600 * 1000 })).toBe(21600)
+    expect(jobMetricTickStep({ min: 0, max: 5 * 86400 * 1000 })).toBe(86400)
   })
-  test('hour up to 3 days', () => {
-    expect(jobMetricTimeUnit({ min: 0, max: 2 * 3600 * 1000 + 1 })).toBe('hour')
-    expect(jobMetricTimeUnit({ min: 0, max: 3 * 86400 * 1000 })).toBe('hour')
+})
+
+describe('jobMetricTicks', () => {
+  test('absolute ticks on round clock times', () => {
+    const range = { min: local('2026-11-30T21:19:42'), max: local('2026-11-30T22:19:51') }
+    expect(jobMetricTicks(range, { origin: range.min, relative: false })).toEqual(
+      ['21:20', '21:30', '21:40', '21:50', '22:00', '22:10'].map((time) =>
+        local(`2026-11-30T${time}:00`)
+      )
+    )
   })
-  test('day beyond', () => {
-    expect(jobMetricTimeUnit({ min: 0, max: 3 * 86400 * 1000 + 1 })).toBe('day')
+  test('relative ticks on multiples of step from origin', () => {
+    const origin = local('2026-11-30T21:19:42')
+    const range = { min: origin + 100 * 1000, max: origin + 280 * 1000 }
+    expect(jobMetricTicks(range, { origin, relative: true })).toEqual(
+      [120, 150, 180, 210, 240, 270].map((offset) => origin + offset * 1000)
+    )
+  })
+})
+
+describe('jobMetricTickLabel', () => {
+  function labels(range: { min: number; max: number }, origin: number, relative: boolean) {
+    const axis = { origin, relative }
+    const ticks = jobMetricTicks(range, axis)
+    return ticks.map((value, index) => jobMetricTickLabel(value, index, ticks, range, axis))
+  }
+  test('absolute times with minutes', () => {
+    const range = { min: local('2026-11-30T21:19:42'), max: local('2026-11-30T22:19:51') }
+    expect(labels(range, range.min, false)).toEqual([
+      '21:20',
+      '21:30',
+      '21:40',
+      '21:50',
+      '22:00',
+      '22:10'
+    ])
+  })
+  test('absolute times with seconds on short range', () => {
+    const range = { min: local('2026-11-30T21:20:00'), max: local('2026-11-30T21:21:00') }
+    expect(labels(range, range.min, false)).toEqual([
+      '21:20:00',
+      '21:20:10',
+      '21:20:20',
+      '21:20:30',
+      '21:20:40',
+      '21:20:50',
+      '21:21:00'
+    ])
+  })
+  test('absolute times with date on first tick of every day', () => {
+    const range = { min: local('2026-11-30T20:00:00'), max: local('2026-12-01T08:00:00') }
+    expect(labels(range, range.min, false)).toEqual([
+      ['20:00', '30 Nov'],
+      '22:00',
+      ['00:00', '01 Dec'],
+      '02:00',
+      '04:00',
+      '06:00',
+      '08:00'
+    ])
+  })
+  test('absolute dates on range of multiple days', () => {
+    const range = { min: local('2026-11-30T00:00:00'), max: local('2026-12-05T00:00:00') }
+    expect(labels(range, range.min, false)).toEqual([
+      '30 Nov',
+      '01 Dec',
+      '02 Dec',
+      '03 Dec',
+      '04 Dec',
+      '05 Dec'
+    ])
+  })
+  test('relative times', () => {
+    const origin = local('2026-11-30T21:19:42')
+    expect(labels({ min: origin, max: origin + 3609 * 1000 }, origin, true)).toEqual([
+      '+0:00',
+      '+0:10',
+      '+0:20',
+      '+0:30',
+      '+0:40',
+      '+0:50',
+      '+1:00'
+    ])
+    expect(labels({ min: origin + 100 * 1000, max: origin + 160 * 1000 }, origin, true)).toEqual([
+      '+1:40',
+      '+1:50',
+      '+2:00',
+      '+2:10',
+      '+2:20',
+      '+2:30',
+      '+2:40'
+    ])
+    expect(labels({ min: origin, max: origin + 3 * 86400 * 1000 }, origin, true)).toEqual([
+      '+0:00',
+      '+12:00',
+      '+1d 0:00',
+      '+1d 12:00',
+      '+2d 0:00',
+      '+2d 12:00',
+      '+3d 0:00'
+    ])
   })
 })
 
