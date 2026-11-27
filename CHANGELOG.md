@@ -70,6 +70,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `jobs-hold`, `jobs-own-hold` and `jobs-coord-hold` actions in authorization
     policy, with `jobs-own-cancel` and `jobs-own-hold` granted to `user` role in
     default vendor policy (#282).
+  - Add `jobs` and `ceems_job` parameters in `[metrics]` section of agent
+    settings to enable jobs metrics exported by CEEMS (#288).
 - docs: Add upgrade guide for migration from v7 to v8, with specific section
   for authorization policy new actions.
 
