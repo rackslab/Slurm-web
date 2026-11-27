@@ -142,7 +142,8 @@ const router = createRouter({
           component: JobView,
           props: (route: RouteLocation) => ({
             cluster: route.params.cluster,
-            id: parseInt(route.params.id as string)
+            id: parseInt(route.params.id as string),
+            run: route.query.run ? parseInt(route.query.run as string) : undefined
           })
         },
         {
