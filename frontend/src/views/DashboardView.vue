@@ -133,7 +133,7 @@ watch(
           </div>
         </div>
       </div>
-      <DashboardCharts v-if="runtimeStore.getCluster(cluster).metrics" :cluster="cluster" />
+      <DashboardCharts v-if="runtimeStore.getCluster(cluster).metrics.builtin" :cluster="cluster" />
     </div>
   </ClusterMainLayout>
 </template>

@@ -33,11 +33,19 @@ export interface ClusterStats {
   }
 }
 
+/* Availability of metrics on the cluster: metrics built into Slurm-web (eg.
+ * history of resources and jobs states, cache statistics) and metrics of
+ * resources usage by individual jobs. */
+export interface ClusterMetrics {
+  builtin: boolean
+  jobs: boolean
+}
+
 export interface ClusterDescription {
   name: string
   racksdb: boolean
   infrastructure: string
-  metrics: boolean
+  metrics: ClusterMetrics
   cache: boolean
   slurmdbd: ClusterSlurmdbdLimits
   permissions: ClusterPermissions

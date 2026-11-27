@@ -35,7 +35,7 @@ const runtimeStore = useRuntimeStore()
             <InfoAlert v-else-if="!cluster.cache">Cache is disabled on this cluster.</InfoAlert>
             <template v-else>
               <SettingsCacheStatistics :cluster="cluster" />
-              <SettingsCacheMetrics v-if="cluster.metrics" :cluster="cluster" />
+              <SettingsCacheMetrics v-if="cluster.metrics.builtin" :cluster="cluster" />
             </template>
           </div>
         </template>

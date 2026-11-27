@@ -24,6 +24,8 @@ import type {
   ClusterStats
 } from '@/composables/gateway/types/cluster'
 import type {
+  JobMetrics,
+  JobMetricsQuery,
   MetricCacheResult,
   MetricJobState,
   MetricResourceState,
@@ -63,6 +65,7 @@ export const GatewayClusterAPIKeys = [
   'jobs',
   'jobsPast',
   'job',
+  'job_metrics',
   'nodes',
   'node',
   'partitions',
@@ -198,6 +201,14 @@ export function useGatewayAPI() {
     return await restAPI.post<JobControlResult>(`/agents/${cluster}/job/${job}/release`, {})
   }
 
+  /* Return job metrics of a run of requeued job (latest run by default). */
+  async function job_metrics(cluster: string, query: JobMetricsQuery): Promise<JobMetrics> {
+    const parameters = new URLSearchParams()
+    if (query.run !== undefined) parameters.set('run', query.run.toString())
+    const suffix = parameters.size ? `?${parameters.toString()}` : ''
+    return await restAPI.get<JobMetrics>(`/agents/${cluster}/job/${query.job}/metrics${suffix}`)
+  }
+
   async function cache_stats(cluster: string): Promise<CacheStatistics> {
     return await restAPI.get<CacheStatistics>(`/agents/${cluster}/cache/stats`)
   }
@@ -324,6 +335,7 @@ export function useGatewayAPI() {
     job_cancel,
     job_hold,
     job_release,
+    job_metrics,
     nodes,
     node,
     partitions,
