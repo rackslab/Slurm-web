@@ -169,4 +169,24 @@ describe('job_metrics', () => {
     await useGatewayAPI().job_metrics('foo', { job: 42, run: 1 })
     expect(mockRestAPI.get).toHaveBeenCalledWith('/agents/foo/job/42/metrics?run=1')
   })
+
+  test('requests job metrics with detail and time range', async () => {
+    mockRestAPI.get.mockResolvedValue({})
+    await useGatewayAPI().job_metrics('foo', {
+      job: 42,
+      run: 1,
+      detail: true,
+      start: 1000,
+      end: 2000
+    })
+    expect(mockRestAPI.get).toHaveBeenCalledWith(
+      '/agents/foo/job/42/metrics?run=1&detail=true&start=1000&end=2000'
+    )
+  })
+
+  test('omits detail when false', async () => {
+    mockRestAPI.get.mockResolvedValue({})
+    await useGatewayAPI().job_metrics('foo', { job: 42, detail: false, end: 2000 })
+    expect(mockRestAPI.get).toHaveBeenCalledWith('/agents/foo/job/42/metrics?end=2000')
+  })
 })
