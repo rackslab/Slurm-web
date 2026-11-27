@@ -8,6 +8,7 @@ from typing import Any, Callable, Dict, Optional, Tuple
 import logging
 import time
 
+from ClusterShell.NodeSet import NodeSet, NodeSetParseError
 from flask import Response, current_app, jsonify, abort, request
 from rfl.web.tokens import rbac_action, check_jwt
 
@@ -313,13 +314,27 @@ def job_metrics(job: int):
         logger.warning(error)
         abort(501, error)
 
-    # Parse optional query parameter: run of requeued job.
+    # Parse optional query parameters: run of requeued job, detail per node and per
+    # GPU, and requested time range in timestamps (seconds).
     run = request.args.get("run")
     if run is not None:
         try:
             run = int(run)
         except ValueError:
             abort(400, f"Invalid run parameter {run}")
+    detail = request.args.get("detail", "false").lower()
+    if detail not in ("true", "false"):
+        abort(400, f"Invalid detail parameter {detail}")
+    detail = detail == "true"
+    requested = {}
+    for parameter in ("start", "end"):
+        value = request.args.get(parameter)
+        if value is None:
+            continue
+        try:
+            requested[parameter] = int(value)
+        except ValueError:
+            abort(400, f"Invalid {parameter} parameter {value}")
 
     allowed = jobs_scope("user")
     if allowed is None:
@@ -348,8 +363,21 @@ def job_metrics(job: int):
     if not end or end > now:
         end = now
 
+    # Restrict the time range to the requested range, within the job time range.
+    start = max(start, requested.get("start", start))
+    end = min(end, requested.get("end", end))
+    if start >= end:
+        return jsonify({})
+
+    # Expand the nodes allocated to the job run, to report detailed metrics with
+    # Slurm node names. Unparsable nodesets are ignored.
     try:
-        return jsonify(current_app.job_metrics.request(job, start, end))
+        nodes = set(NodeSet(job_data.get("nodes") or ""))
+    except NodeSetParseError:
+        nodes = set()
+
+    try:
+        return jsonify(current_app.job_metrics.request(job, start, end, detail, nodes))
     except SlurmwebMetricsDBError as err:
         logger.warning(str(err))
         abort(500, str(err))
