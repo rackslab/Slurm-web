@@ -21,6 +21,7 @@ from slurmweb.apps import SlurmwebAppSeed
 from slurmweb.apps.gateway import SlurmwebAppGateway
 from slurmweb.apps.gateway import (
     SlurmwebAgent,
+    SlurmwebAgentMetricsSettings,
     SlurmwebAgentRacksDBSettings,
     SlurmwebAgentSlurmdbdSettings,
 )
@@ -94,7 +95,7 @@ def fake_slurmweb_agent(cluster: str):
         SlurmwebAgentRacksDBSettings(
             enabled=True, version=racksdb_get_version(), infrastructure=cluster
         ),
-        metrics=True,
+        metrics=SlurmwebAgentMetricsSettings(builtin=True, jobs=True),
         cache=True,
         slurmdbd=SlurmwebAgentSlurmdbdSettings(jobs_max_hours=168),
         url=f"http://{cluster}",

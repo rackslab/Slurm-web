@@ -60,7 +60,8 @@ class TestGatewayApp(TestGatewayBase):
         self.assertEqual(
             agent.racksdb.infrastructure, agent_info["racksdb"]["infrastructure"]
         )
-        self.assertEqual(agent.metrics, agent_info["metrics"])
+        self.assertEqual(agent.metrics.builtin, agent_info["metrics"]["builtin"])
+        self.assertEqual(agent.metrics.jobs, agent_info["metrics"]["jobs"])
         self.assertEqual(agent.cache, agent_info["cache"])
         self.assertEqual(
             agent.slurmdbd.jobs_max_hours, agent_info["slurmdbd"]["jobs_max_hours"]

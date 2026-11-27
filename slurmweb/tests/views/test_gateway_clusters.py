@@ -29,7 +29,7 @@ class TestGatewayViews(TestGatewayBase):
             response.json[0],
             {
                 "infrastructure": "foo",
-                "metrics": True,
+                "metrics": {"builtin": True, "jobs": True},
                 "cache": True,
                 "name": "foo",
                 "permissions": permissions,
@@ -59,7 +59,7 @@ class TestGatewayViews(TestGatewayBase):
             [
                 {
                     "infrastructure": "foo",
-                    "metrics": True,
+                    "metrics": {"builtin": True, "jobs": True},
                     "cache": True,
                     "name": "foo",
                     "permissions": permissions,
@@ -68,7 +68,7 @@ class TestGatewayViews(TestGatewayBase):
                 },
                 {
                     "infrastructure": "bar",
-                    "metrics": True,
+                    "metrics": {"builtin": True, "jobs": True},
                     "cache": True,
                     "name": "bar",
                     "permissions": permissions,
@@ -77,7 +77,7 @@ class TestGatewayViews(TestGatewayBase):
                 },
                 {
                     "infrastructure": "baz",
-                    "metrics": True,
+                    "metrics": {"builtin": True, "jobs": True},
                     "cache": True,
                     "name": "baz",
                     "permissions": permissions,
@@ -126,7 +126,7 @@ class TestGatewayViews(TestGatewayBase):
             [
                 {
                     "infrastructure": "foo",
-                    "metrics": True,
+                    "metrics": {"builtin": True, "jobs": True},
                     "cache": True,
                     "name": "foo",
                     "permissions": permissions,
@@ -135,7 +135,7 @@ class TestGatewayViews(TestGatewayBase):
                 },
                 {
                     "infrastructure": "bar",
-                    "metrics": True,
+                    "metrics": {"builtin": True, "jobs": True},
                     "cache": True,
                     "name": "bar",
                     "permissions": permissions,
