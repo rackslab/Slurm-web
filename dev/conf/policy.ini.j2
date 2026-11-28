@@ -3,7 +3,7 @@
 anonymous
 
 [anonymous]
-actions=stats-view,jobs-view,nodes-view,partitions-view,qos-view
+actions=stats-view,jobs-view,jobs-metrics-view,nodes-view,partitions-view,qos-view
 {% else %}
 
 {% if policy_extra_user_group %}
@@ -16,15 +16,15 @@ admin=@{{ groups[1].name }}
 special={{ users[3].login }}
 
 [user]
-actions=stats-view,jobs-view,jobs-past-view,jobs-own-cancel,jobs-own-hold,nodes-view,partitions-view,qos-view
+actions=stats-view,jobs-view,jobs-past-view,jobs-metrics-view,jobs-own-cancel,jobs-own-hold,nodes-view,partitions-view,qos-view
 
 {% if policy_extra_user_group %}
 [limited]
-actions=stats-view,jobs-own-view,jobs-coord-view,jobs-past-own-view,jobs-past-coord-view,jobs-own-cancel,jobs-coord-cancel,jobs-own-hold,jobs-coord-hold,nodes-view,partitions-view,qos-view
+actions=stats-view,jobs-own-view,jobs-coord-view,jobs-past-own-view,jobs-past-coord-view,jobs-metrics-view,jobs-own-cancel,jobs-coord-cancel,jobs-own-hold,jobs-coord-hold,nodes-view,partitions-view,qos-view
 {% endif %}
 
 [admin]
-actions=stats-view,jobs-view,jobs-past-view,jobs-cancel,jobs-hold,nodes-view,partitions-view,qos-view,accounts-view,associations-view,reservations-view,diag-view,cache-view,cache-reset
+actions=stats-view,jobs-view,jobs-past-view,jobs-metrics-view,jobs-cancel,jobs-hold,nodes-view,partitions-view,qos-view,accounts-view,associations-view,reservations-view,diag-view,cache-view,cache-reset
 
 [special]
 actions=stats-view,qos-view,jobs-own-view,jobs-past-own-view,jobs-own-cancel,jobs-own-hold
