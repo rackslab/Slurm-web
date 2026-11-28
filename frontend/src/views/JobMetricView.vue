@@ -12,6 +12,7 @@ import { useRoute, useRouter } from 'vue-router'
 import type { LocationQueryRaw } from 'vue-router'
 import { AdjustmentsHorizontalIcon, XMarkIcon } from '@heroicons/vue/24/outline'
 import { useClusterDataPoller } from '@/composables/DataPoller'
+import { useRuntimeStore } from '@/stores/runtime'
 import { isJobMetricChartId, useJobMetricsCharts } from '@/composables/JobMetricsCharts'
 import type {
   JobMetricChartDefinition,
@@ -29,6 +30,7 @@ const { cluster, id, metric } = defineProps<{ cluster: string; id: number; metri
 
 const router = useRouter()
 const route = useRoute()
+const runtimeStore = useRuntimeStore()
 
 /* Settings of the chart, kept in route query: detail per node or GPU (view),
  * selection of nodes or GPUs (series), time range (start and end
@@ -222,13 +224,17 @@ function switchTo(target: JobMetricChartDefinition | undefined) {
   })
 }
 
-/* Go back to job page when the metric is unknown, or when it is not displayed
- * for this job once loaded (eg. GPU metric of a job without GPU, or jobs
- * metrics not available on cluster). */
+/* Go back to job page when jobs metrics are not permitted, when the metric is
+ * unknown, or when it is not displayed for this job once loaded (eg. GPU metric
+ * of a job without GPU, or jobs metrics not available on cluster). */
 watch(
   [() => metric, () => job.loaded.value, displayedCharts],
   () => {
-    if (!isJobMetricChartId(metric) || (job.loaded.value && !chart.value)) {
+    if (
+      !runtimeStore.hasPermission('jobs-metrics-view') ||
+      !isJobMetricChartId(metric) ||
+      (job.loaded.value && !chart.value)
+    ) {
       router.replace({ name: 'job', params: { cluster, id }, query: runQuery() })
     }
   },

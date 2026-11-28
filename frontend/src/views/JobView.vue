@@ -226,9 +226,10 @@ const jobFieldsContent = computed(
   }
 )
 
-/* Jobs metrics are displayed when enabled on the cluster and the displayed run of
- * the job is started. */
+/* Jobs metrics are displayed when enabled on the cluster, permitted by policy
+ * and the displayed run of the job is started. */
 const showMetrics = computed((): boolean => {
+  if (!runtimeStore.hasPermission('jobs-metrics-view')) return false
   const description = runtimeStore.getCluster(cluster)
   if (!description?.metrics.jobs) return false
   if (!job.value?.time.start) return false
