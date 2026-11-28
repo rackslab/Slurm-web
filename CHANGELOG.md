@@ -32,8 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Query metrics of resources usage by individual jobs (CPU, memory, GPU and
     GPU memory) exported by CEEMS in Prometheus, using CEEMS GPU recording
     rules, and serve them on new `/job/<id>/metrics` endpoint with the same
-    permissions as job details, for the latest run of the job or the run of
-    requeued job selected with `run` query parameter (#288).
+    permissions as job details and `jobs-metrics-view` action, for the latest
+    run of the job or the run of requeued job selected with `run` query
+    parameter (#288).
 - gateway: Add `/api/agents/<cluster>/diag` endpoint to proxy scheduling
   statistics requests to agents (#272).
 - gateway: Add `/api/agents/<cluster>/job/<id>/{cancel,hold,release}`

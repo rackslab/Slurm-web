@@ -314,6 +314,17 @@ def job_metrics(job: int):
         logger.warning(error)
         abort(501, error)
 
+    # Jobs metrics require a dedicated permission, in addition to the permission to
+    # view the job checked below.
+    if not current_app.policy.allowed_user_action(request.user, "jobs-metrics-view"):
+        logger.warning(
+            "Unauthorized access from user %s to job %s metrics (missing permission "
+            "on jobs-metrics-view)",
+            request.user,
+            job,
+        )
+        abort(403, "Access to jobs metrics not permitted")
+
     # Parse optional query parameters: run of requeued job, detail per node and per
     # GPU, and requested time range in timestamps (seconds).
     run = request.args.get("run")
