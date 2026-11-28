@@ -340,4 +340,28 @@ describe('JobView.vue', () => {
     })
     expect(wrapper.findComponent(JobMetricsCharts).exists()).toBe(false)
   })
+  test('hide job metrics charts without jobs-metrics-view permission', () => {
+    const runtimeStore = useRuntimeStore()
+    runtimeStore.currentCluster = runtimeStore.availableClusters[0]
+    runtimeStore.currentCluster.permissions.actions = ['jobs-view']
+    mockClusterDataPoller.data.value = jobRunning
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: { cluster: 'foo', id: 1234 },
+      global: { stubs: { JobMetricsCharts: true } }
+    })
+    expect(wrapper.findComponent(JobMetricsCharts).exists()).toBe(false)
+  })
+  test('display job metrics charts with jobs-metrics-view permission', () => {
+    const runtimeStore = useRuntimeStore()
+    runtimeStore.currentCluster = runtimeStore.availableClusters[0]
+    runtimeStore.currentCluster.permissions.actions = ['jobs-view', 'jobs-metrics-view']
+    mockClusterDataPoller.data.value = jobRunning
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: { cluster: 'foo', id: 1234 },
+      global: { stubs: { JobMetricsCharts: true } }
+    })
+    expect(wrapper.findComponent(JobMetricsCharts).exists()).toBe(true)
+  })
 })

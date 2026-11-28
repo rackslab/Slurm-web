@@ -459,4 +459,22 @@ describe('JobMetricView.vue', () => {
     expect(pane.props('open')).toBe(false)
     expect(wrapper.find('[data-testid="job-metric-settings-open"]').exists()).toBe(true)
   })
+  test('redirect to job without jobs-metrics-view permission', () => {
+    const runtimeStore = useRuntimeStore()
+    runtimeStore.currentCluster = runtimeStore.availableClusters[0]
+    runtimeStore.currentCluster.permissions.actions = ['jobs-view']
+    mountView('cpu')
+    expect(router.replace).toHaveBeenCalledWith({
+      name: 'job',
+      params: { cluster: 'foo', id: 1234 },
+      query: {}
+    })
+  })
+  test('no redirect with jobs-metrics-view permission', () => {
+    const runtimeStore = useRuntimeStore()
+    runtimeStore.currentCluster = runtimeStore.availableClusters[0]
+    runtimeStore.currentCluster.permissions.actions = ['jobs-view', 'jobs-metrics-view']
+    mountView('cpu')
+    expect(router.replace).not.toHaveBeenCalled()
+  })
 })
