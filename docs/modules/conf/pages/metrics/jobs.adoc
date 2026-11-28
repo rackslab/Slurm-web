@@ -104,8 +104,9 @@ jobs=yes
 ceems_job=ceems-exporter
 ----
 
-Jobs metrics are available to all users permitted to view the job details, no
-additional permission is required in authorization policy.
+Jobs metrics are available to users permitted to view the job details, with
+`jobs-metrics-view` action in authorization policy. This action is granted to
+_user_ and _anonymous_ roles in default policy.
 
 .More details
 ****

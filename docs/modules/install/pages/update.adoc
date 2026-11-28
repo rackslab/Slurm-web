@@ -578,6 +578,9 @@ user, including their sub-accounts.
 |`jobs-own-hold` |Hold and release the user's own pending jobs.
 |`jobs-coord-hold` |Hold and release pending jobs of the accounts coordinated
 by the user, including their sub-accounts.
+|`jobs-metrics-view` |View charts of resources usage (CPU, memory, GPU) of the
+jobs the user is permitted to view, when
+xref:conf:metrics/jobs.adoc[jobs metrics] are enabled.
 |===
 
 Slurm-web 8 also renames some actions to consistently place the verb in last
@@ -614,14 +617,17 @@ to:
 [source,ini]
 ----
 [user]
-actions=stats-view,jobs-view,jobs-past-view,jobs-own-cancel,jobs-own-hold,nodes-view,partitions-view,qos-view,accounts-view,associations-view,reservations-view,diag-view,cache-view,cache-reset
+actions=stats-view,jobs-view,jobs-past-view,jobs-metrics-view,jobs-own-cancel,jobs-own-hold,nodes-view,partitions-view,qos-view,accounts-view,associations-view,reservations-view,diag-view,cache-view,cache-reset
 ----
 
 IMPORTANT: Installations without a custom [.path]#`/etc/slurm-web/policy.ini`#
 file use the updated vendor default policy which grants `diag-view`,
-`jobs-own-cancel` and `jobs-own-hold` actions to all authenticated users. After
-the upgrade, users can cancel, hold and release their own jobs in Slurm-web
-interface. Define a custom site policy without these actions to prevent this.
+`jobs-metrics-view`, `jobs-own-cancel` and `jobs-own-hold` actions to all
+authenticated users, and `jobs-metrics-view` action to anonymous role. After the
+upgrade, users can cancel, hold and release their own jobs in Slurm-web
+interface, and all users, including anonymous users when enabled, can view
+resources usage charts of the jobs they are permitted to view when jobs metrics
+are enabled. Define a custom site policy without these actions to prevent this.
 
 See xref:conf:policy.adoc[authorization policy configuration guide] for the full
 list of actions and roles.
