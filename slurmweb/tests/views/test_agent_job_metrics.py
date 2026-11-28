@@ -276,6 +276,40 @@ class TestAgentJobMetricsRequest(TestAgentBase):
         )
         mock_request.assert_not_called()
 
+    def test_job_metrics_permission_denied(self):
+        # Permission to view jobs is not enough, jobs-metrics-view is required.
+        with ModifyActionsInPolicy(self.app.policy, "user", remove="jobs-metrics-view"):
+            with self.assertLogs("slurmweb", level="WARNING") as cm:
+                response, mock_request = self.request_job_metrics(
+                    fake_job(1000, 2000), {}
+                )
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(
+            response.json,
+            {
+                "code": 403,
+                "description": "Access to jobs metrics not permitted",
+                "name": "Forbidden",
+            },
+        )
+        self.assertEqual(
+            cm.output,
+            [
+                "WARNING:slurmweb.views.agent:Unauthorized access from user test (∅) "
+                "[group] to job 42 metrics (missing permission on jobs-metrics-view)"
+            ],
+        )
+        mock_request.assert_not_called()
+
+    def test_job_metrics_own_only_with_permission(self):
+        # jobs-metrics-view with jobs-own-view permits metrics of own jobs.
+        with ModifyActionsInPolicy(
+            self.app.policy, "user", remove="jobs-view", add="jobs-own-view"
+        ):
+            response, mock_request = self.request_job_metrics(fake_job(1000, 2000), {})
+        self.assertEqual(response.status_code, 200)
+        mock_request.assert_called_once()
+
     def test_job_metrics_db_error(self):
         with mock.patch.object(
             self.app.slurmrestd, "job", return_value=fake_job(1000, 2000)
