@@ -60,6 +60,9 @@ actions:
   jobs-coord-hold: |
     Permission to hold and release pending jobs of the accounts coordinated by
     the current user, including their sub-accounts.
+  jobs-metrics-view: |
+    Permission to view charts of resources usage (CPU, memory, GPU) of the jobs
+    the user is permitted to view, when jobs metrics are enabled.
   nodes-view: |
     Get _Resources_ entry in main menu and permission to view the list of
     compute nodes in cluster with their status in Slurm.

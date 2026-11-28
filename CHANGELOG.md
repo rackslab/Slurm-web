@@ -87,6 +87,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     default vendor policy (#282).
   - Add `jobs` and `ceems_job` parameters in `[metrics]` section of agent
     settings to enable jobs metrics exported by CEEMS (#288).
+  - Introduce `jobs-metrics-view` action in authorization policy, granted to
+    _user_ and _anonymous_ roles in default vendor policy (#288).
 - docs: Add upgrade guide for migration from v7 to v8, with specific section
   for authorization policy new actions.
 
