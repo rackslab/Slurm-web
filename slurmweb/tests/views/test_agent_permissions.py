@@ -58,18 +58,18 @@ class TestAgentPermissions(TestAgentBase):
         self.assertCountEqual(response.json["actions"], [])
 
     def test_permissions_no_token(self):
-        # permissions endpoint is guarded by @check_jwt decorator that must reply 403
+        # permissions endpoint is guarded by @check_jwt decorator that must reply 401
         # to requests without bearer token.
         self.setup_client(use_token=False)
         self.assertTrue(self.app.policy.allow_anonymous)
         response = self.client.get(f"/v{get_version()}/permissions")
-        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.status_code, 401)
         self.assertEqual(
             response.json,
             {
-                "code": 403,
+                "code": 401,
                 "description": "Not allowed to access endpoint without bearer token",
-                "name": "Forbidden",
+                "name": "Unauthorized",
             },
         )
 
@@ -111,13 +111,13 @@ class TestAgentPermissions(TestAgentBase):
         # stats endpoint must be denied to requests without bearer token.
         self.setup_client(use_token=False)
         response = self.client.get(f"/v{get_version()}/stats")
-        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.status_code, 401)
         self.assertEqual(
             response.json,
             {
-                "code": 403,
+                "code": 401,
                 "description": ("Not allowed to access endpoint without bearer token"),
-                "name": "Forbidden",
+                "name": "Unauthorized",
             },
         )
 

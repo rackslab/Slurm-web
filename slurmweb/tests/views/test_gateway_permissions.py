@@ -75,12 +75,12 @@ class TestGatewayPermissions(TestGatewayBase):
         )
         response = self.client.get("/api/agents/tiny/jobs")
 
-        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.status_code, 401)
         self.assertEqual(
             response.json,
             {
-                "code": 403,
+                "code": 401,
                 "description": ("Not allowed to access endpoint without bearer token"),
-                "name": "Forbidden",
+                "name": "Unauthorized",
             },
         )

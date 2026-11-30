@@ -36,7 +36,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     authorization policy (#260).
 
 ### Changed
-- pkgs: Bump minimal required version of RacksDB to 0.8.0 (#289).
+- api: Requests on protected endpoints without bearer token now get
+  HTTP/401 Unauthorized instead of HTTP/403 Forbidden (#797).
+- pkgs:
+  - Bump minimal required version of RacksDB to 0.8.0 (#289).
+  - Bump minimal required version of RFL.web to 1.11.0 (#797).
 - conf: Bump default value of `[agents]` > `racksdb_version` gateway setting to
   _0.8.0_ (#289).
 - docs:
