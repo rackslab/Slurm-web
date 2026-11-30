@@ -5,7 +5,8 @@ import {
   jobMetricFormatValue,
   jobMetricTickLabel,
   jobMetricTicks,
-  jobMetricTickStep
+  jobMetricTickStep,
+  jobMetricZoomRange
 } from '@/composables/charts/JobMetricLine'
 
 /* Timestamp in milliseconds of local date and time */
@@ -152,5 +153,21 @@ describe('jobMetricBytesStep', () => {
     expect(jobMetricBytesStep(0)).toBeUndefined()
     expect(jobMetricBytesStep(-1)).toBeUndefined()
     expect(jobMetricBytesStep(NaN)).toBeUndefined()
+  })
+})
+
+describe('jobMetricZoomRange', () => {
+  const pixelToValue = (pixel: number) => 1000000 + pixel * 1000
+  test('convert pixels to range', () => {
+    expect(jobMetricZoomRange(10, 110, pixelToValue)).toEqual({ min: 1010000, max: 1110000 })
+  })
+  test('sort bounds of reversed selection', () => {
+    expect(jobMetricZoomRange(110, 10, pixelToValue)).toEqual({ min: 1010000, max: 1110000 })
+  })
+  test('ignore narrow selection', () => {
+    expect(jobMetricZoomRange(10, 10, pixelToValue)).toBeUndefined()
+    expect(jobMetricZoomRange(10, 14, pixelToValue)).toBeUndefined()
+    expect(jobMetricZoomRange(14, 10, pixelToValue)).toBeUndefined()
+    expect(jobMetricZoomRange(10, 15, pixelToValue)).toEqual({ min: 1010000, max: 1015000 })
   })
 })

@@ -106,6 +106,17 @@ describe('JobMetricChart.vue', () => {
     expect(container?.classList).toContain('flex-1')
     expect(container?.classList).not.toContain('h-56')
   })
+  test('not zoomable by default', () => {
+    mountChart()
+    expect(useJobMetricLine.mock.calls[0][5]).toBeUndefined()
+  })
+  test('emit zoom with range selected on zoomable chart', () => {
+    const wrapper = mountChart({ fullscreen: true, zoomable: true })
+    const onZoom = useJobMetricLine.mock.calls[0][5]
+    expect(onZoom).toBeTypeOf('function')
+    onZoom({ min: 1003000, max: 1009000 })
+    expect(wrapper.emitted('zoom')).toEqual([[{ min: 1003000, max: 1009000 }]])
+  })
   test('absolute times from start of range by default', () => {
     mountChart()
     expect(useJobMetricLine.mock.calls[0][4].value).toEqual({ origin: 1000000, relative: false })

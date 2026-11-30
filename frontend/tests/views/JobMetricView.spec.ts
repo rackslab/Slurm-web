@@ -477,4 +477,61 @@ describe('JobMetricView.vue', () => {
     mountView('cpu')
     expect(router.replace).not.toHaveBeenCalled()
   })
+  test('zoom on time range selected on chart', () => {
+    const start = jobGpusRunning.time.start
+    const wrapper = mountView('cpu')
+    const chart = wrapper.getComponent(JobMetricChart)
+    expect(chart.props('zoomable')).toBe(true)
+    // Bounds in milliseconds are rounded outward to seconds.
+    chart.vm.$emit('zoom', { min: (start + 600) * 1000 + 400, max: (start + 1200) * 1000 + 400 })
+    expect(router.replace).toHaveBeenLastCalledWith({
+      name: 'job-metric',
+      params: { cluster: 'foo', id: 1234, metric: 'cpu' },
+      query: { start: (start + 600).toString(), end: (start + 1201).toString() }
+    })
+  })
+  test('zoom clamped to job time range keeps job bounds undefined', () => {
+    const start = jobGpusRunning.time.start
+    router.setQuery({ view: 'detail' })
+    const wrapper = mountView('cpu')
+    // Selection before job start and after now on running job
+    wrapper
+      .getComponent(JobMetricChart)
+      .vm.$emit('zoom', { min: (start - 600) * 1000, max: (start + 1200) * 1000 })
+    expect(router.replace).toHaveBeenLastCalledWith({
+      name: 'job-metric',
+      params: { cluster: 'foo', id: 1234, metric: 'cpu' },
+      query: { view: 'detail', end: (start + 1200).toString() }
+    })
+    wrapper
+      .getComponent(JobMetricChart)
+      .vm.$emit('zoom', { min: (start + 600) * 1000, max: Date.now() + 3600 * 1000 })
+    expect(router.replace).toHaveBeenLastCalledWith({
+      name: 'job-metric',
+      params: { cluster: 'foo', id: 1234, metric: 'cpu' },
+      query: { view: 'detail', start: (start + 600).toString() }
+    })
+  })
+  test('ignore zoom outside job time range', () => {
+    const start = jobGpusRunning.time.start
+    const wrapper = mountView('cpu')
+    wrapper
+      .getComponent(JobMetricChart)
+      .vm.$emit('zoom', { min: (start - 1200) * 1000, max: (start - 600) * 1000 })
+    expect(router.replace).not.toHaveBeenCalled()
+  })
+  test('no reset zoom button on whole job', () => {
+    const wrapper = mountView('cpu')
+    expect(wrapper.find('[data-testid="job-metric-zoom-reset"]').exists()).toBe(false)
+  })
+  test('reset zoom', async () => {
+    router.setQuery({ view: 'detail', start: '1800000000', end: '1800000600' })
+    const wrapper = mountView('cpu')
+    await wrapper.get('[data-testid="job-metric-zoom-reset"]').trigger('click')
+    expect(router.replace).toHaveBeenLastCalledWith({
+      name: 'job-metric',
+      params: { cluster: 'foo', id: 1234, metric: 'cpu' },
+      query: { view: 'detail' }
+    })
+  })
 })
