@@ -295,5 +295,5 @@ production HPC clusters.
 [sidebar]
 --
 .More links
-* xref:conf:metrics.adoc[Metrics feature configuration documentation]
+* xref:conf:metrics/index.adoc[Metrics feature configuration documentation]
 --

@@ -1,0 +1,11 @@
+= Metrics
+:page-aliases: metrics.adoc
+
+Slurm-web can be integrated with https://prometheus.io/[Prometheus] (or any
+compatible solution) to manage metrics:
+
+[unordered.stack]
+xref:metrics/builtin.adoc[Built-in metrics]:: Metrics of Slurm resources and jobs
+states and cache statistics, exported by Slurm-web agent and collected by
+Prometheus, to display charts with historical values in dashboard and cache
+statistics pages.

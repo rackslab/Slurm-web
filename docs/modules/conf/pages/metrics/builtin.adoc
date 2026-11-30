@@ -1,4 +1,4 @@
-= Metrics
+= Built-in Metrics
 
 Slurm-web can be integrated with https://prometheus.io/[Prometheus] (or any
 compatible solution) to manage Slurm metrics.

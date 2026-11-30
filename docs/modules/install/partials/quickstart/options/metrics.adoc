@@ -120,5 +120,5 @@ endif::[]
 
 .More details
 ****
-* xref:conf:metrics.adoc[Metrics export configuration documentation].
+* xref:conf:metrics/builtin.adoc[Metrics export configuration documentation].
 ****
