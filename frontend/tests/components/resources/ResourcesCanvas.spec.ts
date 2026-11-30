@@ -34,7 +34,7 @@ describe('ResourcesCanvas.vue', () => {
         permissions: { roles: [], actions: [] },
         racksdb: true,
         infrastructure: 'foo',
-        metrics: true,
+        metrics: { builtin: true, jobs: false },
         cache: true
       }
     ]

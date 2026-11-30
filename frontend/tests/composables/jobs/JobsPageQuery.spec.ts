@@ -56,7 +56,7 @@ describe('useJobsPageQuery', () => {
       name: 'foo',
       infrastructure: 'foo',
       racksdb: false,
-      metrics: false,
+      metrics: { builtin: false, jobs: false },
       cache: false,
       permissions: { roles: [], actions: [] },
       slurmdbd: { jobs_max_hours: 48 }

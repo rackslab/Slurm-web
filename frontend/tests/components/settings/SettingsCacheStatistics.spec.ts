@@ -32,7 +32,7 @@ describe('SettingsCacheStatistics.vue', () => {
         permissions: { roles: [], actions: ['cache-view'] },
         racksdb: true,
         infrastructure: 'foo',
-        metrics: true,
+        metrics: { builtin: true, jobs: false },
         cache: true,
         slurmdbd: {
           jobs_max_hours: 168
@@ -107,7 +107,7 @@ describe('SettingsCacheStatistics.vue', () => {
       permissions: { roles: [], actions: ['cache-view'] },
       racksdb: true,
       infrastructure: 'foo',
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true
     }
 
@@ -130,7 +130,7 @@ describe('SettingsCacheStatistics.vue', () => {
       permissions: { roles: [], actions: ['cache-view', 'cache-reset'] },
       racksdb: true,
       infrastructure: 'foo',
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true
     }
 
@@ -162,7 +162,7 @@ describe('SettingsCacheStatistics.vue', () => {
       permissions: { roles: [], actions: ['cache-view', 'cache-reset'] },
       racksdb: true,
       infrastructure: 'foo',
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true
     }
 

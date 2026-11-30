@@ -16,7 +16,7 @@ describe('JobBackButton', () => {
       permissions: { roles: [], actions: [] },
       racksdb: true,
       infrastructure: 'foo',
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true
     }
     // Mock jobs.query() to return empty object by default

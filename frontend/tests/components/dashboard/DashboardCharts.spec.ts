@@ -14,7 +14,7 @@ describe('DashboardCharts.vue', () => {
       permissions: { roles: ['admin'], actions: ['nodes-view', 'jobs-view'] },
       racksdb: true,
       infrastructure: 'foo',
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       slurmdbd: {
         jobs_max_hours: 168

@@ -21,7 +21,7 @@ describe('ReservationsView.vue', () => {
         name: 'foo',
         permissions: { roles: [], actions: [] },
         infrastructure: 'foo',
-        metrics: true,
+        metrics: { builtin: true, jobs: false },
         racksdb: false,
         cache: false,
         slurmdbd: {

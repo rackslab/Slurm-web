@@ -32,7 +32,7 @@ describe('ClusterStats.vue', () => {
         name: 'foo',
         racksdb: false,
         infrastructure: 'on-prem',
-        metrics: true,
+        metrics: { builtin: true, jobs: false },
         cache: true,
         permissions: { roles: [], actions: [] }
       }

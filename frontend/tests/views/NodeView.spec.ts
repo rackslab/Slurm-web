@@ -28,7 +28,7 @@ describe('NodeView.vue', () => {
         permissions: { roles: [], actions: [] },
         racksdb: true,
         infrastructure: 'foo',
-        metrics: true,
+        metrics: { builtin: true, jobs: false },
         cache: true,
         slurmdbd: {
           jobs_max_hours: 168

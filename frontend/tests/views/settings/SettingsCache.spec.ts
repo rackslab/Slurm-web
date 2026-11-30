@@ -18,7 +18,7 @@ describe('settings/SettingsCache.vue', () => {
         permissions: { roles: [], actions: ['cache-view'] },
         racksdb: true,
         infrastructure: 'foo',
-        metrics: true,
+        metrics: { builtin: true, jobs: false },
         cache: true
       },
       {
@@ -26,7 +26,7 @@ describe('settings/SettingsCache.vue', () => {
         permissions: { roles: [], actions: ['cache-view'] },
         racksdb: true,
         infrastructure: 'bar',
-        metrics: true,
+        metrics: { builtin: true, jobs: false },
         cache: true
       },
       {
@@ -34,7 +34,7 @@ describe('settings/SettingsCache.vue', () => {
         permissions: { roles: [], actions: ['cache-view'] },
         racksdb: true,
         infrastructure: 'baz',
-        metrics: true,
+        metrics: { builtin: true, jobs: false },
         cache: true
       }
     ]
@@ -54,7 +54,7 @@ describe('settings/SettingsCache.vue', () => {
         permissions: { roles: [], actions: ['cache-view'] },
         racksdb: true,
         infrastructure: 'foo',
-        metrics: true,
+        metrics: { builtin: true, jobs: false },
         cache: false
       }
     ]
@@ -77,7 +77,7 @@ describe('settings/SettingsCache.vue', () => {
         permissions: { roles: [], actions: [] },
         racksdb: true,
         infrastructure: 'foo',
-        metrics: true,
+        metrics: { builtin: true, jobs: false },
         cache: true
       }
     ]
@@ -102,7 +102,7 @@ describe('settings/SettingsCache.vue', () => {
         permissions: { roles: [], actions: ['cache-view'] },
         racksdb: true,
         infrastructure: 'foo',
-        metrics: false,
+        metrics: { builtin: false, jobs: false },
         cache: true
       }
     ]

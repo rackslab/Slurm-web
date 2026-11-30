@@ -18,7 +18,7 @@ describe('Runtime Store', () => {
       name: 'foo',
       infrastructure: 'foo',
       racksdb: true,
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       permissions: { roles: ['user', 'admin'], actions: ['jobs-view', 'nodes-view'] }
     }
@@ -26,7 +26,7 @@ describe('Runtime Store', () => {
       name: 'bar',
       infrastructure: 'bar',
       racksdb: true,
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       permissions: { roles: ['user', 'admin'], actions: ['jobs-view', 'nodes-view'] }
     }
@@ -40,7 +40,7 @@ describe('Runtime Store', () => {
       name: 'foo',
       infrastructure: 'foo',
       racksdb: true,
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       permissions: { roles: ['user', 'admin'], actions: ['jobs-view', 'nodes-view'] }
     }
@@ -48,7 +48,7 @@ describe('Runtime Store', () => {
       name: 'bar',
       infrastructure: 'bar',
       racksdb: true,
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       permissions: { roles: ['user', 'admin'], actions: ['jobs-view', 'nodes-view'] }
     }
@@ -62,7 +62,7 @@ describe('Runtime Store', () => {
       name: 'foo',
       infrastructure: 'foo',
       racksdb: true,
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       permissions: { roles: ['user', 'admin'], actions: ['jobs-view', 'nodes-view'] }
     }
@@ -70,7 +70,7 @@ describe('Runtime Store', () => {
       name: 'bar',
       infrastructure: 'bar',
       racksdb: true,
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       permissions: { roles: ['user', 'admin'], actions: ['jobs-view', 'nodes-view'] }
     }
@@ -84,7 +84,7 @@ describe('Runtime Store', () => {
       name: 'foo',
       infrastructure: 'foo',
       racksdb: true,
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       permissions: { roles: ['user', 'admin'], actions: ['jobs-view', 'nodes-view'] }
     }
@@ -92,7 +92,7 @@ describe('Runtime Store', () => {
       name: 'bar',
       infrastructure: 'bar',
       racksdb: true,
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       permissions: { roles: ['user', 'admin'], actions: [] }
     }
@@ -106,7 +106,7 @@ describe('Runtime Store', () => {
       name: 'foo',
       infrastructure: 'foo',
       racksdb: true,
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       permissions: { roles: ['user', 'admin'], actions: ['jobs-view', 'nodes-view'] }
     }
@@ -114,7 +114,7 @@ describe('Runtime Store', () => {
       name: 'bar',
       infrastructure: 'bar',
       racksdb: true,
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       permissions: { roles: ['user', 'admin'], actions: ['jobs-view', 'nodes-view'] }
     }
@@ -129,7 +129,7 @@ describe('Runtime Store', () => {
       name: 'foo',
       infrastructure: 'foo',
       racksdb: true,
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       permissions: { roles: ['user', 'admin'], actions: ['jobs-view', 'nodes-view'] }
     }
@@ -137,7 +137,7 @@ describe('Runtime Store', () => {
       name: 'bar',
       infrastructure: 'bar',
       racksdb: true,
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       permissions: { roles: ['user', 'admin'], actions: ['jobs-view'] }
     }
@@ -152,7 +152,7 @@ describe('Runtime Store', () => {
       name: 'foo',
       infrastructure: 'foo',
       racksdb: true,
-      metrics: true,
+      metrics: { builtin: true, jobs: false },
       cache: true,
       permissions: { roles: ['user'], actions: ['jobs-view'] }
     }

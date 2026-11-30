@@ -23,7 +23,7 @@ describe('DashboardView.vue', () => {
         permissions: { roles: [], actions: [] },
         racksdb: true,
         infrastructure: 'foo',
-        metrics: true,
+        metrics: { builtin: true, jobs: false },
         cache: true,
         slurmdbd: {
           jobs_max_hours: 168
@@ -61,7 +61,7 @@ describe('DashboardView.vue', () => {
   })
   test('should not display charts when metrics are disabled', () => {
     // Disable metrics on cluster foo
-    useRuntimeStore().availableClusters[0].metrics = false
+    useRuntimeStore().availableClusters[0].metrics.builtin = false
     const wrapper = mount(DashboardView, {
       props: {
         cluster: 'foo'
