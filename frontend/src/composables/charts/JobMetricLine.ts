@@ -9,7 +9,7 @@
 import { watch, onMounted, onUnmounted } from 'vue'
 import type { Ref } from 'vue'
 import { Chart } from 'chart.js/auto'
-import type { ChartDataset, ChartOptions, Tick } from 'chart.js'
+import type { ChartDataset, ChartOptions, Plugin, Tick } from 'chart.js'
 import { DateTime } from 'luxon'
 import 'chartjs-adapter-luxon'
 import { type MetricValue } from '@/composables/gateway/types/metrics'
@@ -117,15 +117,107 @@ export function jobMetricBytesStep(max: number): number | undefined {
   return step
 }
 
-/* Line chart of a job metric over the lifetime of the job. */
+/* Minimal width in pixels of a drag selection to zoom, to ignore simple clicks */
+export const JOB_METRIC_ZOOM_MIN_WIDTH = 5
+
+/* Return the range of x-axis values selected by dragging from startPx to endPx
+ * pixels, with bounds sorted, or undefined if the selection is too narrow. */
+export function jobMetricZoomRange(
+  startPx: number,
+  endPx: number,
+  pixelToValue: (pixel: number) => number
+): JobMetricRange | undefined {
+  if (Math.abs(endPx - startPx) < JOB_METRIC_ZOOM_MIN_WIDTH) return undefined
+  const values = [pixelToValue(startPx), pixelToValue(endPx)]
+  return { min: Math.min(...values), max: Math.max(...values) }
+}
+
+/* Line chart of a job metric over the lifetime of the job. When onZoom is
+ * defined, a time range can be selected by dragging on the chart and onZoom is
+ * called with the selected range. */
 export function useJobMetricLine(
   chartCanvas: Ref<HTMLCanvasElement | null>,
   unit: JobMetricUnit,
   series: Ref<JobMetricSeries[]>,
   range: Ref<JobMetricRange>,
-  axis: Ref<JobMetricTimeAxis>
+  axis: Ref<JobMetricTimeAxis>,
+  onZoom?: (range: JobMetricRange) => void
 ) {
   let chart: Chart<'line', MetricValue[]> | null = null
+
+  /* Current drag selection, in pixels relative to the canvas */
+  let drag: { start: number; current: number } | null = null
+
+  /* Return the x position of the mouse event relative to the canvas, clamped to
+   * the chart area. */
+  function canvasX(event: MouseEvent): number {
+    if (!chart || !chartCanvas.value) return 0
+    const x = event.clientX - chartCanvas.value.getBoundingClientRect().left
+    return Math.min(Math.max(x, chart.chartArea.left), chart.chartArea.right)
+  }
+
+  function onMouseDown(event: MouseEvent) {
+    if (!chart || !chartCanvas.value || event.button !== 0) return
+    const rect = chartCanvas.value.getBoundingClientRect()
+    const x = event.clientX - rect.left
+    const y = event.clientY - rect.top
+    const area = chart.chartArea
+    if (x < area.left || x > area.right || y < area.top || y > area.bottom) return
+    event.preventDefault()
+    drag = { start: x, current: x }
+    window.addEventListener('mousemove', onMouseMove)
+    window.addEventListener('mouseup', onMouseUp)
+    window.addEventListener('keydown', onKeyDown)
+  }
+
+  function onMouseMove(event: MouseEvent) {
+    if (!chart || !drag) return
+    drag.current = canvasX(event)
+    chart.draw()
+  }
+
+  function stopDrag() {
+    drag = null
+    window.removeEventListener('mousemove', onMouseMove)
+    window.removeEventListener('mouseup', onMouseUp)
+    window.removeEventListener('keydown', onKeyDown)
+    if (chart) chart.draw()
+  }
+
+  function onMouseUp(event: MouseEvent) {
+    if (!chart || !drag || !onZoom) return stopDrag()
+    const scale = chart.scales.x
+    const selected = jobMetricZoomRange(
+      drag.start,
+      canvasX(event),
+      (pixel) => scale.getValueForPixel(pixel) ?? 0
+    )
+    stopDrag()
+    if (selected) onZoom(selected)
+  }
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === 'Escape') stopDrag()
+  }
+
+  /* Draw the drag selection over the chart area */
+  const zoomPlugin: Plugin<'line'> = {
+    id: 'jobMetricZoom',
+    afterDraw: (target) => {
+      if (!drag || drag.start === drag.current) return
+      const area = target.chartArea
+      const left = Math.min(drag.start, drag.current)
+      const width = Math.abs(drag.current - drag.start)
+      const context = target.ctx
+      context.save()
+      context.fillStyle = 'rgba(117, 154, 184, 0.15)'
+      context.strokeStyle = 'rgba(117, 154, 184, 0.8)'
+      context.lineWidth = 1
+      context.fillRect(left, area.top, width, area.bottom - area.top)
+      context.strokeRect(left, area.top, width, area.bottom - area.top)
+      context.restore()
+    }
+  }
 
   /* Detect dark mode to set darker grid and axis colors */
   if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -224,12 +316,21 @@ export function useJobMetricLine(
       chart = new Chart(chartCanvas.value, {
         type: 'line',
         data: { datasets: datasets() },
-        options: options()
+        options: options(),
+        plugins: onZoom ? [zoomPlugin] : []
       })
+      if (onZoom) {
+        chartCanvas.value.style.cursor = 'crosshair'
+        chartCanvas.value.addEventListener('mousedown', onMouseDown)
+      }
     }
   })
 
   onUnmounted(() => {
+    if (onZoom) {
+      stopDrag()
+      chartCanvas.value?.removeEventListener('mousedown', onMouseDown)
+    }
     if (chart) {
       chart.destroy()
       chart = null

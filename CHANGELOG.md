@@ -67,6 +67,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     metrics per node or per GPU, select nodes or GPUs and zoom on a time range,
     with options kept in URL query (#288).
   - Hide jobs metrics charts without `jobs-metrics-view` permission (#288).
+  - Zoom on a time range by dragging on the chart in fullscreen view of jobs
+    metrics charts (#288).
 - pkgs:
   - Add dependency on _paramiko_ external library in _dev_ extra package.
   - Add dependency on three.js in frontend.

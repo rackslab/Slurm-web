@@ -31,14 +31,25 @@ const props = withDefaults(
     fullscreenRoute?: RouteLocationRaw
     /* True when the chart is displayed in fullscreen view */
     fullscreen?: boolean
+    /* True when a time range can be selected by dragging on the chart, the
+     * selected range is emitted with zoom event. */
+    zoomable?: boolean
     /* Origin of relative times in timestamp (milliseconds), start of the range
      * by default. */
     origin?: number
     /* True to display times relative to origin on x-axis */
     relative?: boolean
   }>(),
-  { fullscreenRoute: undefined, fullscreen: false, origin: undefined, relative: false }
+  {
+    fullscreenRoute: undefined,
+    fullscreen: false,
+    zoomable: false,
+    origin: undefined,
+    relative: false
+  }
 )
+
+const emit = defineEmits<{ zoom: [range: JobMetricRange] }>()
 
 const router = useRouter()
 const chartCanvas = useTemplateRef<HTMLCanvasElement>('chartCanvas')
@@ -63,7 +74,14 @@ const axis = computed(
   })
 )
 
-useJobMetricLine(chartCanvas, props.unit, toRef(props, 'series'), toRef(props, 'range'), axis)
+useJobMetricLine(
+  chartCanvas,
+  props.unit,
+  toRef(props, 'series'),
+  toRef(props, 'range'),
+  axis,
+  props.zoomable ? (range: JobMetricRange) => emit('zoom', range) : undefined
+)
 </script>
 
 <template>

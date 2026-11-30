@@ -10,7 +10,11 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { LocationQueryRaw } from 'vue-router'
-import { AdjustmentsHorizontalIcon, XMarkIcon } from '@heroicons/vue/24/outline'
+import {
+  AdjustmentsHorizontalIcon,
+  MagnifyingGlassMinusIcon,
+  XMarkIcon
+} from '@heroicons/vue/24/outline'
 import { useClusterDataPoller } from '@/composables/DataPoller'
 import { useRuntimeStore } from '@/stores/runtime'
 import { isJobMetricChartId, useJobMetricsCharts } from '@/composables/JobMetricsCharts'
@@ -24,6 +28,7 @@ import JobMetricSettingsPane from '@/components/job/JobMetricSettingsPane.vue'
 import ErrorAlert from '@/components/ErrorAlert.vue'
 import LoadingSpinner from '@/components/LoadingSpinner.vue'
 import type { SlurmJobDetail } from '@/composables/gateway/slurm/types'
+import type { JobMetricRange } from '@/composables/charts/JobMetricLine'
 
 /* Fullscreen view of a job metric chart, with the metric given by the route. */
 const { cluster, id, metric } = defineProps<{ cluster: string; id: number; metric: string }>()
@@ -157,6 +162,26 @@ const jobEnd = computed(() => {
   const end = displayedRun.value?.time.end ?? 0
   return end && end < now ? end : now
 })
+
+/* Zoom on the time range selected by dragging on the chart (in milliseconds).
+ * The range is clamped to the job time range, bounds equal to the job bounds
+ * are left undefined to follow the job like in settings drawer. */
+function zoomTo(selected: JobMetricRange) {
+  const zoomStart = Math.max(Math.floor(selected.min / 1000), jobStart.value)
+  const zoomEnd = Math.min(Math.ceil(selected.max / 1000), jobEnd.value)
+  if (zoomEnd <= zoomStart) return
+  updateSettings({
+    start: zoomStart > jobStart.value ? zoomStart : undefined,
+    end: zoomEnd < jobEnd.value ? zoomEnd : undefined
+  })
+}
+
+/* True when the chart is restricted to a time range */
+const zoomed = computed(() => start.value !== undefined || end.value !== undefined)
+
+function resetZoom() {
+  updateSettings({ start: undefined, end: undefined })
+}
 
 const chart = computed(() => displayedCharts.value.find((chart) => chart.id === metric))
 
@@ -330,6 +355,16 @@ function navigationClasses(
       <div v-else></div>
       <div class="flex items-center justify-end gap-3">
         <button
+          v-if="chart && zoomed"
+          type="button"
+          class="bg-slurmweb dark:bg-slurmweb-verydark hover:bg-slurmweb-darker focus-visible:outline-slurmweb inline-flex items-center gap-x-1.5 rounded-md px-3 py-2 text-sm font-semibold text-white shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2"
+          data-testid="job-metric-zoom-reset"
+          @click="resetZoom()"
+        >
+          <MagnifyingGlassMinusIcon class="-ml-0.5 h-5 w-5" aria-hidden="true" />
+          Reset zoom
+        </button>
+        <button
           v-if="chart"
           type="button"
           class="bg-slurmweb dark:bg-slurmweb-verydark hover:bg-slurmweb-darker focus-visible:outline-slurmweb inline-flex items-center gap-x-1.5 rounded-md px-3 py-2 text-sm font-semibold text-white shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -374,8 +409,10 @@ function navigationClasses(
         :range="range"
         :loaded="metrics.loaded.value"
         :fullscreen="true"
+        :zoomable="true"
         :origin="jobStart * 1000"
         :relative="relative"
+        @zoom="zoomTo"
       />
       <JobMetricSettingsPane
         v-model:open="settingsOpen"
