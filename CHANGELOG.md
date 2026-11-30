@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - pkgs:
   - Bump minimal required version of RacksDB to 0.8.0 (#289).
   - Bump minimal required version of RFL.web to 1.11.0 (#797).
+  - Bump minimal required version of RFL.authentication to 1.11.0 for paged
+    LDAP search support (#795).
 - conf: Bump default value of `[agents]` > `racksdb_version` gateway setting to
   _0.8.0_ (#289).
 - docs:
@@ -59,6 +61,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - gateway: Report LDAP errors in `/api/users` responses, for example when the
   LDAP server size limit is exceeded, instead of a generic internal server error
   (#794).
+- gateway: Retrieve LDAP users with paged search to avoid server size limit
+  errors when listing users, in both the gateway and `slurm-web-ldap-check`
+  (#444).
 
 ## [7.1.0] - 2026-11-10
 
