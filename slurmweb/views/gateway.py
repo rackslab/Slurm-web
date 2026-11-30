@@ -11,6 +11,7 @@ import asyncio
 import jinja2
 from flask import Response, current_app, jsonify, request, abort, render_template
 import aiohttp
+from rfl.authentication.errors import LDAPAuthenticationError
 from rfl.web.tokens import check_jwt
 from rfl.core.asyncio import asyncio_run
 
@@ -132,11 +133,16 @@ def users():
         err = "Unable to retrieve users when authentication is disabled"
         logger.warning(err)
         abort(501, err)
+    # Report LDAP errors (eg. server unreachable, size limit exceeded) with a
+    # descriptive JSON error instead of a generic internal server error.
+    try:
+        entries = current_app.authentifier.users()
+    except LDAPAuthenticationError as err:
+        msg = f"Unable to retrieve users: {err}"
+        logger.warning(msg)
+        abort(500, msg)
     return jsonify(
-        [
-            {"login": user.login, "fullname": user.fullname}
-            for user in current_app.authentifier.users()
-        ]
+        [{"login": user.login, "fullname": user.fullname} for user in entries]
     )
 
 

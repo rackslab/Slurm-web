@@ -56,6 +56,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - front: Show account in job page again with Slurm REST API >= 0.0.43 by using
   job `account` field instead of `association.account`, always empty with these
   versions (SchedMD bug 24215).
+- gateway: Report LDAP errors in `/api/users` responses, for example when the
+  LDAP server size limit is exceeded, instead of a generic internal server error
+  (#794).
 
 ## [7.1.0] - 2026-11-10
 
