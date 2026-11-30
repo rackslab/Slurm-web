@@ -64,9 +64,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     OpenLDAP in LDAP authentication troubleshooting section (#796).
 
 ### Fixed
-- front: Show account in job page again with Slurm REST API >= 0.0.43 by using
-  job `account` field instead of `association.account`, always empty with these
-  versions (SchedMD bug 24215).
+- front:
+  - Show account in job page again with Slurm REST API >= 0.0.43 by using job
+    `account` field instead of `association.account`, always empty with these
+    versions (SchedMD bug 24215).
+  - Show job state reason in job page for pending jobs only, as Slurm keeps
+    outdated reasons in accounting after jobs start, and fix its style in dark
+    mode.
 - gateway: Report LDAP errors in `/api/users` responses, for example when the
   LDAP server size limit is exceeded, instead of a generic internal server error
   (#794).

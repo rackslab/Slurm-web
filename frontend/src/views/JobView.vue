@@ -94,6 +94,10 @@ const selectedRunIndex = computed({
 /* Job run currently displayed */
 const job = computed((): SlurmJobDetail | undefined => runs.value[selectedRunIndex.value])
 
+/* Slurm keeps the state reason in accounting after the job leaves the pending
+ * state, it is relevant for pending jobs only. */
+const isPending = computed(() => job.value?.state.current.includes('PENDING') ?? false)
+
 const displayTags = ref<Record<JobField, { show: boolean; highlight: boolean }>>({
   user: { show: false, highlight: false },
   group: { show: false, highlight: false },
@@ -263,9 +267,14 @@ onMounted(() => {
             All job settings
           </p>
         </div>
-        <div>
+        <div class="flex flex-col items-end gap-1">
           <JobStatusBadge :status="job.state.current" :large="true" />
-          <span v-if="job.state.reason != 'None'">{{ job.state.reason }}</span>
+          <span
+            v-if="isPending && job.state.reason != 'None'"
+            id="job-state-reason"
+            class="text-sm text-gray-500 dark:text-gray-400"
+            >{{ job.state.reason }}</span
+          >
         </div>
       </div>
       <div class="flex flex-wrap">
