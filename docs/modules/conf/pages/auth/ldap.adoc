@@ -146,6 +146,9 @@ Some common errors and their potential causes:
 |Empty or wrong groups
 |`group_base`, group object classes, `lookup_as_user`
 
+|Size limit exceeded or incomplete users list
+|`page_size` lower than the server maximum page size
+
 |User cannot sign in despite valid directory account
 |`restricted_groups` on gateway; group names must match policy `@group` entries
 |===
