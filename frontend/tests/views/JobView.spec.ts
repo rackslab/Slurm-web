@@ -92,6 +92,34 @@ describe('JobView.vue', () => {
     expect(wrapper.get('dl div#user').classes('bg-slurmweb-light')).toBe(true)
     expect(wrapper.get('dl div#group').classes('bg-slurmweb-light')).toBe(false)
   })
+  test('display state reason of pending job', () => {
+    mockClusterDataPoller.data.value = {
+      ...jobRunning,
+      state: { current: ['PENDING'], reason: 'Priority' }
+    }
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: {
+        cluster: 'foo',
+        id: 1234
+      }
+    })
+    expect(wrapper.get('#job-state-reason').text()).toBe('Priority')
+  })
+  test('hide outdated state reason of running job', () => {
+    mockClusterDataPoller.data.value = {
+      ...jobRunning,
+      state: { current: ['RUNNING'], reason: 'BeginTime' }
+    }
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: {
+        cluster: 'foo',
+        id: 1234
+      }
+    })
+    expect(wrapper.find('#job-state-reason').exists()).toBe(false)
+  })
   test('run selector hidden without previous runs', () => {
     mockClusterDataPoller.data.value = jobRunning
     mockClusterDataPoller.loaded.value = true
