@@ -450,6 +450,15 @@ ldap:
     ex:
     - admins
     - biology
+  page_size:
+    type: int
+    default: 500
+    doc: |
+      Maximum number of entries requested per page when listing users and
+      groups from the LDAP directory with the Simple Paged Results control
+      (RFC 2696). Lower this value if the directory enforces a smaller
+      maximum page size, or raise it to reduce the number of round trips on
+      large directories.
 
 jwt:
   key:

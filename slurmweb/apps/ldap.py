@@ -49,6 +49,7 @@ class SlurmwebAppLDAPCheck(SlurmwebGenericApp):
             bind_password=bind_password,
             restricted_groups=self.settings.ldap.restricted_groups,
             lookup_as_user=self.settings.ldap.lookup_as_user,
+            page_size=self.settings.ldap.page_size,
         )
         try:
             users = self.authentifier.users(with_groups=True)

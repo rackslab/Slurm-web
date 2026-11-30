@@ -367,6 +367,7 @@ class SlurmwebAppGateway(SlurmwebWebApp, RFLTokenizedWebApp):
             restricted_groups=self.settings.ldap.restricted_groups,
             lookup_user_dn=self.settings.ldap.lookup_user_dn,
             lookup_as_user=self.settings.ldap.lookup_as_user,
+            page_size=self.settings.ldap.page_size,
         )
 
     def _oidc_redirect_uri(self) -> str:
