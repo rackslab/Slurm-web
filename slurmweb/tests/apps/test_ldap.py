@@ -16,8 +16,8 @@ from ..lib.gateway import TestGatewayConfBase
 
 
 class TestLDAPCheckApp(TestGatewayConfBase):
-    def setup(self, ldap=False):
-        self.setup_gateway_conf(ldap=ldap)
+    def setup(self, ldap=False, **conf_overrides):
+        self.setup_gateway_conf(ldap=ldap, **conf_overrides)
         self.app = SlurmwebAppLDAPCheck(
             SlurmwebAppSeed.with_parameters(
                 debug=False,
@@ -57,9 +57,19 @@ class TestLDAPCheckApp(TestGatewayConfBase):
             self.app.run()
             self.assertEqual(stdout.getvalue(), "No user found in LDAP directory.\n")
         mock_ldap_authentifier.assert_called_once()
+        self.assertEqual(mock_ldap_authentifier.call_args[1]["page_size"], 500)
         mock_ldap_authentifier.return_value.users.assert_called_once_with(
             with_groups=True
         )
+
+    @mock.patch("slurmweb.apps.ldap.LDAPAuthentifier")
+    def test_run_custom_page_size(self, mock_ldap_authentifier):
+        self.setup(ldap=True, ldap_page_size=100)
+        mock_ldap_authentifier.return_value.users.return_value = []
+        with mock.patch("sys.stdout", new=io.StringIO()):
+            self.app.run()
+        mock_ldap_authentifier.assert_called_once()
+        self.assertEqual(mock_ldap_authentifier.call_args[1]["page_size"], 100)
 
     @mock.patch("slurmweb.apps.ldap.LDAPAuthentifier")
     def test_run_print_users(self, mock_ldap_authentifier):

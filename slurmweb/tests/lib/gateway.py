@@ -63,6 +63,9 @@ method=ldap
 
 [ldap]
 uri=ldap://localhost
+{% if ldap_page_size is defined %}
+page_size={{ ldap_page_size }}
+{% endif %}
 {% elif oidc %}
 [authentication]
 enabled=yes
