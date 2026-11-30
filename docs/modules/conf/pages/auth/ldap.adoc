@@ -97,6 +97,9 @@ include::partial$restart/gateway.adoc[]
 [#troubleshooting]
 == Troubleshooting
 
+[#ldap-check]
+=== Configuration check
+
 A utility is available to validate LDAP configuration: `slurm-web ldap-check`.
 This command is installed with Slurm-web gateway. It validates
 xref:conf:conf/gateway.adoc#_ldap[LDAP settings] in the gateway configuration
@@ -147,11 +150,119 @@ Some common errors and their potential causes:
 |`group_base`, group object classes, `lookup_as_user`
 
 |Size limit exceeded or incomplete users list
-|`page_size` lower than the server maximum page size
+|Server limit on the total number of entries returned by paged searches, see
+<<size-limit>>; `page_size` lower than the server maximum page size
 
 |User cannot sign in despite valid directory account
 |`restricted_groups` on gateway; group names must match policy `@group` entries
 |===
+
+[#size-limit]
+=== Size limits
+
+Slurm-web lists all users of the LDAP directory in two cases:
+
+* in the jobs view, to fill the user filter, with `GET /api/users` requests on
+  the gateway;
+* in `slurm-web ldap-check` command output.
+
+In both cases, the gateway searches all entries of `user_class` object class in
+`user_base` subtree, with the Simple Paged Results control
+(https://www.rfc-editor.org/rfc/rfc2696[RFC 2696]). With this control, entries
+are retrieved in multiple pages to avoid the size limit of the server on single
+search requests. However, some LDAP servers also enforce a limit on the total
+number of entries returned by paged searches. When the directory contains more
+users than this limit, the users listing fails with this error:
+
+[source]
+----
+LDAP server size limit exceeded on users search in base ou=people,dc=example,dc=org, the server size limit for paged results must be raised
+----
+
+This error is reported in the gateway logs and in `GET /api/users` responses.
+Run `slurm-web ldap-check` to detect it, as this command performs the same
+users search with the same settings and identity as the gateway.
+
+==== Page size
+
+The xref:conf:conf/gateway.adoc#_ldap[`page_size`] setting in `[ldap]` section
+(500 by default) controls the number of entries requested in each page of the
+paged searches. It does not change the limit on the total number of entries
+enforced by the server:
+
+* Lower `page_size` when the server rejects or truncates pages because its
+  maximum page size is smaller.
+* Raise `page_size` to reduce the number of round trips with the server on large
+  directories.
+
+Changing `page_size` does not fix the _size limit exceeded_ error described
+above. The total limit must be raised on the server, as described in the
+following sections.
+
+==== OpenLDAP
+
+By default, OpenLDAP limits the number of entries returned by searches to 500
+(`olcSizeLimit: 500`). When `size.prtotal` limit is not set, this limit also
+applies to the total number of entries returned by paged searches. Sites with
+more than 500 users must raise this limit for the identity used by the gateway
+to search the directory.
+
+When `bind_dn` is defined in `[ldap]` section of the gateway configuration,
+raise the limit for this DN only. For example, with
+`bind_dn=cn=slurm-web,ou=apps,dc=example,dc=org`, create file
+[.path]#`slurm-web-limits.ldif`# with this content:
+
+[source,ldif]
+----
+dn: olcDatabase={1}mdb,cn=config
+changetype: modify
+add: olcLimits
+olcLimits: dn.exact="cn=slurm-web,ou=apps,dc=example,dc=org" size.prtotal=unlimited
+----
+
+NOTE: The index of the database (`{1}` in `olcDatabase={1}mdb`) and its backend
+may differ on your server. Run
+`ldapsearch -Y EXTERNAL -H ldapi:/// -b cn=config '(olcSuffix=*)' dn` to find
+the DN of the database that contains `user_base`.
+
+Then apply this modification on the OpenLDAP server:
+
+[source,console]
+----
+# ldapmodify -Y EXTERNAL -H ldapi:/// -f slurm-web-limits.ldif
+----
+
+When `bind_dn` is not defined, the gateway searches the directory anonymously.
+In this case, the limit must be raised for anonymous users with this line
+instead:
+
+[source,ldif]
+----
+olcLimits: anonymous size.prtotal=unlimited
+----
+
+TIP: Raising the size limit for anonymous users allows anyone who can reach the
+LDAP server to dump the whole directory. It is recommended to define a
+dedicated `bind_dn` for Slurm-web and to raise the limit for this DN only.
+
+==== Active Directory
+
+Active Directory does not limit the total number of entries returned by paged
+searches. Its `MaxPageSize` LDAP policy (1000 by default) only limits the
+number of entries in each page. The `page_size` setting must not exceed this
+value.
+
+==== Performance
+
+After the paged search of users entries, the gateway sends one additional LDAP
+search per user to retrieve its full name and primary group. The
+`slurm-web ldap-check` command also sends one more LDAP search per user to
+retrieve its groups. The duration of users listing then grows with the number
+of users in the directory. When `user_base` contains entries that are not
+cluster users, consider restricting `user_base` or `user_class` to reduce the
+number of entries returned by the search. Note that these settings are also
+used to look up users at sign-in: users outside of the restricted scope are not
+able to sign in anymore.
 
 .More details
 ****
