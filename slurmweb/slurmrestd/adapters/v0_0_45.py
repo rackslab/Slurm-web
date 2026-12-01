@@ -5,6 +5,7 @@
 # SPDX-License-Identifier: MIT
 
 import logging
+import typing as t
 from .base import BaseAdapter
 
 
@@ -34,15 +35,6 @@ class AdapterV0_0_45(BaseAdapter):
 
     GET /slurm/v{version}/default/topology
     + endpoint
-    → endpoint not used by Slurm-web
-
-    GET /slurm/v{version}/diag/
-    + responses.200.properties.statistics.properties.bf_exit.properties.node_unavail
-    + responses.200.properties.statistics.properties.bf_exit.properties.config_changed
-    + responses.200.properties.statistics.properties.bf_exit.properties.part_changed
-    + responses.200.properties.statistics.properties.bf_exit.properties.node_changed
-    + responses.200.properties.statistics.properties.bf_exit.properties.job_changed
-    + responses.200.properties.statistics.properties.bf_exit.properties.resv_changed
     → endpoint not used by Slurm-web
 
     GET /slurm/v{version}/job/{job_id}
@@ -266,3 +258,27 @@ class AdapterV0_0_45(BaseAdapter):
     + requestBody.properties.qos.items.properties.limits.properties.tres
     → endpoint not used by Slurm-web
     """
+
+    def adapt_slurm_statistics(self, data: t.Any) -> t.Any:
+        """Adapt scheduling statistics data.
+
+        GET /slurm/v{version}/diag/
+        + responses.200.[…].statistics.properties.bf_exit.properties.node_unavail
+        + responses.200.[…].statistics.properties.bf_exit.properties.config_changed
+        + responses.200.[…].statistics.properties.bf_exit.properties.part_changed
+        + responses.200.[…].statistics.properties.bf_exit.properties.node_changed
+        + responses.200.[…].statistics.properties.bf_exit.properties.job_changed
+        + responses.200.[…].statistics.properties.bf_exit.properties.resv_changed
+        → Initialize missing backfill exit reasons counters to 0.
+        """
+        if isinstance(data, dict) and isinstance(data.get("bf_exit"), dict):
+            for reason in (
+                "node_unavail",
+                "config_changed",
+                "part_changed",
+                "node_changed",
+                "job_changed",
+                "resv_changed",
+            ):
+                data["bf_exit"].setdefault(reason, 0)
+        return data

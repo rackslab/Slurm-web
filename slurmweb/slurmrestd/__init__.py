@@ -512,6 +512,9 @@ class Slurmrestd:
     def qos(self: str, **kwargs):
         return self._request("slurmdb", "qos", "qos", **kwargs)
 
+    def diag(self, **kwargs) -> t.Dict[str, t.Any]:
+        return self._request("slurm", "diag", "statistics", **kwargs)
+
     def accounts_coordinators(self) -> t.Dict[str, t.List[str]]:
         """Return mapping of account names to the sorted list of their effective
         coordinators logins. As in Slurm, coordinators of an account are also
@@ -718,6 +721,9 @@ class SlurmrestdFiltered(SlurmrestdAdapter):
     def qos(self: str):
         return SlurmrestdFiltered.filter_fields(super().qos(), self.filters.qos)
 
+    def diag(self):
+        return SlurmrestdFiltered.filter_fields(super().diag(), self.filters.diag)
+
 
 class SlurmrestdFilteredCached(SlurmrestdFiltered):
     def __init__(
@@ -802,6 +808,9 @@ class SlurmrestdFilteredCached(SlurmrestdFiltered):
 
     def qos(self):
         return self._cached(CacheKey("qos"), self.cache.qos, super().qos)
+
+    def diag(self):
+        return self._cached(CacheKey("diag"), self.cache.diag, super().diag)
 
     def accounts_coordinators(self):
         return self._cached(

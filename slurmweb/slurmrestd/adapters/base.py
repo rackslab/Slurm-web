@@ -65,3 +65,7 @@ class BaseAdapter:
     def adapt_slurm_ping(self, data: t.Any) -> t.Any:
         """Adapt ping data."""
         return data
+
+    def adapt_slurm_statistics(self, data: t.Any) -> t.Any:
+        """Adapt scheduling statistics data."""
+        return data

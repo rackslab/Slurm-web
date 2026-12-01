@@ -290,6 +290,11 @@ def associations():
     return jsonify(slurmrest("associations"))
 
 
+@rbac_action("diag-view")
+def diag():
+    return jsonify(slurmrest("diag"))
+
+
 @rbac_action("cache-view")
 def cache_stats():
     if current_app.cache is None:

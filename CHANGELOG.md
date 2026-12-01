@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `jobs-view-past-own` actions (#260).
   - Return previous runs of requeued jobs stored in accounting in
     `previous_runs` key of individual job response (#777).
+  - Add `/diag` endpoint to retrieve Slurm scheduling statistics, similarly to
+    `sdiag` command, restricted by `diag-view` action (#272).
+  - Implement adaptation of scheduling statistics from Slurm REST API v0.0.45
+    to v0.0.46 with new backfill exit reasons counters (#272).
 - front:
   - Support `jobs-view-coord` and `jobs-view-past-coord` permissions in jobs
     menu, scope toggles and node jobs (#260).
