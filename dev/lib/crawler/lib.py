@@ -265,13 +265,17 @@ class DevelopmentHostCluster:
         query: str,
         headers: dict[str, str] | None = None,
         params: dict[str, str] | list[tuple[str, str]] | None = None,
+        method: str = "GET",
+        json: dict[str, t.Any] | None = None,
     ) -> requests.Response:
-        """Send GET HTTP request to slurmrestd and return Response object.
+        """Send HTTP request to slurmrestd and return Response object.
 
         Args:
             query: Query path to append to prefix.
             headers: Optional HTTP headers. If None, uses auth headers.
             params: Query string as a dict or list of pairs (for repeated keys).
+            method: HTTP method of the request (e.g. "GET", "POST", "DELETE").
+            json: Optional JSON body of the request.
 
         Returns:
             requests.Response object.
@@ -282,8 +286,12 @@ class DevelopmentHostCluster:
         if headers is None:
             headers = self.auth.headers()
         try:
-            return self.session.get(
-                f"{self.prefix}/{query}", headers=headers, params=params
+            return self.session.request(
+                method,
+                f"{self.prefix}/{query}",
+                headers=headers,
+                params=params,
+                json=json,
             )
         except requests.exceptions.ConnectionError as err:
             raise RuntimeError(f"Unable to connect to slurmrestd: {err}") from err
@@ -1207,6 +1215,57 @@ class DevelopmentHostCluster:
             cleanup_state["jobs"].append((user, job_id))
         return cleanup_state
 
+    def setup_for_job_control(self) -> tuple[dict, dict[str, int]]:
+        """Setup cluster for job-control asset.
+
+        Returns:
+            Cleanup state for teardown, and fixture job IDs keyed by role: a
+            pending job to hold, release and cancel, a running job which cannot be
+            held and a completed job which cannot be cancelled.
+        """
+        cleanup_state: dict[str, t.Any] = {"jobs": []}
+        fixture_job_ids: dict[str, int] = {}
+        user = self.pick_user()
+
+        # Completed job first, it is still known by slurmctld (until MinJobAge)
+        # when cancel is requested.
+        job_id = self.submit(
+            user,
+            {"tasks": 1},
+            duration=1,
+            wait_running=False,
+        )
+        fixture_job_ids["completed"] = job_id
+        cleanup_state["jobs"].append((user, job_id))
+        self.wait_for_job_state(
+            job_id,
+            {"COMPLETED"},
+            timeout_sec=180,
+            abort_states=("FAILED", "TIMEOUT", "CANCELLED"),
+        )
+
+        job_id = self.submit(
+            user,
+            {"tasks": 1},
+            duration=600,
+            timelimit=15,
+            wait_running=True,
+            wait_running_timeout_sec=180,
+        )
+        fixture_job_ids["running"] = job_id
+        cleanup_state["jobs"].append((user, job_id))
+
+        job_id = self.submit(
+            user,
+            {"tasks": 1, "begin_time": "now+1hour"},
+            duration=30,
+            wait_running=False,
+        )
+        fixture_job_ids["pending"] = job_id
+        cleanup_state["jobs"].append((user, job_id))
+
+        return cleanup_state, fixture_job_ids
+
     def setup_for_jobs_node(self) -> dict:
         """Submit running jobs so nodes are ALLOCATED or MIXED."""
         cleanup_state: dict[str, t.Any] = {"jobs": []}
@@ -1852,7 +1911,7 @@ class TokenizedComponentCrawler(ComponentCrawler):
             return requests.get(f"{self.url}{query}", headers=headers, params=params)
         elif method == "POST":
             kwargs = {}
-            if content:
+            if content is not None:
                 kwargs["json"] = content
             return requests.post(f"{self.url}{query}", headers=headers, **kwargs)
         else:

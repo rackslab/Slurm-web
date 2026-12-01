@@ -217,6 +217,18 @@ class SlurmrestdCrawler(ComponentCrawler):
             Asset("reservations", "slurm-reservations", self._crawl_reservations),
             Asset("associations", "slurmdb-associations", self._crawl_associations),
             Asset("diag", "slurm-diag", self._crawl_diag),
+            Asset(
+                "job-control",
+                [
+                    "slurm-job-hold",
+                    "slurm-job-held",
+                    "slurmdb-job-held",
+                    "slurm-job-release",
+                    "slurm-job-cancel",
+                    "slurm-job-cancel-error",
+                ],
+                self._crawl_job_control,
+            ),
         }
 
         super().__init__(
@@ -240,9 +252,11 @@ class SlurmrestdCrawler(ComponentCrawler):
         """Get HTTP response from slurmrestd using cluster authentication."""
         if headers is None:
             headers = self.auth.headers()
-        if method != "GET":
+        if method not in ("GET", "POST", "DELETE"):
             raise RuntimeError(f"Unsupported request method {method} for slurmrestd")
-        return self.cluster.query_slurmrestd(query, headers, params=params)
+        return self.cluster.query_slurmrestd(
+            query, headers, params=params, method=method, json=content
+        )
 
     def _crawl_ping(self):
         # Download ping
@@ -905,6 +919,35 @@ class SlurmrestdCrawler(ComponentCrawler):
         self.dump_component_query(
             f"/slurm/v{self.api_version}/diag",
             "slurm-diag",
+        )
+
+    def _crawl_job_control(self):
+        self._cleanup_state, fixture_job_ids = self.cluster.setup_for_job_control()
+        pending = fixture_job_ids["pending"]
+        query = f"/slurm/v{self.api_version}/job/{pending}"
+
+        # Hold pending job and retrieve held job from slurmctld and slurmdbd.
+        self.dump_component_query(
+            query, "slurm-job-hold", method="POST", content={"hold": True}
+        )
+        self.dump_component_query(query, "slurm-job-held")
+        self.dump_component_query(
+            f"/slurmdb/v{self.api_version}/job/{pending}", "slurmdb-job-held"
+        )
+        # Release and cancel pending job.
+        self.dump_component_query(
+            query, "slurm-job-release", method="POST", content={"hold": False}
+        )
+        self.dump_component_query(query, "slurm-job-cancel", method="DELETE")
+
+        # Error reported by slurmctld when cancelling completed job. Since API
+        # v0.0.42, it is reported in status list of an HTTP/200 response without
+        # errors.
+        self.dump_component_query(
+            f"/slurm/v{self.api_version}/job/{fixture_job_ids['completed']}",
+            "slurm-job-cancel-error",
+            method="DELETE",
+            expect_errors=True,
         )
 
     def _crawl_accounts_coordinators(self):

@@ -243,6 +243,17 @@ class GatewayCrawler(TokenizedComponentCrawler):
                 self._crawl_metrics,
             ),
             Asset("cache-stats", "cache-stats", self._crawl_cache_stats),
+            Asset(
+                "job-control",
+                [
+                    "job-hold",
+                    "job-held",
+                    "job-release",
+                    "job-cancel",
+                    "job-cancel-error",
+                ],
+                self._crawl_job_control,
+            ),
         }
 
         super().__init__(
@@ -855,4 +866,30 @@ class GatewayCrawler(TokenizedComponentCrawler):
         self.dump_component_query(
             f"/api/agents/{self.cluster.name}/cache/stats",
             "cache-stats",
+        )
+
+    def _crawl_job_control(self):
+        self._cleanup_state, fixture_job_ids = self.cluster.setup_for_job_control()
+        prefix = f"/api/agents/{self.cluster.name}/job"
+        pending = fixture_job_ids["pending"]
+
+        # Hold pending job and retrieve held job details.
+        self.dump_component_query(
+            f"{prefix}/{pending}/hold", "job-hold", method="POST", content={}
+        )
+        self.dump_component_query(f"{prefix}/{pending}", "job-held")
+        # Release and cancel pending job.
+        for operation in ("release", "cancel"):
+            self.dump_component_query(
+                f"{prefix}/{pending}/{operation}",
+                f"job-{operation}",
+                method="POST",
+                content={},
+            )
+        # Error reported by Slurm when cancelling completed job.
+        self.dump_component_query(
+            f"{prefix}/{fixture_job_ids['completed']}/cancel",
+            "job-cancel-error",
+            method="POST",
+            content={},
         )

@@ -76,6 +76,11 @@ class AgentCrawler(TokenizedComponentCrawler):
             ),
             Asset("cache-stats", "cache-stats", self._crawl_cache_stats),
             Asset("cache-reset", "cache-reset", self._crawl_cache_reset),
+            Asset(
+                "job-control",
+                ["job-hold", "job-release", "job-cancel", "job-cancel-error"],
+                self._crawl_job_control,
+            ),
         }
 
         super().__init__(
@@ -227,6 +232,24 @@ class AgentCrawler(TokenizedComponentCrawler):
         self.dump_component_query(
             f"/v{get_version()}/cache/reset",
             "cache-reset",
+            method="POST",
+            content={},
+        )
+
+    def _crawl_job_control(self):
+        self._cleanup_state, fixture_job_ids = self.cluster.setup_for_job_control()
+        pending = fixture_job_ids["pending"]
+        for operation in ("hold", "release", "cancel"):
+            self.dump_component_query(
+                f"/v{get_version()}/job/{pending}/{operation}",
+                f"job-{operation}",
+                method="POST",
+                content={},
+            )
+        # Error reported by Slurm when cancelling completed job.
+        self.dump_component_query(
+            f"/v{get_version()}/job/{fixture_job_ids['completed']}/cancel",
+            "job-cancel-error",
             method="POST",
             content={},
         )
