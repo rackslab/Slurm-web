@@ -183,6 +183,32 @@ its sub-accounts. Users with `jobs-view` or `jobs-view-past` still see all
 users' jobs for the corresponding scope.
 ====
 
+.Show example to control jobs with different scopes
+[%collapsible]
+====
+[source,ini]
+----
+[roles]
+user=ALL
+admin=@it
+
+[user]
+actions=stats-view,jobs-view-own,jobs-view-coord,jobs-cancel-own,jobs-hold-own,jobs-cancel-coord
+
+[admin]
+actions=stats-view,jobs-view,jobs-cancel,jobs-hold
+----
+
+This policy grants job control permissions with three different scopes:
+
+* Authenticated users with the *user* role can cancel, hold and release their
+  own jobs in job details page.
+* Slurm accounts coordinators with the *user* role are also allowed to cancel
+  the jobs of the accounts they coordinate, including their sub-accounts.
+* Members of _it_ group with the *admin* role can cancel, hold and release all
+  users jobs.
+====
+
 [#actions]
 == Available Actions
 

@@ -51,6 +51,32 @@ accounting.
 coordinated by the current user, including their sub-accounts.
 
 
+|jobs-cancel
+|Permission to cancel all users active jobs.
+
+
+|jobs-cancel-own
+|Permission to cancel only the current user's own active jobs.
+
+
+|jobs-cancel-coord
+|Permission to cancel active jobs of the accounts coordinated by the current
+user, including their sub-accounts.
+
+
+|jobs-hold
+|Permission to hold and release all users pending jobs.
+
+
+|jobs-hold-own
+|Permission to hold and release only the current user's own pending jobs.
+
+
+|jobs-hold-coord
+|Permission to hold and release pending jobs of the accounts coordinated by
+the current user, including their sub-accounts.
+
+
 |nodes-view
 |Get _Resources_ entry in main menu and permission to view the list of
 compute nodes in cluster with their status in Slurm.

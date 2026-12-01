@@ -93,6 +93,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Add `diag-view` action in authorization policy guide full example (#272).
   - Explain LDAP server size limits for users listing and how to raise them on
     OpenLDAP in LDAP authentication troubleshooting section (#796).
+  - Add job control example in authorization policy guide (#282).
 - agent: Return JSON error responses for HTTP/400 Bad Request errors.
 
 ### Fixed
