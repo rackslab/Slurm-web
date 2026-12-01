@@ -110,7 +110,7 @@ actions=stats-view
 actions=stats-view,jobs-view,jobs-view-past,accounts-view
 
 [admin]
-actions=nodes-view,partitions-view,qos-view,reservations-view
+actions=nodes-view,partitions-view,qos-view,reservations-view,diag-view
 ----
 
 Anonymous role is enabled in this authorization policy. It is assigned to all
@@ -124,7 +124,7 @@ Two other roles are defined in this authorization policy:
   `accounts-view` actions.
 * *admin* role is assigned to all members of _it_ LDAP group and _jdoe_
   individual user. Users with this role haves permissions on `nodes-view`,
-  `partitions-view`, `qos-view` and `reservations-view` actions.
+  `partitions-view`, `qos-view`, `reservations-view` and `diag-view` actions.
 
 Members of _it_ group and _jdoe_ inherit both *user* and *admin* roles with the
 union of all granted actions.
