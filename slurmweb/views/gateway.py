@@ -301,6 +301,12 @@ def accounts(cluster: str):
 
 @check_jwt
 @validate_cluster
+def diag(cluster: str):
+    return proxy_agent(cluster, "diag", request.token)
+
+
+@check_jwt
+@validate_cluster
 def associations(cluster: str):
     return proxy_agent(cluster, "associations", request.token)
 
