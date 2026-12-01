@@ -265,6 +265,24 @@ def job(cluster: str, job: int):
 
 @check_jwt
 @validate_cluster
+def job_cancel(cluster: str, job: int):
+    return proxy_agent(cluster, f"job/{job}/cancel", request.token)
+
+
+@check_jwt
+@validate_cluster
+def job_hold(cluster: str, job: int):
+    return proxy_agent(cluster, f"job/{job}/hold", request.token)
+
+
+@check_jwt
+@validate_cluster
+def job_release(cluster: str, job: int):
+    return proxy_agent(cluster, f"job/{job}/release", request.token)
+
+
+@check_jwt
+@validate_cluster
 def nodes(cluster: str):
     return proxy_agent(cluster, "nodes", request.token)
 

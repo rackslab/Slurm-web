@@ -30,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Invalidate cached job and jobs list after job control operations (#282).
 - gateway: Add `/api/agents/<cluster>/diag` endpoint to proxy scheduling
   statistics requests to agents (#272).
+- gateway: Add `/api/agents/<cluster>/job/<id>/{cancel,hold,release}`
+  endpoints to proxy job control requests to agents (#282).
 - front:
   - Support `jobs-view-coord` and `jobs-view-past-coord` permissions in jobs
     menu, scope toggles and node jobs (#260).
