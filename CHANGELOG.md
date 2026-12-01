@@ -78,8 +78,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Bump minimal required version of RFL.web to 1.11.0 (#797).
   - Bump minimal required version of RFL.authentication to 1.11.0 for paged
     LDAP search support (#795).
-- conf: Bump default value of `[agents]` > `racksdb_version` gateway setting to
-  _0.8.0_ (#289).
+- conf:
+  - Bump default value of `[agents]` > `racksdb_version` gateway setting to
+    _0.8.0_ (#289).
+  - Add `job_state` and `state_reason` in default `[filters]` > `ctldjob` agent
+    setting (#282).
 - docs:
   - Mention 3D layout of resources diagrams in overview page with a
     screenshot (#289).
