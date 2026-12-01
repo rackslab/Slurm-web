@@ -55,6 +55,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     role in default vendor policy (#272).
   - Add `[filters]` > `diag` and `[cache]` > `diag` agent settings for
     scheduling statistics (#272).
+  - Introduce `jobs-cancel`, `jobs-cancel-own`, `jobs-cancel-coord`,
+    `jobs-hold`, `jobs-hold-own` and `jobs-hold-coord` actions in authorization
+    policy, with `jobs-cancel-own` and `jobs-hold-own` granted to `user` role in
+    default vendor policy (#282).
 
 ### Changed
 - api: Requests on protected endpoints without bearer token now get
