@@ -65,6 +65,18 @@ class TestCachingService(unittest.TestCase):
         with self.assertRaises(SlurmwebCacheError):
             self.cache.put(CacheKey("whetever"), "value", 10)
 
+    def test_delete(self):
+        self.cache.connection.delete = mock.Mock()
+        self.cache.delete(CacheKey("whetever"))
+        self.cache.connection.delete.assert_called_once_with("whetever")
+
+    def test_delete_connection_error(self):
+        self.cache.connection.delete = mock.Mock(
+            side_effect=redis.exceptions.ConnectionError
+        )
+        with self.assertRaises(SlurmwebCacheError):
+            self.cache.delete(CacheKey("whetever"))
+
     def test_count_miss(self):
         self.cache.connection.sadd = mock.Mock()
         self.cache.connection.incr = mock.Mock()

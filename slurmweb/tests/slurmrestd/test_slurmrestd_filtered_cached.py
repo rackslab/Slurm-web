@@ -119,3 +119,40 @@ class TestSlurmrestdFilteredCached(TestSlurmrestdBase):
             self.slurmrestd.jobs()
         self.slurmrestd.service.get.assert_called_once_with(CacheKey("jobs"))
         self.slurmrestd.service.put.assert_called_once()
+
+    def test_job_control_invalidate_cache(self):
+        self.slurmrestd.service.delete = mock.Mock()
+        for operation in ("cancel", "hold", "release"):
+            with self.subTest(operation=operation):
+                self.slurmrestd.service.delete.reset_mock()
+                with mock.patch(
+                    f"slurmweb.slurmrestd.Slurmrestd.job_{operation}",
+                    return_value={"errors": []},
+                ) as operation_mock:
+                    getattr(self.slurmrestd, f"job_{operation}")(42)
+                operation_mock.assert_called_once_with(42)
+                self.slurmrestd.service.delete.assert_has_calls(
+                    [
+                        mock.call(CacheKey("job-42", "individual-job")),
+                        mock.call(CacheKey("jobs")),
+                    ]
+                )
+
+    def test_job_control_cache_disabled(self):
+        self.settings.cache.enabled = False
+        self.slurmrestd.service.delete = mock.Mock()
+        with mock.patch(
+            "slurmweb.slurmrestd.Slurmrestd.job_cancel", return_value={"errors": []}
+        ):
+            self.slurmrestd.job_cancel(42)
+        self.slurmrestd.service.delete.assert_not_called()
+
+    def test_job_control_error_no_invalidation(self):
+        self.slurmrestd.service.delete = mock.Mock()
+        with mock.patch(
+            "slurmweb.slurmrestd.Slurmrestd.job_hold",
+            side_effect=SlurmwebCacheError("fake error"),
+        ):
+            with self.assertRaises(SlurmwebCacheError):
+                self.slurmrestd.job_hold(42)
+        self.slurmrestd.service.delete.assert_not_called()

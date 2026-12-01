@@ -14,6 +14,8 @@ from slurmweb.version import get_version
 from slurmweb.slurmrestd.errors import (
     SlurmrestConnectionError,
     SlurmrestdInvalidResponseError,
+    SlurmrestdNotFoundError,
+    SlurmrestdInternalError,
 )
 from slurmweb.cache import CachingService
 from slurmweb.views.agent import racksdb_get_version
@@ -991,6 +993,181 @@ class TestAgentViews(TestAgentBase):
                 "name": "Forbidden",
             },
         )
+
+    #
+    # Job control
+    #
+
+    def test_job_control_own(self):
+        # Default vendor policy grants jobs-cancel-own and jobs-hold-own to user role.
+        job = {"job_id": 1, "user": "test", "account": "biology"}
+        for operation in ("cancel", "hold", "release"):
+            with self.subTest(operation=operation):
+                with mock.patch.object(
+                    self.app.slurmrestd, "job", return_value=job
+                ), mock.patch.object(
+                    self.app.slurmrestd, f"job_{operation}"
+                ) as operation_mock, self.assertLogs("slurmweb", level="INFO") as cm:
+                    response = self.client.post(f"/v{get_version()}/job/1/{operation}")
+                operation_mock.assert_called_once_with(1)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json, {"job_id": 1, "operation": operation})
+                verb = {"cancel": "cancelled", "hold": "held", "release": "released"}
+                self.assertEqual(
+                    cm.output,
+                    [f"INFO:slurmweb.views.agent:Job 1 {verb[operation]} by user test"],
+                )
+
+    def test_job_control_own_other_user(self):
+        # Own actions only, the user can view the job of another user but is not
+        # allowed to control it.
+        job = {"job_id": 2, "user": "other", "account": "biology"}
+        for operation, action in (
+            ("cancel", "cancel"),
+            ("hold", "hold"),
+            ("release", "hold"),
+        ):
+            with self.subTest(operation=operation):
+                with mock.patch.object(
+                    self.app.slurmrestd, "job", return_value=job
+                ), mock.patch.object(
+                    self.app.slurmrestd, f"job_{operation}"
+                ) as operation_mock:
+                    response = self.client.post(f"/v{get_version()}/job/2/{operation}")
+                operation_mock.assert_not_called()
+                self.assertEqual(response.status_code, 403)
+                self.assertEqual(
+                    response.json,
+                    {
+                        "code": 403,
+                        "description": (f"User is not allowed to {operation} job 2"),
+                        "name": "Forbidden",
+                    },
+                )
+
+    def test_job_control_broad(self):
+        job = {"job_id": 2, "user": "other", "account": "biology"}
+        with ModifyActionsInPolicy(
+            self.app.policy, "user", add=("jobs-cancel", "jobs-hold")
+        ):
+            for operation in ("cancel", "hold", "release"):
+                with self.subTest(operation=operation):
+                    with mock.patch.object(
+                        self.app.slurmrestd, "job", return_value=job
+                    ), mock.patch.object(
+                        self.app.slurmrestd, f"job_{operation}"
+                    ) as operation_mock:
+                        response = self.client.post(
+                            f"/v{get_version()}/job/2/{operation}"
+                        )
+                    operation_mock.assert_called_once_with(2)
+                    self.assertEqual(response.status_code, 200)
+
+    def test_job_control_coord(self):
+        coordinators = {
+            "root": [],
+            "physic": ["test"],
+            "acoustic": ["test"],
+            "biology": ["other"],
+        }
+        with ModifyActionsInPolicy(
+            self.app.policy,
+            "user",
+            remove=("jobs-cancel-own",),
+            add=("jobs-cancel-coord",),
+        ):
+            for job, status in (
+                ({"job_id": 2, "user": "other", "account": "acoustic"}, 200),
+                ({"job_id": 2, "user": "other", "account": "biology"}, 403),
+                # Own job is not allowed without own action.
+                ({"job_id": 2, "user": "test", "account": "biology"}, 403),
+            ):
+                with self.subTest(job=job):
+                    with mock.patch.object(
+                        self.app.slurmrestd, "job", return_value=job
+                    ), mock.patch.object(
+                        self.app.slurmrestd,
+                        "accounts_coordinators",
+                        return_value=coordinators,
+                    ), mock.patch.object(
+                        self.app.slurmrestd, "job_cancel"
+                    ) as cancel_mock:
+                        response = self.client.post(f"/v{get_version()}/job/2/cancel")
+                    self.assertEqual(response.status_code, status)
+                    if status == 200:
+                        cancel_mock.assert_called_once_with(2)
+                    else:
+                        cancel_mock.assert_not_called()
+
+    def test_job_control_denied(self):
+        with ModifyActionsInPolicy(self.app.policy, "user", remove="jobs-cancel-own"):
+            with mock.patch.object(
+                self.app.slurmrestd, "job"
+            ) as job_mock, mock.patch.object(
+                self.app.slurmrestd, "job_cancel"
+            ) as cancel_mock:
+                response = self.client.post(f"/v{get_version()}/job/1/cancel")
+        job_mock.assert_not_called()
+        cancel_mock.assert_not_called()
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(
+            response.json,
+            {
+                "code": 403,
+                "description": "User is not allowed to cancel jobs",
+                "name": "Forbidden",
+            },
+        )
+
+    def test_job_control_not_found(self):
+        with mock.patch.object(
+            self.app.slurmrestd,
+            "job",
+            side_effect=SlurmrestdNotFoundError("/slurm/job/3"),
+        ), mock.patch.object(
+            self.app.slurmrestd, "job_cancel"
+        ) as cancel_mock, self.assertLogs("slurmweb", level="ERROR"):
+            response = self.client.post(f"/v{get_version()}/job/3/cancel")
+        cancel_mock.assert_not_called()
+        self.assertEqual(response.status_code, 404)
+
+    def test_job_control_slurm_error(self):
+        job = {"job_id": 1, "user": "test", "account": "biology"}
+        with mock.patch.object(
+            self.app.slurmrestd, "job", return_value=job
+        ), mock.patch.object(
+            self.app.slurmrestd,
+            "job_hold",
+            side_effect=SlurmrestdInternalError(
+                "Job is no longer pending execution",
+                2021,
+                "Job is no longer pending execution",
+                "_update_job()",
+            ),
+        ), self.assertLogs("slurmweb", level="WARNING") as cm:
+            response = self.client.post(f"/v{get_version()}/job/1/hold")
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(
+            response.json,
+            {
+                "code": 400,
+                "description": (
+                    "Unable to hold job 1: Job is no longer pending execution"
+                ),
+                "name": "Bad Request",
+            },
+        )
+        self.assertEqual(
+            cm.output,
+            [
+                "WARNING:slurmweb.views.agent:User test unable to hold job 1: Job "
+                "is no longer pending execution"
+            ],
+        )
+
+    def test_job_control_get_not_allowed(self):
+        response = self.client.get(f"/v{get_version()}/job/1/cancel")
+        self.assertEqual(response.status_code, 405)
 
     @all_slurm_api_versions
     def test_request_nodes(self, slurm_version, api_version):
