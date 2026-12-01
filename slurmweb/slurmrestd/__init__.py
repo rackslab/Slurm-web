@@ -147,6 +147,8 @@ class Slurmrestd:
         params: t.Optional[
             t.Union[t.Dict[str, str], t.Sequence[t.Tuple[str, str]]]
         ] = None,
+        method: str = "GET",
+        json: t.Optional[t.Dict[str, t.Any]] = None,
     ) -> dict:
         """Execute HTTP request to slurmrestd API with provided API version and return
         parsed JSON result.
@@ -158,6 +160,8 @@ class Slurmrestd:
             ignore_notfound: If True, don't raise error on HTTP 404
             params: Query string parameters as a dict or sequence of pairs (for
                 repeated keys such as ``state=COMPLETED&state=FAILED``).
+            method: HTTP method of the request (e.g., "GET", "POST", "DELETE")
+            json: Optional JSON body of the request
 
         Returns:
             Parsed JSON response as a dictionary
@@ -166,11 +170,20 @@ class Slurmrestd:
         query = f"/{component}/v{api_version}/{endpoint}"
 
         try:
-            response = self.session.get(
-                f"{self.prefix}{query}",
-                headers=self.auth.headers(),
-                params=params,
-            )
+            if method == "GET":
+                response = self.session.get(
+                    f"{self.prefix}{query}",
+                    headers=self.auth.headers(),
+                    params=params,
+                )
+            else:
+                response = self.session.request(
+                    method,
+                    f"{self.prefix}{query}",
+                    headers=self.auth.headers(),
+                    params=params,
+                    json=json,
+                )
         except requests.exceptions.ConnectionError as err:
             raise SlurmrestConnectionError(str(err))
 
@@ -224,6 +237,35 @@ class Slurmrestd:
             component, self.api_version, endpoint, ignore_notfound, params=params
         )
         return result[key]
+
+    def _write(
+        self,
+        component: str,
+        endpoint: str,
+        method: str,
+        json: t.Optional[t.Dict[str, t.Any]] = None,
+    ) -> t.Dict[str, t.Any]:
+        """Send a modifying request (e.g. POST, DELETE) to slurmrestd API with
+        detected API version and return the full parsed JSON result. Responses are
+        not adapted, as they are not exposed to clients."""
+        # Ensure API version is discovered before making request
+        if self.api_version is None:
+            self.discover()
+        return self._execute_request(
+            component, self.api_version, endpoint, method=method, json=json
+        )
+
+    def job_cancel(self, job_id: int) -> t.Dict[str, t.Any]:
+        """Cancel job (equivalent to scancel)."""
+        return self._write("slurm", f"job/{job_id}", "DELETE")
+
+    def job_hold(self, job_id: int) -> t.Dict[str, t.Any]:
+        """Hold pending job (equivalent to scontrol hold)."""
+        return self._write("slurm", f"job/{job_id}", "POST", json={"hold": True})
+
+    def job_release(self, job_id: int) -> t.Dict[str, t.Any]:
+        """Release held job (equivalent to scontrol release)."""
+        return self._write("slurm", f"job/{job_id}", "POST", json={"hold": False})
 
     def discover(self) -> t.Tuple[str, str, str]:
         """Discover the actual slurmrestd API version and Slurm version by trying
@@ -776,6 +818,29 @@ class SlurmrestdFilteredCached(SlurmrestdFiltered):
             super().job,
             job_id,
         )
+
+    def _invalidate_job(self, job_id: int) -> None:
+        """Remove job and jobs list from cache after a job modification, so that
+        clients get its new state on next request."""
+        if not self.cache.enabled:
+            return
+        self.service.delete(CacheKey(f"job-{job_id}", "individual-job"))
+        self.service.delete(CacheKey("jobs"))
+
+    def job_cancel(self, job_id: int):
+        result = super().job_cancel(job_id)
+        self._invalidate_job(job_id)
+        return result
+
+    def job_hold(self, job_id: int):
+        result = super().job_hold(job_id)
+        self._invalidate_job(job_id)
+        return result
+
+    def job_release(self, job_id: int):
+        result = super().job_release(job_id)
+        self._invalidate_job(job_id)
+        return result
 
     def nodes(self):
         return self._cached(CacheKey("nodes"), self.cache.nodes, super().nodes)

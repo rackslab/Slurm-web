@@ -162,23 +162,15 @@ def stats():
     )
 
 
-def jobs_scope(
-    user_key: str, past: bool = False
+def jobs_actions_scope(
+    user_key: str, action: str
 ) -> Optional[Callable[[Dict[str, Any]], bool]]:
-    """Return a predicate function to select the jobs the user is allowed to view:
-    all jobs with broad action, own jobs with own action and jobs of coordinated
-    accounts with coord action. Actions on past jobs are checked when past is True,
-    actions on active jobs otherwise. Return None if the user is not allowed to view
-    any job.
+    """Return a predicate function to select the jobs on which the user is allowed
+    to perform the given action: all jobs with broad action, own jobs with action
+    suffixed by -own and jobs of coordinated accounts with action suffixed by
+    -coord. Return None if the user is not allowed to perform the action on any job.
     """
-    if past:
-        broad, own, coord = (
-            "jobs-view-past",
-            "jobs-view-past-own",
-            "jobs-view-past-coord",
-        )
-    else:
-        broad, own, coord = "jobs-view", "jobs-view-own", "jobs-view-coord"
+    broad, own, coord = action, f"{action}-own", f"{action}-coord"
     user = request.user
     policy = current_app.policy
     if policy.allowed_user_action(user, broad):
@@ -210,6 +202,20 @@ def jobs_scope(
     return allowed
 
 
+def jobs_scope(
+    user_key: str, past: bool = False
+) -> Optional[Callable[[Dict[str, Any]], bool]]:
+    """Return a predicate function to select the jobs the user is allowed to view:
+    all jobs with broad action, own jobs with own action and jobs of coordinated
+    accounts with coord action. Actions on past jobs are checked when past is True,
+    actions on active jobs otherwise. Return None if the user is not allowed to view
+    any job.
+    """
+    if past:
+        return jobs_actions_scope(user_key, "jobs-view-past")
+    return jobs_actions_scope(user_key, "jobs-view")
+
+
 @check_jwt
 def jobs():
     allowed = jobs_scope("user_name")
@@ -233,6 +239,60 @@ def job(job: int):
     if not allowed(job_data):
         abort(404, "Job not found")
     return jsonify(job_data)
+
+
+JOB_CONTROL_OPERATIONS = {
+    "cancel": ("jobs-cancel", "cancelled"),
+    "hold": ("jobs-hold", "held"),
+    "release": ("jobs-hold", "released"),
+}
+
+
+@handle_slurmrestd_errors
+def job_control(job: int, operation: str):
+    """Perform control operation on job, after checking the user is allowed to
+    perform the operation on this job."""
+    action, verb = JOB_CONTROL_OPERATIONS[operation]
+    control_allowed = jobs_actions_scope("user", action)
+    if control_allowed is None:
+        abort(403, f"User is not allowed to {operation} jobs")
+    job_data = slurmrest("job", job)
+    if not control_allowed(job_data):
+        abort(403, f"User is not allowed to {operation} job {job}")
+    try:
+        # Call slurmrestd directly instead of slurmrest(), which responds with
+        # HTTP/500 to SlurmrestdInternalError before it can be handled here. Other
+        # slurmrestd errors are handled by the decorator of this function.
+        getattr(current_app.slurmrestd, f"job_{operation}")(job)
+    except SlurmrestdInternalError as err:
+        # Errors reported by Slurm on job modifications are generally due to the
+        # current state of the job (eg. already terminated, not pending), report
+        # them as client errors with Slurm error description.
+        logger.warning(
+            "User %s unable to %s job %d: %s",
+            request.user.login,
+            operation,
+            job,
+            err.description,
+        )
+        abort(400, f"Unable to {operation} job {job}: {err.description}")
+    logger.info("Job %d %s by user %s", job, verb, request.user.login)
+    return jsonify({"job_id": job, "operation": operation})
+
+
+@check_jwt
+def job_cancel(job: int):
+    return job_control(job, "cancel")
+
+
+@check_jwt
+def job_hold(job: int):
+    return job_control(job, "hold")
+
+
+@check_jwt
+def job_release(job: int):
+    return job_control(job, "release")
 
 
 @check_jwt

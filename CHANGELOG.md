@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `sdiag` command, restricted by `diag-view` action (#272).
   - Implement adaptation of scheduling statistics from Slurm REST API v0.0.45
     to v0.0.46 with new backfill exit reasons counters (#272).
+  - Add `/job/<id>/cancel`, `/job/<id>/hold` and `/job/<id>/release`
+    endpoints to cancel, hold and release jobs, restricted by `jobs-cancel` and
+    `jobs-hold` actions with their `-own` and `-coord` variants. Job control
+    operations are logged with the user login (#282).
+  - Invalidate cached job and jobs list after job control operations (#282).
 - gateway: Add `/api/agents/<cluster>/diag` endpoint to proxy scheduling
   statistics requests to agents (#272).
 - front:

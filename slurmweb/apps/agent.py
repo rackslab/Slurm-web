@@ -42,6 +42,19 @@ class SlurmwebAppAgent(SlurmwebWebApp, RFLTokenizedRBACWebApp):
         SlurmwebAppRoute(f"/v{get_version()}/jobs", views.jobs),
         SlurmwebAppRoute(f"/v{get_version()}/jobs/past", views.jobs_past),
         SlurmwebAppRoute(f"/v{get_version()}/job/<int:job>", views.job),
+        SlurmwebAppRoute(
+            f"/v{get_version()}/job/<int:job>/cancel",
+            views.job_cancel,
+            methods=["POST"],
+        ),
+        SlurmwebAppRoute(
+            f"/v{get_version()}/job/<int:job>/hold", views.job_hold, methods=["POST"]
+        ),
+        SlurmwebAppRoute(
+            f"/v{get_version()}/job/<int:job>/release",
+            views.job_release,
+            methods=["POST"],
+        ),
         SlurmwebAppRoute(f"/v{get_version()}/nodes", views.nodes),
         SlurmwebAppRoute(f"/v{get_version()}/node/<name>", views.node),
         SlurmwebAppRoute(f"/v{get_version()}/partitions", views.partitions),
