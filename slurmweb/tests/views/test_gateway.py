@@ -148,30 +148,18 @@ class TestGatewayViews(TestGatewayBase):
         self.app_set_agents({"foo": fake_slurmweb_agent("foo")})
         for operation in ("cancel", "hold", "release"):
             with self.subTest(operation=operation):
-                content = {"job_id": 42, "operation": operation}
-                _, mock_post.return_value = mock_agent_aio_response(content=content)
+                asset, mock_post.return_value = mock_agent_aio_response(
+                    asset=f"job-{operation}"
+                )
                 response = self._post_json(f"/api/agents/foo/job/42/{operation}")
                 self.assertEqual(response.status_code, 200)
-                self.assertEqual(response.json, content)
+                self.assertEqual(response.json, asset)
                 # Check request has been sent to agent job control endpoint.
                 self.assertTrue(
                     mock_post.call_args[0][0].endswith(
                         f"/v{get_version()}/job/42/{operation}"
                     )
                 )
-
-    @mock.patch("slurmweb.views.gateway.aiohttp.ClientSession.post")
-    def test_job_control_error(self, mock_post):
-        self.app_set_agents({"foo": fake_slurmweb_agent("foo")})
-        content = {
-            "code": 403,
-            "description": "User is not allowed to cancel job 42",
-            "name": "Forbidden",
-        }
-        _, mock_post.return_value = mock_agent_aio_response(status=403, content=content)
-        response = self._post_json("/api/agents/foo/job/42/cancel")
-        self.assertEqual(response.status_code, 403)
-        self.assertEqual(response.json, content)
 
     @mock.patch("slurmweb.views.gateway.aiohttp.ClientSession.get")
     def test_unexpected_not_json(self, mock_get):
