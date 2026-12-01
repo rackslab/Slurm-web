@@ -154,6 +154,18 @@ understand involved limits:
 
 image::slurm-web_integrated_help.png[]
 
+== Scheduling Statistics
+
+Slurm-web displays the statistics of Slurm controller and schedulers, similarly
+to `sdiag` command, in an ergonomic page: controller threads and queues, jobs
+counters, main and backfill scheduling cycles durations and depths, and the
+reasons why scheduling cycles ended. Colored badges highlight the variations of
+statistics between successive updates. Built-in help messages explain the
+meaning of every statistic, making it easier to evaluate the load of the
+controller and to tune scheduler parameters.
+
+image::screenshot_scheduling.png[width=80%]
+
 == Reactive
 
 Slurm-web interface is continuously updated in near real-time with fresh data
