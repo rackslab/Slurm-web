@@ -112,6 +112,16 @@ class TestGatewayViews(TestGatewayBase):
         self.assertEqual(response.status_code, 200)
         self.assertCountEqual(response.json.keys(), ["hit", "miss"])
 
+    @mock.patch("slurmweb.views.gateway.aiohttp.ClientSession.get")
+    def test_diag(self, mock_get):
+        self.app_set_agents({"foo": fake_slurmweb_agent("foo")})
+        asset, mock_get.return_value = mock_agent_aio_response(asset="diag")
+        response = self.client.get("/api/agents/foo/diag")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json, asset)
+        # Check request has been sent to agent diag endpoint.
+        self.assertTrue(mock_get.call_args[0][0].endswith(f"/v{get_version()}/diag"))
+
     @mock.patch("slurmweb.views.gateway.aiohttp.ClientSession.post")
     def test_cache_reset(self, mock_post):
         self.app_set_agents({"foo": fake_slurmweb_agent("foo")})
