@@ -725,11 +725,21 @@ class SlurmrestdFiltered(SlurmrestdAdapter):
         # try to enrich latest run with additional fields from slurmctld, which only
         # knows about current run.
         try:
-            result.update(self._ctldjob(job_id, ignore_notfound=True))
+            ctldjob = self._ctldjob(job_id, ignore_notfound=True)
         except SlurmrestdInternalError as err:
             if err.error != 2017:
                 raise err
             # pass the error, the job is just not available in ctld queue
+            return result
+        # slurmdbd only records a previous reason of the job state, not the current
+        # one. Use the current state and reason reported by slurmctld when
+        # available.
+        if "job_state" in ctldjob and "state_reason" in ctldjob:
+            result["state"] = {
+                "current": ctldjob.pop("job_state"),
+                "reason": ctldjob.pop("state_reason"),
+            }
+        result.update(ctldjob)
         return result
 
     def nodes(self):
