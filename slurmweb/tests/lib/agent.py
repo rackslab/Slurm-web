@@ -149,10 +149,12 @@ class TestAgentConfBase(unittest.TestCase):
 
 
 class TestSlurmrestdClient(TestAgentConfBase):
-    def mock_slurmrestd_responses(self, slurm_version, api_version, assets):
+    def mock_slurmrestd_responses(
+        self, slurm_version, api_version, assets, method="GET"
+    ):
         try:
             return mock_slurmrestd_responses(
-                self.app.slurmrestd, slurm_version, api_version, assets
+                self.app.slurmrestd, slurm_version, api_version, assets, method=method
             )
         except SlurmwebAssetUnavailable as err:
             self.skipTest(str(err))

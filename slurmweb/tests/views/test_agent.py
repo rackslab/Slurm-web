@@ -680,7 +680,16 @@ class TestAgentViews(TestAgentBase):
         response = self.client.get(f"/v{get_version()}/job/1")
         self.assertEqual(response.status_code, 200)
         self.assertIsInstance(response.json, dict)
-        self.assertEqual(response.json["state"], slurmdb_job_asset[0]["state"])
+        # Job state is reported by slurmctld for jobs in its queue.
+        self.assertEqual(
+            response.json["state"],
+            {
+                "current": slurm_job_asset[0]["job_state"],
+                "reason": slurm_job_asset[0]["state_reason"],
+            },
+        )
+        self.assertNotIn("job_state", response.json)
+        self.assertNotIn("state_reason", response.json)
         self.assertEqual(response.json["previous_runs"], [])
         self.assertEqual(
             response.json["association"], slurmdb_job_asset[0]["association"]
@@ -700,7 +709,16 @@ class TestAgentViews(TestAgentBase):
         response = self.client.get(f"/v{get_version()}/job/1")
         self.assertEqual(response.status_code, 200)
         self.assertIsInstance(response.json, dict)
-        self.assertEqual(response.json["state"], slurmdb_job_asset[0]["state"])
+        # Job state is reported by slurmctld for jobs in its queue.
+        self.assertEqual(
+            response.json["state"],
+            {
+                "current": slurm_job_asset[0]["job_state"],
+                "reason": slurm_job_asset[0]["state_reason"],
+            },
+        )
+        self.assertNotIn("job_state", response.json)
+        self.assertNotIn("state_reason", response.json)
         self.assertEqual(response.json["previous_runs"], [])
         self.assertEqual(
             response.json["association"], slurmdb_job_asset[0]["association"]
@@ -720,7 +738,16 @@ class TestAgentViews(TestAgentBase):
         response = self.client.get(f"/v{get_version()}/job/1")
         self.assertEqual(response.status_code, 200)
         self.assertIsInstance(response.json, dict)
-        self.assertEqual(response.json["state"], slurmdb_job_asset[0]["state"])
+        # Job state is reported by slurmctld for jobs in its queue.
+        self.assertEqual(
+            response.json["state"],
+            {
+                "current": slurm_job_asset[0]["job_state"],
+                "reason": slurm_job_asset[0]["state_reason"],
+            },
+        )
+        self.assertNotIn("job_state", response.json)
+        self.assertNotIn("state_reason", response.json)
         self.assertEqual(response.json["previous_runs"], [])
         self.assertEqual(
             response.json["association"], slurmdb_job_asset[0]["association"]
@@ -740,7 +767,16 @@ class TestAgentViews(TestAgentBase):
         response = self.client.get(f"/v{get_version()}/job/1")
         self.assertEqual(response.status_code, 200)
         self.assertIsInstance(response.json, dict)
-        self.assertEqual(response.json["state"], slurmdb_job_asset[0]["state"])
+        # Job state is reported by slurmctld for jobs in its queue.
+        self.assertEqual(
+            response.json["state"],
+            {
+                "current": slurm_job_asset[0]["job_state"],
+                "reason": slurm_job_asset[0]["state_reason"],
+            },
+        )
+        self.assertNotIn("job_state", response.json)
+        self.assertNotIn("state_reason", response.json)
         self.assertEqual(response.json["previous_runs"], [])
         self.assertEqual(
             response.json["association"], slurmdb_job_asset[0]["association"]
@@ -760,7 +796,16 @@ class TestAgentViews(TestAgentBase):
         response = self.client.get(f"/v{get_version()}/job/1")
         self.assertEqual(response.status_code, 200)
         self.assertIsInstance(response.json, dict)
-        self.assertEqual(response.json["state"], slurmdb_job_asset[0]["state"])
+        # Job state is reported by slurmctld for jobs in its queue.
+        self.assertEqual(
+            response.json["state"],
+            {
+                "current": slurm_job_asset[0]["job_state"],
+                "reason": slurm_job_asset[0]["state_reason"],
+            },
+        )
+        self.assertNotIn("job_state", response.json)
+        self.assertNotIn("state_reason", response.json)
         self.assertEqual(response.json["previous_runs"], [])
         self.assertEqual(
             response.json["association"], slurmdb_job_asset[0]["association"]
@@ -785,7 +830,16 @@ class TestAgentViews(TestAgentBase):
         self.assertIsInstance(response.json, dict)
         # Latest run is at top-level, merged with slurmctld fields.
         self.assertEqual(response.json["time"], runs[-1]["time"])
-        self.assertEqual(response.json["state"], runs[-1]["state"])
+        # Job state is reported by slurmctld for jobs in its queue.
+        self.assertEqual(
+            response.json["state"],
+            {
+                "current": slurm_job_asset[0]["job_state"],
+                "reason": slurm_job_asset[0]["state_reason"],
+            },
+        )
+        self.assertNotIn("job_state", response.json)
+        self.assertNotIn("state_reason", response.json)
         self.assertEqual(
             response.json["tres_req_str"], slurm_job_asset[0]["tres_req_str"]
         )
@@ -1163,6 +1217,77 @@ class TestAgentViews(TestAgentBase):
                 "WARNING:slurmweb.views.agent:User test unable to hold job 1: Job "
                 "is no longer pending execution"
             ],
+        )
+
+    @all_slurm_api_versions
+    def test_job_control_assets(self, slurm_version, api_version):
+        # Control pending job with real slurmrestd responses.
+        self.setup_slurmrestd(slurm_version, api_version)
+        with ModifyActionsInPolicy(
+            self.app.policy, "user", add=("jobs-cancel", "jobs-hold")
+        ):
+            for operation, method in (
+                ("hold", "POST"),
+                ("release", "POST"),
+                ("cancel", "DELETE"),
+            ):
+                with self.subTest(operation=operation):
+                    self.mock_slurmrestd_responses(
+                        slurm_version,
+                        api_version,
+                        [
+                            ("slurmdb-job-pending", "jobs"),
+                            ("slurm-job-pending", "jobs"),
+                        ],
+                    )
+                    self.mock_slurmrestd_responses(
+                        slurm_version,
+                        api_version,
+                        [(f"slurm-job-{operation}", None)],
+                        method=method,
+                    )
+                    response = self.client.post(f"/v{get_version()}/job/1/{operation}")
+                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual(
+                        response.json, {"job_id": 1, "operation": operation}
+                    )
+                    self.assertEqual(
+                        self.app.slurmrestd.session.request.call_args[0][0], method
+                    )
+
+    @all_slurm_api_versions
+    def test_job_cancel_terminated_assets(self, slurm_version, api_version):
+        # Cancel completed job with real slurmrestd responses.
+        self.setup_slurmrestd(slurm_version, api_version)
+        with ModifyActionsInPolicy(self.app.policy, "user", add="jobs-cancel"):
+            self.mock_slurmrestd_responses(
+                slurm_version,
+                api_version,
+                [("slurmdb-job-completed", "jobs"), ("slurm-job-completed", "jobs")],
+            )
+            [asset] = self.mock_slurmrestd_responses(
+                slurm_version,
+                api_version,
+                [("slurm-job-cancel-error", None)],
+                method="DELETE",
+            )
+            with self.assertLogs("slurmweb", level="INFO"):
+                response = self.client.post(f"/v{get_version()}/job/1/cancel")
+        if "status" not in asset:
+            # Before API v0.0.42, slurmrestd does not report errors to signal
+            # terminated jobs.
+            self.assertEqual(response.status_code, 200)
+            return
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(
+            response.json,
+            {
+                "code": 400,
+                "description": (
+                    "Unable to cancel job 1: Job/step already completing or completed"
+                ),
+                "name": "Bad Request",
+            },
         )
 
     def test_job_control_get_not_allowed(self):

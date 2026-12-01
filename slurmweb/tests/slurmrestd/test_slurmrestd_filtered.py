@@ -63,6 +63,31 @@ class TestSlurmrestdFiltered(TestSlurmrestdBase):
         self.assertNotIn("array_job_id", job)
         self.assertEqual(job["previous_runs"], [])
 
+    @all_slurm_api_versions
+    def test_job_state_from_slurmctld(self, slurm_version, api_version):
+        # Held job assets are used as slurmdbd and slurmctld report different
+        # reasons for this job.
+        self.setup_slurmrestd(slurm_version, api_version)
+        [slurmdb_asset, slurm_asset] = self.mock_slurmrestd_responses(
+            slurm_version,
+            api_version,
+            [("slurmdb-job-held", "jobs"), ("slurm-job-held", "jobs")],
+        )
+        self.assertNotEqual(
+            slurmdb_asset[0]["state"]["reason"], slurm_asset[0]["state_reason"]
+        )
+        job = self.slurmrestd.job(1)
+        # The state and reason reported by slurmctld are returned.
+        self.assertEqual(
+            job["state"],
+            {
+                "current": slurm_asset[0]["job_state"],
+                "reason": slurm_asset[0]["state_reason"],
+            },
+        )
+        self.assertNotIn("job_state", job)
+        self.assertNotIn("state_reason", job)
+
     def test_job_requeued_previous_runs(self):
         # A requeued job is several slurmdbd rows. Detail returns the run with the
         # greatest time.submission at top-level, even when that row is not first,

@@ -76,7 +76,9 @@ class SlurmwebAssetUnavailable(Exception):
     pass
 
 
-def mock_slurmrestd_responses(slurmrestd, slurm_version, api_version, assets):
+def mock_slurmrestd_responses(
+    slurmrestd, slurm_version, api_version, assets, method="GET"
+):
     """Mock slurmrestd responses for given assets.
 
     Args:
@@ -84,6 +86,8 @@ def mock_slurmrestd_responses(slurmrestd, slurm_version, api_version, assets):
         slurm_version: Slurm version (e.g., "24.05")
         api_version: API version (e.g., "0.0.44")
         assets: List of (asset_name, key) tuples
+        method: HTTP method of the mocked requests. GET requests are sent with
+            session.get(), other methods with session.request().
     """
     responses = []
     results = []
@@ -135,9 +139,13 @@ def mock_slurmrestd_responses(slurmrestd, slurm_version, api_version, assets):
             results.append(original)
 
     if len(responses) > 1:
-        slurmrestd.session.get = mock.Mock(side_effect=responses)
+        _mock = mock.Mock(side_effect=responses)
     else:
-        slurmrestd.session.get = mock.Mock(return_value=responses[0])
+        _mock = mock.Mock(return_value=responses[0])
+    if method == "GET":
+        slurmrestd.session.get = _mock
+    else:
+        slurmrestd.session.request = _mock
 
     return results
 

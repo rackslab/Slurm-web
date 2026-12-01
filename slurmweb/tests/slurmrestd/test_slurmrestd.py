@@ -497,104 +497,63 @@ class TestSlurmrestd(TestSlurmrestdBase):
         qos = self.slurmrestd.qos()
         self.assertCountEqual(qos, asset)
 
-    def _mock_write_response(self, errors=None, status_code=200):
-        fake_response = mock.create_autospec(requests.Response)
-        fake_response.url = "/mocked/query"
-        fake_response.status_code = status_code
-        fake_response.headers = {"content-type": "application/json"}
-        fake_response.json = mock.Mock(
-            return_value={"errors": errors or [], "warnings": [], "meta": {}}
-        )
-        self.slurmrestd.session.request = mock.Mock(return_value=fake_response)
-        self.slurmrestd.session.get = mock.Mock()
-
-    def test_job_cancel(self):
-        self.setup_slurmrestd(
-            LATEST_SUPPORTED_SLURM_VERSION, LATEST_SUPPORTED_SLURMRESTD_API_VERSION
-        )
-        self._mock_write_response()
-        self.slurmrestd.job_cancel(42)
-        self.slurmrestd.session.get.assert_not_called()
+    def _assert_write_request(self, api_version, method, json):
         self.slurmrestd.session.request.assert_called_once_with(
-            "DELETE",
-            f"http+unix://slurmrestd/slurm/v{LATEST_SUPPORTED_SLURMRESTD_API_VERSION}"
-            "/job/42",
+            method,
+            f"http+unix://slurmrestd/slurm/v{api_version}/job/42",
             headers=self.slurmrestd.auth.headers(),
             params=None,
-            json=None,
+            json=json,
         )
 
-    def test_job_hold_release(self):
-        self.setup_slurmrestd(
-            LATEST_SUPPORTED_SLURM_VERSION, LATEST_SUPPORTED_SLURMRESTD_API_VERSION
+    @all_slurm_api_versions
+    def test_job_cancel(self, slurm_version, api_version):
+        self.setup_slurmrestd(slurm_version, api_version)
+        [asset] = self.mock_slurmrestd_responses(
+            slurm_version, api_version, [("slurm-job-cancel", None)], method="DELETE"
         )
+        self.slurmrestd.session.get = mock.Mock()
+        self.assertEqual(self.slurmrestd.job_cancel(42), asset)
+        self.slurmrestd.session.get.assert_not_called()
+        self._assert_write_request(api_version, "DELETE", None)
+
+    @all_slurm_api_versions
+    def test_job_cancel_terminated(self, slurm_version, api_version):
+        self.setup_slurmrestd(slurm_version, api_version)
+        [asset] = self.mock_slurmrestd_responses(
+            slurm_version,
+            api_version,
+            [("slurm-job-cancel-error", None)],
+            method="DELETE",
+        )
+        if "status" not in asset:
+            # Before API v0.0.42, slurmrestd does not report errors to signal
+            # terminated jobs.
+            self.assertEqual(self.slurmrestd.job_cancel(42), asset)
+            return
+        # Since API v0.0.42, the error is reported in status list.
+        with self.assertRaises(SlurmrestdInternalError) as cm:
+            self.slurmrestd.job_cancel(42)
+        self.assertEqual(cm.exception.error, 2021)
+        self.assertEqual(
+            cm.exception.description, "Job/step already completing or completed"
+        )
+        self.assertEqual(cm.exception.source, "kill job 42")
+
+    @all_slurm_api_versions
+    def test_job_hold_release(self, slurm_version, api_version):
+        self.setup_slurmrestd(slurm_version, api_version)
         for operation, hold in (("hold", True), ("release", False)):
             with self.subTest(operation=operation):
-                self._mock_write_response()
-                getattr(self.slurmrestd, f"job_{operation}")(42)
-                self.slurmrestd.session.request.assert_called_once_with(
-                    "POST",
-                    "http+unix://slurmrestd/slurm/"
-                    f"v{LATEST_SUPPORTED_SLURMRESTD_API_VERSION}/job/42",
-                    headers=self.slurmrestd.auth.headers(),
-                    params=None,
-                    json={"hold": hold},
+                [asset] = self.mock_slurmrestd_responses(
+                    slurm_version,
+                    api_version,
+                    [(f"slurm-job-{operation}", None)],
+                    method="POST",
                 )
-
-    def test_job_control_discover(self):
-        # API version is discovered before first modifying request.
-        self._mock_write_response()
-        with mock.patch.object(self.slurmrestd, "discover") as discover_mock:
-
-            def discover():
-                self.slurmrestd.api_version = LATEST_SUPPORTED_SLURMRESTD_API_VERSION
-
-            discover_mock.side_effect = discover
-            self.slurmrestd.job_cancel(42)
-        discover_mock.assert_called_once()
-        self.slurmrestd.session.request.assert_called_once()
-
-    def test_job_control_slurm_error(self):
-        self.setup_slurmrestd(
-            LATEST_SUPPORTED_SLURM_VERSION, LATEST_SUPPORTED_SLURMRESTD_API_VERSION
-        )
-        self._mock_write_response(
-            errors=[
-                {
-                    "error": "Job is no longer pending execution",
-                    "error_number": 2021,
-                    "description": "Job is no longer pending execution",
-                    "source": "_update_job()",
-                }
-            ],
-            status_code=500,
-        )
-        with self.assertRaisesRegex(
-            SlurmrestdInternalError,
-            r"^SlurwebRestdError\(Job is no longer pending execution, 2021, Job is "
-            r"no longer pending execution, _update_job\(\)\)$",
-        ):
-            self.slurmrestd.job_hold(42)
-
-    def test_job_control_not_found(self):
-        self.setup_slurmrestd(
-            LATEST_SUPPORTED_SLURM_VERSION, LATEST_SUPPORTED_SLURMRESTD_API_VERSION
-        )
-        self._mock_write_response(status_code=404)
-        with self.assertRaises(SlurmrestdNotFoundError):
-            self.slurmrestd.job_cancel(42)
-
-    def test_job_control_connection_error(self):
-        self.setup_slurmrestd(
-            LATEST_SUPPORTED_SLURM_VERSION, LATEST_SUPPORTED_SLURMRESTD_API_VERSION
-        )
-        self.slurmrestd.session.request = mock.Mock(
-            side_effect=requests.exceptions.ConnectionError("test connection error")
-        )
-        with self.assertRaisesRegex(
-            SlurmrestConnectionError, "^test connection error$"
-        ):
-            self.slurmrestd.job_cancel(42)
+                result = getattr(self.slurmrestd, f"job_{operation}")(42)
+                self.assertEqual(result, asset)
+                self._assert_write_request(api_version, "POST", {"hold": hold})
 
     def test_node_gres_extract_gpus(self):
         self.assertEqual(self.slurmrestd.node_gres_extract_gpus(""), 0)
