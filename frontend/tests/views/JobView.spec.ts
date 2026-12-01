@@ -6,6 +6,7 @@ import JobView from '@/views/JobView.vue'
 import JobBackButton from '@/components/job/JobBackButton.vue'
 import JobRunSelector from '@/components/job/JobRunSelector.vue'
 import JobStatusBadge from '@/components/job/JobStatusBadge.vue'
+import JobControlButtons from '@/components/job/JobControlButtons.vue'
 import { init_plugins, getMockClusterDataPoller } from '../lib/common'
 import jobRunning from '../assets/job-running.json'
 import jobRequeued from '../assets/job-requeued.json'
@@ -209,5 +210,48 @@ describe('JobView.vue', () => {
       query: {},
       hash: ''
     })
+  })
+  test('display job control buttons with permissions', () => {
+    useRuntimeStore().availableClusters[0].permissions.actions = ['jobs-cancel', 'jobs-hold']
+    mockClusterDataPoller.data.value = {
+      ...jobRunning,
+      state: { current: ['PENDING'], reason: 'Priority' }
+    }
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: {
+        cluster: 'foo',
+        id: 1234
+      }
+    })
+    const controls = wrapper.getComponent(JobControlButtons)
+    expect(controls.props('cluster')).toBe('foo')
+    expect(controls.props('id')).toBe(1234)
+    expect(controls.find('#job-hold-button').exists()).toBe(true)
+    expect(controls.find('#job-cancel-button').exists()).toBe(true)
+  })
+  test('hide job control buttons without permissions', () => {
+    mockClusterDataPoller.data.value = jobRunning
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: {
+        cluster: 'foo',
+        id: 1234
+      }
+    })
+    expect(wrapper.find('#job-cancel-button').exists()).toBe(false)
+  })
+  test('hide job control buttons on previous run of requeued job', () => {
+    useRuntimeStore().availableClusters[0].permissions.actions = ['jobs-cancel', 'jobs-hold']
+    mockClusterDataPoller.data.value = jobRequeued as unknown as SlurmJobDetail
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: {
+        cluster: 'foo',
+        id: 1234,
+        run: 1
+      }
+    })
+    expect(wrapper.findComponent(JobControlButtons).exists()).toBe(false)
   })
 })

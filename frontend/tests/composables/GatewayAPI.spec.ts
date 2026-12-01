@@ -4,6 +4,7 @@ import { useGatewayAPI } from '@/composables/GatewayAPI'
 
 // Stub REST API for infrastructureImagePng tests; we only care about parsing.
 const mockRestAPI = {
+  post: vi.fn(),
   postRaw: vi.fn()
 }
 
@@ -96,5 +97,20 @@ describe('infrastructureGlb', () => {
       true,
       'arraybuffer'
     )
+  })
+})
+
+describe('job control', () => {
+  afterEach(() => {
+    vi.clearAllMocks()
+  })
+
+  test.each(['cancel', 'hold', 'release'] as const)('requests job %s', async (operation) => {
+    const response = { job_id: 1234, operation: operation }
+    mockRestAPI.post.mockResolvedValue(response)
+    const gateway = useGatewayAPI()
+    const result = await gateway[`job_${operation}`]('cluster', 1234)
+    expect(result).toStrictEqual(response)
+    expect(mockRestAPI.post).toHaveBeenCalledWith(`/agents/cluster/job/1234/${operation}`, {})
   })
 })
