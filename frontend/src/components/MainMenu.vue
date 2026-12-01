@@ -10,6 +10,7 @@
 import { RouterLink } from 'vue-router'
 import { Dialog, DialogPanel, TransitionChild, TransitionRoot } from '@headlessui/vue'
 import {
+  BoltIcon,
   CalendarIcon,
   Cog6ToothIcon,
   HomeIcon,
@@ -67,6 +68,12 @@ const navigation: Array<{
     route: 'accounts',
     icon: UserGroupIcon,
     permissions: ['associations-view']
+  },
+  {
+    name: 'Scheduling',
+    route: 'scheduling',
+    icon: BoltIcon,
+    permissions: ['diag-view']
   }
 ]
 </script>

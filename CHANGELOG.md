@@ -35,6 +35,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     (#289).
   - Add run selector in job page to browse previous runs of requeued jobs, with
     selected run in `run` URL query parameter (#777).
+  - Add _Scheduling_ page with Slurm controller, jobs, main and backfill
+    schedulers statistics, similarly to `sdiag` command, with help popovers
+    explaining each statistic and trends between successive results, available
+    with `diag-view` permission (#272).
 - pkgs:
   - Add dependency on _paramiko_ external library in _dev_ extra package.
   - Add dependency on three.js in frontend.

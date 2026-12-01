@@ -42,7 +42,8 @@ import type {
   SlurmNodeDetail,
   SlurmPartition,
   SlurmQos,
-  SlurmReservation
+  SlurmReservation,
+  SlurmDiagStatistics
 } from '@/composables/gateway/slurm/types'
 
 export const GatewayGenericAPIKeys = ['clusters', 'users', 'message_login'] as const
@@ -56,6 +57,7 @@ export const GatewayClusterAPIKeys = [
   'reservations',
   'accounts',
   'associations',
+  'diag',
   'cache_stats'
 ] as const
 export type GatewayClusterAPIKey = (typeof GatewayClusterAPIKeys)[number]
@@ -203,6 +205,10 @@ export function useGatewayAPI() {
     return await restAPI.get<SlurmAssociation[]>(`/agents/${cluster}/associations`)
   }
 
+  async function diag(cluster: string): Promise<SlurmDiagStatistics> {
+    return await restAPI.get<SlurmDiagStatistics>(`/agents/${cluster}/diag`)
+  }
+
   async function cache_stats(cluster: string): Promise<CacheStatistics> {
     return await restAPI.get<CacheStatistics>(`/agents/${cluster}/cache/stats`)
   }
@@ -333,6 +339,7 @@ export function useGatewayAPI() {
     reservations,
     accounts,
     associations,
+    diag,
     cache_stats,
     cache_reset,
     metrics_nodes,

@@ -18,6 +18,9 @@
   --color-slurmweb-verydark: #3b5163;
   --color-slurmweb-font-disabled: #dbe9f4;
 
+  /* Very wide screens, over full HD resolution */
+  --breakpoint-3xl: 120rem;
+
   --animate-horizontal-shake: horizontal-shaking 0.35s infinite;
 
   @keyframes horizontal-shaking {

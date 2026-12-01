@@ -31,6 +31,7 @@ import NodeView from '@/views/NodeView.vue'
 import QosView from '@/views/QosView.vue'
 import ReservationsView from '@/views/ReservationsView.vue'
 import AccountsView from '@/views/AccountsView.vue'
+import SchedulingView from '@/views/SchedulingView.vue'
 import AccountView from '@/views/AccountView.vue'
 import UserView from '@/views/UserView.vue'
 import JobsStatusBadges from '@/views/tests/JobsStatusBadges.vue'
@@ -192,6 +193,12 @@ const router = createRouter({
           path: 'reservations',
           name: 'reservations',
           component: ReservationsView,
+          props: true
+        },
+        {
+          path: 'scheduling',
+          name: 'scheduling',
+          component: SchedulingView,
           props: true
         },
         {
