@@ -11,6 +11,14 @@
     "content-type": "application/json",
     "status": 404
   },
+  "slurm-job-cancel": {
+    "content-type": "application/json",
+    "status": 200
+  },
+  "slurm-job-cancel-error": {
+    "content-type": "application/json",
+    "status": 200
+  },
   "slurm-job-completed": {
     "content-type": "application/json",
     "status": 200
@@ -63,7 +71,19 @@
     "content-type": "application/json",
     "status": 200
   },
+  "slurm-job-held": {
+    "content-type": "application/json",
+    "status": 200
+  },
+  "slurm-job-hold": {
+    "content-type": "application/json",
+    "status": 200
+  },
   "slurm-job-pending": {
+    "content-type": "application/json",
+    "status": 200
+  },
+  "slurm-job-release": {
     "content-type": "application/json",
     "status": 200
   },
@@ -232,6 +252,10 @@
     "status": 200
   },
   "slurmdb-job-gpus-type": {
+    "content-type": "application/json",
+    "status": 200
+  },
+  "slurmdb-job-held": {
     "content-type": "application/json",
     "status": 200
   },

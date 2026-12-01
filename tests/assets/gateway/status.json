@@ -23,6 +23,14 @@
     "content-type": "application/json",
     "status": 200
   },
+  "job-cancel": {
+    "content-type": "application/json",
+    "status": 200
+  },
+  "job-cancel-error": {
+    "content-type": "application/json",
+    "status": 400
+  },
   "job-completed": {
     "content-type": "application/json",
     "status": 200
@@ -75,7 +83,19 @@
     "content-type": "application/json",
     "status": 200
   },
+  "job-held": {
+    "content-type": "application/json",
+    "status": 200
+  },
+  "job-hold": {
+    "content-type": "application/json",
+    "status": 200
+  },
   "job-pending": {
+    "content-type": "application/json",
+    "status": 200
+  },
+  "job-release": {
     "content-type": "application/json",
     "status": 200
   },

@@ -1,0 +1,45 @@
+{
+  "status": [
+    {
+      "error": {
+        "string": "Job/step already completing or completed",
+        "code": 2021,
+        "message": "Job/step already completing or completed"
+      },
+      "step_id": "10",
+      "job_id": {
+        "set": true,
+        "infinite": false,
+        "number": 10
+      },
+      "federation": {
+        "sibling": ""
+      }
+    }
+  ],
+  "meta": {
+    "plugin": {
+      "type": "openapi/slurmctld",
+      "name": "Slurm OpenAPI slurmctld",
+      "data_parser": "data_parser/v0.0.43",
+      "accounting_storage": "accounting_storage/slurmdbd"
+    },
+    "client": {
+      "source": "unix:/run/slurmrestd/slurmrestd.socket(fd:9)",
+      "user": "root",
+      "group": "root"
+    },
+    "command": [],
+    "slurm": {
+      "version": {
+        "major": "26",
+        "micro": "6",
+        "minor": "05"
+      },
+      "release": "26.05.6",
+      "cluster": "hpc"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -23,6 +23,22 @@
     "content-type": "application/json",
     "status": 200
   },
+  "job-cancel": {
+    "content-type": "application/json",
+    "status": 200
+  },
+  "job-cancel-error": {
+    "content-type": "application/json",
+    "status": 400
+  },
+  "job-hold": {
+    "content-type": "application/json",
+    "status": 200
+  },
+  "job-release": {
+    "content-type": "application/json",
+    "status": 200
+  },
   "jobs": {
     "content-type": "application/json",
     "status": 200

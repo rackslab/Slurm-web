@@ -1,0 +1,28 @@
+{
+  "status": [],
+  "meta": {
+    "plugin": {
+      "type": "openapi/slurmctld",
+      "name": "Slurm OpenAPI slurmctld",
+      "data_parser": "data_parser/v0.0.42",
+      "accounting_storage": "accounting_storage/slurmdbd"
+    },
+    "client": {
+      "source": "admin:6820(fd:48)",
+      "user": "root",
+      "group": "root"
+    },
+    "command": [],
+    "slurm": {
+      "version": {
+        "major": "25",
+        "micro": "7",
+        "minor": "05"
+      },
+      "release": "25.05.7",
+      "cluster": "hpc"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

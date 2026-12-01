@@ -1,0 +1,31 @@
+{
+  "results": null,
+  "job_id": "",
+  "step_id": "",
+  "job_submit_user_msg": "",
+  "meta": {
+    "plugin": {
+      "type": "openapi/slurmctld",
+      "name": "Slurm OpenAPI slurmctld",
+      "data_parser": "data_parser/v0.0.41",
+      "accounting_storage": "accounting_storage/slurmdbd"
+    },
+    "client": {
+      "source": "unix:/run/slurmrestd/slurmrestd.socket(fd:9)",
+      "user": "root",
+      "group": "root"
+    },
+    "command": [],
+    "slurm": {
+      "version": {
+        "major": "25",
+        "micro": "5",
+        "minor": "11"
+      },
+      "release": "25.11.5",
+      "cluster": "hpc"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
