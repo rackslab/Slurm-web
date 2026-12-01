@@ -517,6 +517,8 @@ unique job, all other fields are filtered out.
 
 * `gres_detail`
 
+* `job_state`
+
 * `last_sched_evaluation`
 
 * `node_count`
@@ -526,6 +528,8 @@ unique job, all other fields are filtered out.
 * `shared`
 
 * `sockets_per_node`
+
+* `state_reason`
 
 * `stderr_expanded`
 
