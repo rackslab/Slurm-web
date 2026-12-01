@@ -297,3 +297,33 @@ production HPC clusters.
 .More links
 * xref:conf:metrics/index.adoc[Metrics feature configuration documentation]
 --
+
+== Jobs Metrics
+
+Slurm-web displays charts of resources usage by individual jobs in job details
+page: CPU, memory, GPU and GPU memory usage, over the whole lifetime of the job.
+These metrics are collected on compute nodes by
+https://ceems-dev.github.io/ceems/[CEEMS] exporter and stored in Prometheus.
+Users can check at a glance whether their jobs make efficient use of the
+resources they requested.
+
+image::screenshot_job_metrics.png[width=80%]
+
+Every chart can be opened in fullscreen view, with an explanation of how to read
+its values. Metrics can be displayed per node or per GPU to spot unbalanced
+usage among the resources allocated to the job.
+
+image::screenshot_job_metric_fullscreen.png[width=80%]
+
+Chart options permit to select the nodes or GPUs to display and to zoom on a
+time range of the job, with a slider or by dragging on the chart. These options
+are kept in the URL, so charts can be shared with other users permitted to view
+the job.
+
+image::screenshot_job_metric_options.png[width=80%]
+
+[sidebar]
+--
+.More links
+* xref:conf:metrics/jobs.adoc[Jobs metrics configuration documentation]
+--

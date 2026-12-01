@@ -45,6 +45,7 @@ Many features in a reactive & responsive web UI:
 * Advanced RBAC permissions management
 * Transparent caching
 * Integration with Prometheus to collect and chart timeseries metrics of Slurm
+* Charts of jobs resources usage (CPU, memory, GPU) with CEEMS exporter
 
 Get more details in
 [Slurm-web advanced features overview](https://docs.rackslab.io/slurm-web/overview/overview.html).
