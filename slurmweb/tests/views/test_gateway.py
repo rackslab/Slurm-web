@@ -135,6 +135,44 @@ class TestGatewayViews(TestGatewayBase):
         self.assertEqual(response.status_code, 200)
         self.assertCountEqual(response.json.keys(), ["hit", "miss"])
 
+    def _post_json(self, url):
+        try:
+            return self.client.post(url, json={})
+        except TypeError:
+            # FlaskClient.post() supports json argument since Flask 0.15.0, we need to
+            # support Flask 0.12.2 on el8.
+            return self.client.post(url, data={})
+
+    @mock.patch("slurmweb.views.gateway.aiohttp.ClientSession.post")
+    def test_job_control(self, mock_post):
+        self.app_set_agents({"foo": fake_slurmweb_agent("foo")})
+        for operation in ("cancel", "hold", "release"):
+            with self.subTest(operation=operation):
+                content = {"job_id": 42, "operation": operation}
+                _, mock_post.return_value = mock_agent_aio_response(content=content)
+                response = self._post_json(f"/api/agents/foo/job/42/{operation}")
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json, content)
+                # Check request has been sent to agent job control endpoint.
+                self.assertTrue(
+                    mock_post.call_args[0][0].endswith(
+                        f"/v{get_version()}/job/42/{operation}"
+                    )
+                )
+
+    @mock.patch("slurmweb.views.gateway.aiohttp.ClientSession.post")
+    def test_job_control_error(self, mock_post):
+        self.app_set_agents({"foo": fake_slurmweb_agent("foo")})
+        content = {
+            "code": 403,
+            "description": "User is not allowed to cancel job 42",
+            "name": "Forbidden",
+        }
+        _, mock_post.return_value = mock_agent_aio_response(status=403, content=content)
+        response = self._post_json("/api/agents/foo/job/42/cancel")
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.json, content)
+
     @mock.patch("slurmweb.views.gateway.aiohttp.ClientSession.get")
     def test_unexpected_not_json(self, mock_get):
         self.app_set_agents({"foo": fake_slurmweb_agent("foo")})
