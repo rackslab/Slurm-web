@@ -10,6 +10,7 @@ import JobControlButtons from '@/components/job/JobControlButtons.vue'
 import { init_plugins, getMockClusterDataPoller } from '../lib/common'
 import jobRunning from '../assets/job-running.json'
 import jobRequeued from '../assets/job-requeued.json'
+import jobHeld from '../assets/job-held.json'
 import type { RouterMock } from 'vue-router-mock'
 import JobFieldRaw from '@/components/job/JobFieldRaw.vue'
 import type { SlurmJobDetail } from '@/composables/gateway/slurm/types'
@@ -253,5 +254,19 @@ describe('JobView.vue', () => {
       }
     })
     expect(wrapper.findComponent(JobControlButtons).exists()).toBe(false)
+  })
+  test('display held job reason and release button', () => {
+    useRuntimeStore().availableClusters[0].permissions.actions = ['jobs-hold']
+    mockClusterDataPoller.data.value = jobHeld as SlurmJobDetail
+    mockClusterDataPoller.loaded.value = true
+    const wrapper = mount(JobView, {
+      props: {
+        cluster: 'foo',
+        id: 1234
+      }
+    })
+    expect(wrapper.get('#job-state-reason').text()).toBe('JobHeldAdmin')
+    expect(wrapper.find('#job-release-button').exists()).toBe(true)
+    expect(wrapper.find('#job-hold-button').exists()).toBe(false)
   })
 })

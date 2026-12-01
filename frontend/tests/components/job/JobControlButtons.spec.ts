@@ -9,7 +9,10 @@ import { init_plugins } from '../../lib/common'
 import jobRunning from '../../assets/job-running.json'
 import jobPending from '../../assets/job-pending.json'
 import jobCompleted from '../../assets/job-completed.json'
+import jobHeldAsset from '../../assets/job-held.json'
 import type { SlurmJobDetail } from '@/composables/gateway/slurm/types'
+
+const jobHeld = jobHeldAsset as SlurmJobDetail
 
 const mockGatewayAPI = {
   job_cancel: vi.fn(),
@@ -20,11 +23,6 @@ const mockGatewayAPI = {
 vi.mock('@/composables/GatewayAPI', () => ({
   useGatewayAPI: () => mockGatewayAPI
 }))
-
-const jobHeld: SlurmJobDetail = {
-  ...(jobPending as SlurmJobDetail),
-  state: { current: ['PENDING'], reason: 'JobHeldUser' }
-}
 
 function setActions(actions: string[]) {
   useRuntimeStore().availableClusters = [
@@ -70,6 +68,8 @@ describe('JobControlButtons.vue', () => {
     expect(buttonsIds(wrapper)).toStrictEqual(['job-hold-button', 'job-cancel-button'])
   })
   test('release and cancel buttons on held job', () => {
+    // Slurm holds jobs held by Slurm-web with administrator hold.
+    expect(jobHeld.state.reason).toBe('JobHeldAdmin')
     setActions(['jobs-cancel', 'jobs-hold'])
     const wrapper = mountButtons(jobHeld)
     expect(buttonsIds(wrapper)).toStrictEqual(['job-release-button', 'job-cancel-button'])
