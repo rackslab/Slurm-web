@@ -216,6 +216,7 @@ class SlurmrestdCrawler(ComponentCrawler):
             ),
             Asset("reservations", "slurm-reservations", self._crawl_reservations),
             Asset("associations", "slurmdb-associations", self._crawl_associations),
+            Asset("diag", "slurm-diag", self._crawl_diag),
         }
 
         super().__init__(
@@ -897,6 +898,13 @@ class SlurmrestdCrawler(ComponentCrawler):
         self.dump_component_query(
             f"/slurmdb/v{self.api_version}/accounts",
             "slurm-accounts",
+        )
+
+    def _crawl_diag(self):
+        # Download scheduling statistics
+        self.dump_component_query(
+            f"/slurm/v{self.api_version}/diag",
+            "slurm-diag",
         )
 
     def _crawl_accounts_coordinators(self):

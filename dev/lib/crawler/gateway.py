@@ -228,6 +228,7 @@ class GatewayCrawler(TokenizedComponentCrawler):
             Asset("reservations", "reservations", self._crawl_reservations),
             Asset("accounts", "accounts", self._crawl_accounts),
             Asset("associations", "associations", self._crawl_associations),
+            Asset("diag", "diag", self._crawl_diag),
             Asset("racksdb", "racksdb-draw-coordinates", self._crawl_racksdb),
             Asset(
                 "metrics",
@@ -817,6 +818,12 @@ class GatewayCrawler(TokenizedComponentCrawler):
         self.dump_component_query(
             f"/api/agents/{self.cluster.name}/associations",
             "associations",
+        )
+
+    def _crawl_diag(self):
+        self.dump_component_query(
+            f"/api/agents/{self.cluster.name}/diag",
+            "diag",
         )
 
     def _crawl_racksdb(self):

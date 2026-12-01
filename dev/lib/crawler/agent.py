@@ -55,6 +55,7 @@ class AgentCrawler(TokenizedComponentCrawler):
             Asset("reservations", "reservations", self._crawl_reservations),
             Asset("accounts", "accounts", self._crawl_accounts),
             Asset("associations", "associations", self._crawl_associations),
+            Asset("diag", "diag", self._crawl_diag),
             Asset(
                 "metrics-nodes-hour",
                 "metrics-nodes-hour",
@@ -175,6 +176,12 @@ class AgentCrawler(TokenizedComponentCrawler):
         self.dump_component_query(
             f"/v{get_version()}/associations",
             "associations",
+        )
+
+    def _crawl_diag(self):
+        self.dump_component_query(
+            f"/v{get_version()}/diag",
+            "diag",
         )
 
     def _crawl_metrics_nodes_hour(self):
