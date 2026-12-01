@@ -42,6 +42,9 @@ shadowed:
 - screenshot_account_page.png
 - screenshot_perms.png
 - screenshot_scheduling.png
+- screenshot_job_metrics.png
+- screenshot_job_metric_fullscreen.png
+- screenshot_job_metric_options.png
 # List raw screenshots for which versions with dropped shadow must be generated
 # in WebP format, for screenshots too heavy in PNG (ex: 3D views).
 shadowed_webp:
