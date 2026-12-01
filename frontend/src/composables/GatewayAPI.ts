@@ -46,6 +46,13 @@ import type {
   SlurmDiagStatistics
 } from '@/composables/gateway/slurm/types'
 
+export type JobControlOperation = 'cancel' | 'hold' | 'release'
+
+export interface JobControlResult {
+  job_id: number
+  operation: JobControlOperation
+}
+
 export const GatewayGenericAPIKeys = ['clusters', 'users', 'message_login'] as const
 export type GatewayGenericAPIKey = (typeof GatewayGenericAPIKeys)[number]
 
@@ -209,6 +216,18 @@ export function useGatewayAPI() {
     return await restAPI.get<SlurmDiagStatistics>(`/agents/${cluster}/diag`)
   }
 
+  async function job_cancel(cluster: string, job: number): Promise<JobControlResult> {
+    return await restAPI.post<JobControlResult>(`/agents/${cluster}/job/${job}/cancel`, {})
+  }
+
+  async function job_hold(cluster: string, job: number): Promise<JobControlResult> {
+    return await restAPI.post<JobControlResult>(`/agents/${cluster}/job/${job}/hold`, {})
+  }
+
+  async function job_release(cluster: string, job: number): Promise<JobControlResult> {
+    return await restAPI.post<JobControlResult>(`/agents/${cluster}/job/${job}/release`, {})
+  }
+
   async function cache_stats(cluster: string): Promise<CacheStatistics> {
     return await restAPI.get<CacheStatistics>(`/agents/${cluster}/cache/stats`)
   }
@@ -332,6 +351,9 @@ export function useGatewayAPI() {
     jobs,
     jobsPast,
     job,
+    job_cancel,
+    job_hold,
+    job_release,
     nodes,
     node,
     partitions,

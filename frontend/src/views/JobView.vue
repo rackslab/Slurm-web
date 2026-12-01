@@ -23,6 +23,7 @@ import JobFieldComment from '@/components/job/JobFieldComment.vue'
 import JobFieldExitCode from '@/components/job/JobFieldExitCode.vue'
 import JobResources from '@/components/job/JobResources.vue'
 import JobRunSelector from '@/components/job/JobRunSelector.vue'
+import JobControlButtons from '@/components/job/JobControlButtons.vue'
 import type { SlurmJobDetail } from '@/composables/gateway/slurm/types'
 import { jobAllocatedGPU, jobRequestedGPU } from '@/composables/gateway/slurm/job'
 
@@ -97,6 +98,9 @@ const job = computed((): SlurmJobDetail | undefined => runs.value[selectedRunInd
 /* Slurm keeps the state reason in accounting after the job leaves the pending
  * state, it is relevant for pending jobs only. */
 const isPending = computed(() => job.value?.state.current.includes('PENDING') ?? false)
+
+/* Job control operations are only relevant on the latest run of the job. */
+const isLatestRun = computed(() => selectedRunIndex.value === runs.value.length - 1)
 
 const displayTags = ref<Record<JobField, { show: boolean; highlight: boolean }>>({
   user: { show: false, highlight: false },
@@ -245,7 +249,18 @@ onMounted(() => {
     :cluster="cluster"
     :breadcrumb="[{ title: 'Jobs', routeName: 'jobs' }, { title: `Job ${id}` }]"
   >
-    <JobBackButton :cluster="cluster" />
+    <!-- Control buttons have the same vertical margins as back button so that they
+         are vertically aligned. -->
+    <div class="flex items-center justify-between">
+      <JobBackButton :cluster="cluster" />
+      <JobControlButtons
+        v-if="!unable && loaded && job && isLatestRun"
+        class="mt-8 mb-16"
+        :cluster="cluster"
+        :id="id"
+        :job="job"
+      />
+    </div>
     <ErrorAlert v-if="unable"
       >Unable to retrieve job {{ id }} from cluster
       <span class="font-medium">{{ cluster }}</span></ErrorAlert

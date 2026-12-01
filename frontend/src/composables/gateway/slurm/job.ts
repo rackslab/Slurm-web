@@ -157,3 +157,21 @@ export function jobResourcesGPU(job: SlurmJobGPUFields): { count: number; reliab
   if (result != -1) return { count: result, reliable: true }
   return jobRequestedGPU(job)
 }
+
+/* Pending job state reasons set by Slurm on held jobs. */
+const JOB_HELD_REASONS = ['JobHeldUser', 'JobHeldAdmin']
+
+/* Job states in which jobs can be cancelled. */
+const JOB_ACTIVE_STATES = ['PENDING', 'RUNNING', 'SUSPENDED', 'REQUEUED']
+
+export function isJobActive(states: string[]): boolean {
+  return states.some((state) => JOB_ACTIVE_STATES.includes(state))
+}
+
+export function isJobPending(states: string[]): boolean {
+  return states.includes('PENDING')
+}
+
+export function isJobHeld(states: string[], reason: string): boolean {
+  return isJobPending(states) && JOB_HELD_REASONS.includes(reason)
+}

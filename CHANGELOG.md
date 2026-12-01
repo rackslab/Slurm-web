@@ -46,6 +46,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     schedulers statistics, similarly to `sdiag` command, with help popovers
     explaining each statistic and trends between successive results, available
     with `diag-view` permission (#272).
+  - Add buttons in job page to cancel active jobs, hold pending jobs and
+    release held jobs, after confirmation, depending on `jobs-cancel` and
+    `jobs-hold` permissions (#282).
 - pkgs:
   - Add dependency on _paramiko_ external library in _dev_ extra package.
   - Add dependency on three.js in frontend.
