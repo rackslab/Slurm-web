@@ -36,6 +36,7 @@ Many features in a reactive & responsive web UI:
 * Advanced 2D and 3D visualization of node status with racking topology
 * Intuitive visualization of account tree, QOS and advanced reservations
 * Scheduling statistics of Slurm controller and schedulers with built-in help
+* Jobs control (cancel, hold and release) with fine-grained permissions
 * Dark mode support
 * Custom UI branding (colors, logos, favicon)
 * Multi-clusters support
