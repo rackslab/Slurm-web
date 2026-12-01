@@ -41,6 +41,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Add `[ldap]` > `page_size` gateway setting to control the number of entries
     requested per page when listing users and groups from LDAP directory
     (#795).
+  - Introduce `diag-view` action in authorization policy, granted to `user`
+    role in default vendor policy (#272).
+  - Add `[filters]` > `diag` and `[cache]` > `diag` agent settings for
+    scheduling statistics (#272).
 
 ### Changed
 - api: Requests on protected endpoints without bearer token now get

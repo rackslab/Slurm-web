@@ -64,6 +64,9 @@ actions:
     description: Deprecated. Use reservations-view instead.
     deprecated: true
     replaced_by: reservations-view
+  diag-view: |
+    Get _Scheduling_ entry in main menu and permission to view Slurm scheduling
+    statistics.
   cache-view: |
     Access to cache information and metrics in settings panel.
   cache-reset: |
