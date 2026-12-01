@@ -15,6 +15,10 @@
     "content-type": "application/json",
     "status": 200
   },
+  "diag": {
+    "content-type": "application/json",
+    "status": 200
+  },
   "job-archived": {
     "content-type": "application/json",
     "status": 200

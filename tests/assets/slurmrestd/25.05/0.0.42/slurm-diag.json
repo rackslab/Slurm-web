@@ -1,0 +1,343 @@
+{
+  "statistics": {
+    "parts_packed": 1,
+    "req_time": {
+      "set": true,
+      "infinite": false,
+      "number": 1796117126
+    },
+    "req_time_start": {
+      "set": true,
+      "infinite": false,
+      "number": 1796083200
+    },
+    "server_thread_count": 1,
+    "agent_queue_size": 0,
+    "agent_count": 0,
+    "agent_thread_count": 0,
+    "dbd_agent_queue_size": 0,
+    "gettimeofday_latency": 71,
+    "schedule_cycle_max": 215,
+    "schedule_cycle_last": 19,
+    "schedule_cycle_sum": 13853,
+    "schedule_cycle_total": 565,
+    "schedule_cycle_mean": 24,
+    "schedule_cycle_mean_depth": 0,
+    "schedule_cycle_per_minute": 1,
+    "schedule_cycle_depth": 0,
+    "schedule_exit": {
+      "end_job_queue": 565,
+      "default_queue_depth": 0,
+      "max_job_start": 0,
+      "max_rpc_cnt": 0,
+      "max_sched_time": 0,
+      "licenses": 0
+    },
+    "schedule_queue_length": 0,
+    "jobs_submitted": 0,
+    "jobs_started": 0,
+    "jobs_completed": 0,
+    "jobs_canceled": 0,
+    "jobs_failed": 0,
+    "jobs_pending": 0,
+    "jobs_running": 0,
+    "job_states_ts": {
+      "set": true,
+      "infinite": false,
+      "number": 1796117101
+    },
+    "bf_backfilled_jobs": 0,
+    "bf_last_backfilled_jobs": 0,
+    "bf_backfilled_het_jobs": 0,
+    "bf_cycle_counter": 0,
+    "bf_cycle_mean": 0,
+    "bf_depth_mean": 0,
+    "bf_depth_mean_try": 0,
+    "bf_cycle_sum": 0,
+    "bf_cycle_last": 0,
+    "bf_cycle_max": 0,
+    "bf_exit": {
+      "end_job_queue": 0,
+      "bf_max_job_start": 0,
+      "bf_max_job_test": 0,
+      "bf_max_time": 0,
+      "bf_node_space_size": 0,
+      "state_changed": 0
+    },
+    "bf_last_depth": 0,
+    "bf_last_depth_try": 0,
+    "bf_depth_sum": 0,
+    "bf_depth_try_sum": 0,
+    "bf_queue_len": 0,
+    "bf_queue_len_mean": 0,
+    "bf_queue_len_sum": 0,
+    "bf_table_size": 0,
+    "bf_table_size_sum": 0,
+    "bf_table_size_mean": 0,
+    "bf_when_last_cycle": {
+      "set": true,
+      "infinite": false,
+      "number": 1795730584
+    },
+    "bf_active": false,
+    "rpcs_by_message_type": [
+      {
+        "type_id": 1002,
+        "message_type": "MESSAGE_NODE_REGISTRATION_STATUS",
+        "count": 997,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 249347,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 250
+        }
+      },
+      {
+        "type_id": 2007,
+        "message_type": "REQUEST_NODE_INFO",
+        "count": 5519,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 6592131,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 1194
+        }
+      },
+      {
+        "type_id": 2009,
+        "message_type": "REQUEST_PARTITION_INFO",
+        "count": 5520,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 1145573,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 207
+        }
+      },
+      {
+        "type_id": 2003,
+        "message_type": "REQUEST_JOB_INFO",
+        "count": 5519,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 986032,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 178
+        }
+      },
+      {
+        "type_id": 4003,
+        "message_type": "REQUEST_SUBMIT_BATCH_JOB",
+        "count": 2,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 4678,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 2339
+        }
+      },
+      {
+        "type_id": 2049,
+        "message_type": "REQUEST_FED_INFO",
+        "count": 2,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 299,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 149
+        }
+      },
+      {
+        "type_id": 2039,
+        "message_type": "REQUEST_JOB_USER_INFO",
+        "count": 1,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 310,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 310
+        }
+      },
+      {
+        "type_id": 1008,
+        "message_type": "REQUEST_PING",
+        "count": 16,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 2345,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 146
+        }
+      },
+      {
+        "type_id": 2021,
+        "message_type": "REQUEST_JOB_INFO_SINGLE",
+        "count": 1,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 250,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 250
+        }
+      },
+      {
+        "type_id": 5032,
+        "message_type": "REQUEST_KILL_JOB",
+        "count": 2,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 5445,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 2722
+        }
+      },
+      {
+        "type_id": 5018,
+        "message_type": "REQUEST_COMPLETE_BATCH_SCRIPT",
+        "count": 2,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 709,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 354
+        }
+      },
+      {
+        "type_id": 6012,
+        "message_type": "MESSAGE_EPILOG_COMPLETE",
+        "count": 2,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 641,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 320
+        }
+      },
+      {
+        "type_id": 2035,
+        "message_type": "REQUEST_STATS_INFO",
+        "count": 1,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 256,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 256
+        }
+      }
+    ],
+    "rpcs_by_user": [
+      {
+        "user_id": 0,
+        "user": "root",
+        "count": 1006,
+        "total_time": 257003,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 255
+        }
+      },
+      {
+        "user_id": 432,
+        "user": "slurm",
+        "count": 16576,
+        "total_time": 8726335,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 526
+        }
+      },
+      {
+        "user_id": 10002,
+        "user": "jlam",
+        "count": 2,
+        "total_time": 4678,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 2339
+        }
+      }
+    ],
+    "pending_rpcs": [],
+    "pending_rpcs_by_hostlist": []
+  },
+  "meta": {
+    "plugin": {
+      "type": "openapi/slurmctld",
+      "name": "Slurm OpenAPI slurmctld",
+      "data_parser": "data_parser/v0.0.42",
+      "accounting_storage": "accounting_storage/slurmdbd"
+    },
+    "client": {
+      "source": "admin:6820(fd:48)",
+      "user": "root",
+      "group": "root"
+    },
+    "command": [],
+    "slurm": {
+      "version": {
+        "major": "25",
+        "micro": "7",
+        "minor": "05"
+      },
+      "release": "25.05.7",
+      "cluster": "hpc"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

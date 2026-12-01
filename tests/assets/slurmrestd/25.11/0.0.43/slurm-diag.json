@@ -1,0 +1,562 @@
+{
+  "statistics": {
+    "parts_packed": 0,
+    "req_time": {
+      "set": true,
+      "infinite": false,
+      "number": 1796117122
+    },
+    "req_time_start": {
+      "set": true,
+      "infinite": false,
+      "number": 1796083200
+    },
+    "server_thread_count": 1,
+    "agent_queue_size": 0,
+    "agent_count": 0,
+    "agent_thread_count": 0,
+    "dbd_agent_queue_size": 0,
+    "gettimeofday_latency": 74,
+    "schedule_cycle_max": 784,
+    "schedule_cycle_last": 25,
+    "schedule_cycle_sum": 16184,
+    "schedule_cycle_total": 565,
+    "schedule_cycle_mean": 28,
+    "schedule_cycle_mean_depth": 0,
+    "schedule_cycle_per_minute": 1,
+    "schedule_cycle_depth": 0,
+    "schedule_exit": {
+      "end_job_queue": 565,
+      "default_queue_depth": 0,
+      "max_job_start": 0,
+      "max_rpc_cnt": 0,
+      "max_sched_time": 0,
+      "licenses": 0
+    },
+    "schedule_queue_length": 0,
+    "jobs_submitted": 0,
+    "jobs_started": 0,
+    "jobs_completed": 0,
+    "jobs_canceled": 0,
+    "jobs_failed": 0,
+    "jobs_pending": 0,
+    "jobs_running": 0,
+    "job_states_ts": {
+      "set": true,
+      "infinite": false,
+      "number": 1796117114
+    },
+    "bf_backfilled_jobs": 265,
+    "bf_last_backfilled_jobs": 0,
+    "bf_backfilled_het_jobs": 0,
+    "bf_cycle_counter": 0,
+    "bf_cycle_mean": 0,
+    "bf_depth_mean": 0,
+    "bf_depth_mean_try": 0,
+    "bf_cycle_sum": 0,
+    "bf_cycle_last": 0,
+    "bf_cycle_max": 0,
+    "bf_exit": {
+      "end_job_queue": 0,
+      "bf_max_job_start": 0,
+      "bf_max_job_test": 0,
+      "bf_max_time": 0,
+      "bf_node_space_size": 0,
+      "state_changed": 0
+    },
+    "bf_last_depth": 0,
+    "bf_last_depth_try": 0,
+    "bf_depth_sum": 0,
+    "bf_depth_try_sum": 0,
+    "bf_queue_len": 0,
+    "bf_queue_len_mean": 0,
+    "bf_queue_len_sum": 0,
+    "bf_table_size": 1,
+    "bf_table_size_sum": 0,
+    "bf_table_size_mean": 0,
+    "bf_when_last_cycle": {
+      "set": true,
+      "infinite": false,
+      "number": 1795706764
+    },
+    "bf_active": false,
+    "rpcs_by_message_type": [
+      {
+        "type_id": 1002,
+        "message_type": "MESSAGE_NODE_REGISTRATION_STATUS",
+        "count": 67374,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 30229943,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 448
+        }
+      },
+      {
+        "type_id": 2009,
+        "message_type": "REQUEST_PARTITION_INFO",
+        "count": 7074,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 1554904,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 219
+        }
+      },
+      {
+        "type_id": 2007,
+        "message_type": "REQUEST_NODE_INFO",
+        "count": 7056,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 19511548,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 2765
+        }
+      },
+      {
+        "type_id": 2003,
+        "message_type": "REQUEST_JOB_INFO",
+        "count": 7233,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 4881919,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 674
+        }
+      },
+      {
+        "type_id": 5039,
+        "message_type": "REQUEST_AUTH_TOKEN",
+        "count": 13,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 5722,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 440
+        }
+      },
+      {
+        "type_id": 65534,
+        "message_type": "65534",
+        "count": 1,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 342,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 342
+        }
+      },
+      {
+        "type_id": 10001,
+        "message_type": "ACCOUNTING_UPDATE_MSG",
+        "count": 22,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 3516,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 159
+        }
+      },
+      {
+        "type_id": 1008,
+        "message_type": "REQUEST_PING",
+        "count": 62,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 9008,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 145
+        }
+      },
+      {
+        "type_id": 2040,
+        "message_type": "REQUEST_NODE_INFO_SINGLE",
+        "count": 1,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 159,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 159
+        }
+      },
+      {
+        "type_id": 2001,
+        "message_type": "REQUEST_BUILD_INFO",
+        "count": 3,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 832,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 277
+        }
+      },
+      {
+        "type_id": 4003,
+        "message_type": "REQUEST_SUBMIT_BATCH_JOB",
+        "count": 2112,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 18773844,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 8889
+        }
+      },
+      {
+        "type_id": 3001,
+        "message_type": "REQUEST_UPDATE_JOB",
+        "count": 149,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 2232328,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 14982
+        }
+      },
+      {
+        "type_id": 5018,
+        "message_type": "REQUEST_COMPLETE_BATCH_SCRIPT",
+        "count": 1695,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 26129678,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 15415
+        }
+      },
+      {
+        "type_id": 6012,
+        "message_type": "MESSAGE_EPILOG_COMPLETE",
+        "count": 665,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 10639014,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 15998
+        }
+      },
+      {
+        "type_id": 2024,
+        "message_type": "REQUEST_RESERVATION_INFO",
+        "count": 1,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 167,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 167
+        }
+      },
+      {
+        "type_id": 2049,
+        "message_type": "REQUEST_FED_INFO",
+        "count": 178,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 26034,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 146
+        }
+      },
+      {
+        "type_id": 5032,
+        "message_type": "REQUEST_KILL_JOB",
+        "count": 663,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 11072305,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 16700
+        }
+      },
+      {
+        "type_id": 5041,
+        "message_type": "REQUEST_KILL_JOBS",
+        "count": 82,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 43400,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 529
+        }
+      },
+      {
+        "type_id": 2021,
+        "message_type": "REQUEST_JOB_INFO_SINGLE",
+        "count": 166,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 32015,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 192
+        }
+      },
+      {
+        "type_id": 3002,
+        "message_type": "REQUEST_UPDATE_NODE",
+        "count": 8,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 5527,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 690
+        }
+      },
+      {
+        "type_id": 2035,
+        "message_type": "REQUEST_STATS_INFO",
+        "count": 1,
+        "queued": 0,
+        "dropped": 0,
+        "cycle_last": 0,
+        "cycle_max": 0,
+        "total_time": 376,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 376
+        }
+      }
+    ],
+    "rpcs_by_user": [
+      {
+        "user_id": 0,
+        "user": "root",
+        "count": 71376,
+        "total_time": 86917283,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 1217
+        }
+      },
+      {
+        "user_id": 432,
+        "user": "slurm",
+        "count": 21775,
+        "total_time": 24388710,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 1120
+        }
+      },
+      {
+        "user_id": 10005,
+        "user": "djackson",
+        "count": 149,
+        "total_time": 1914679,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 12850
+        }
+      },
+      {
+        "user_id": 10003,
+        "user": "kho",
+        "count": 135,
+        "total_time": 2218591,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 16434
+        }
+      },
+      {
+        "user_id": 10010,
+        "user": "mkim",
+        "count": 155,
+        "total_time": 1122735,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 7243
+        }
+      },
+      {
+        "user_id": 10002,
+        "user": "jlam",
+        "count": 158,
+        "total_time": 1864478,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 11800
+        }
+      },
+      {
+        "user_id": 10001,
+        "user": "emorales",
+        "count": 127,
+        "total_time": 1696363,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 13357
+        }
+      },
+      {
+        "user_id": 10004,
+        "user": "cchapman",
+        "count": 134,
+        "total_time": 832941,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 6215
+        }
+      },
+      {
+        "user_id": 10009,
+        "user": "ekelly",
+        "count": 133,
+        "total_time": 847790,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 6374
+        }
+      },
+      {
+        "user_id": 10008,
+        "user": "jjackson",
+        "count": 137,
+        "total_time": 699575,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 5106
+        }
+      },
+      {
+        "user_id": 10006,
+        "user": "jsantos",
+        "count": 145,
+        "total_time": 1768272,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 12194
+        }
+      },
+      {
+        "user_id": 10007,
+        "user": "jedwards",
+        "count": 135,
+        "total_time": 881164,
+        "average_time": {
+          "set": true,
+          "infinite": false,
+          "number": 6527
+        }
+      }
+    ],
+    "pending_rpcs": [],
+    "pending_rpcs_by_hostlist": []
+  },
+  "meta": {
+    "plugin": {
+      "type": "openapi/slurmctld",
+      "name": "Slurm OpenAPI slurmctld",
+      "data_parser": "data_parser/v0.0.43",
+      "accounting_storage": "accounting_storage/slurmdbd"
+    },
+    "client": {
+      "source": "unix:/run/slurmrestd/slurmrestd.socket(fd:9)",
+      "user": "root",
+      "group": "root"
+    },
+    "command": [],
+    "slurm": {
+      "version": {
+        "major": "25",
+        "micro": "5",
+        "minor": "11"
+      },
+      "release": "25.11.5",
+      "cluster": "hpc"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

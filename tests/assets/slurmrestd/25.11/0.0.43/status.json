@@ -3,6 +3,10 @@
     "content-type": "application/json",
     "status": 200
   },
+  "slurm-diag": {
+    "content-type": "application/json",
+    "status": 200
+  },
   "slurm-job-archived": {
     "content-type": "application/json",
     "status": 404
