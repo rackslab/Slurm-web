@@ -57,6 +57,20 @@ image::screenshot_job_status.png[]
 
 Watch your jobs running with visual representation of their progress.
 
+== Jobs Control
+
+[.float-group]
+--
+image::screenshot_job_control.png[width=243,float=right]
+
+Users can cancel jobs, hold pending jobs and release held jobs directly in the
+job details page, after confirmation. These operations are controlled by
+dedicated permissions in the
+xref:conf:policy.adoc#actions[authorization policy], to allow users to
+control their own jobs, Slurm accounts coordinators the jobs of their accounts,
+and administrators all users jobs.
+--
+
 [#nodes-status]
 == Nodes Status
 
