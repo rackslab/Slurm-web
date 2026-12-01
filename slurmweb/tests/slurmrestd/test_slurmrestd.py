@@ -380,6 +380,20 @@ class TestSlurmrestd(TestSlurmrestdBase):
         self.assertCountEqual(accounts, asset)
 
     @all_slurm_api_versions
+    def test_diag(self, slurm_version, api_version):
+        self.setup_slurmrestd(slurm_version, api_version)
+        [asset] = self.mock_slurmrestd_responses(
+            slurm_version,
+            api_version,
+            [("slurm-diag", "statistics")],
+        )
+
+        diag = self.slurmrestd.diag()
+        self.assertEqual(diag, asset)
+        self.assertIn("schedule_cycle_last", diag)
+        self.assertIn("bf_cycle_last", diag)
+
+    @all_slurm_api_versions
     def test_accounts_coordinators(self, slurm_version, api_version):
         self.setup_slurmrestd(slurm_version, api_version)
         [accounts_asset] = self.mock_slurmrestd_responses(

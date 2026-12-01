@@ -56,6 +56,37 @@ class TestSlurmrestdAdapter(TestSlurmrestdBase):
             self.assertIn("standard_output", job)
 
     @all_slurm_api_versions
+    def test_diag(self, slurm_version, api_version):
+        """Test that diag() returns statistics with all backfill exit reasons after
+        translation."""
+        self.setup_slurmrestd(slurm_version, api_version)
+        [asset] = self.mock_slurmrestd_responses(
+            slurm_version,
+            api_version,
+            [("slurm-diag", "statistics")],
+        )
+
+        diag = self.slurmrestd.diag()
+
+        self.assertIsInstance(diag, dict)
+        self.assertEqual(diag["schedule_cycle_last"], asset["schedule_cycle_last"])
+        # These fields should be present after AdapterV0_0_45 transformation
+        for reason in [
+            "node_unavail",
+            "config_changed",
+            "part_changed",
+            "node_changed",
+            "job_changed",
+            "resv_changed",
+        ]:
+            self.assertIn(reason, diag["bf_exit"])
+            self.assertEqual(diag["bf_exit"][reason], asset["bf_exit"].get(reason, 0))
+        # Backfill exit reasons present in all versions are left untouched
+        self.assertEqual(
+            diag["bf_exit"]["end_job_queue"], asset["bf_exit"]["end_job_queue"]
+        )
+
+    @all_slurm_api_versions
     def test_qos(self, slurm_version, api_version):
         """Test that qos() returns data with all expected fields after translation."""
         self.setup_slurmrestd(slurm_version, api_version)

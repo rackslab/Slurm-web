@@ -181,6 +181,30 @@ class TestSlurmrestdFiltered(TestSlurmrestdBase):
             self.assertNotIn("flags", accounts[idx])
 
     @all_slurm_api_versions
+    def test_diag(self, slurm_version, api_version):
+        self.setup_slurmrestd(slurm_version, api_version)
+        [asset] = self.mock_slurmrestd_responses(
+            slurm_version,
+            api_version,
+            [("slurm-diag", "statistics")],
+        )
+        asset_keys = set(asset.keys())
+        diag = self.slurmrestd.diag()
+        # Check scheduling statistics are kept.
+        self.assertLess(len(diag.keys()), len(asset_keys))
+        for key in ["schedule_cycle_last", "bf_cycle_last", "jobs_submitted"]:
+            self.assertIn(key, diag)
+        # Check RPC statistics have been filtered out.
+        for key in [
+            "rpcs_by_message_type",
+            "rpcs_by_user",
+            "pending_rpcs",
+            "pending_rpcs_by_hostlist",
+        ]:
+            self.assertIn(key, asset_keys)
+            self.assertNotIn(key, diag)
+
+    @all_slurm_api_versions
     def test_reservations(self, slurm_version, api_version):
         self.setup_slurmrestd(slurm_version, api_version)
         [asset] = self.mock_slurmrestd_responses(

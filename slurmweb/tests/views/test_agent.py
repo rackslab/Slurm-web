@@ -1219,6 +1219,25 @@ class TestAgentViews(TestAgentBase):
             self.assertEqual(response.json[idx]["name"], accounts_asset[idx]["name"])
 
     @all_slurm_api_versions
+    def test_request_diag(self, slurm_version, api_version):
+        self.setup_slurmrestd(slurm_version, api_version)
+        [diag_asset] = self.mock_slurmrestd_responses(
+            slurm_version,
+            api_version,
+            [("slurm-diag", "statistics")],
+        )
+        response = self.client.get(f"/v{get_version()}/diag")
+        self.assertEqual(response.status_code, 200)
+        self.assertIsInstance(response.json, dict)
+        self.assertEqual(
+            response.json["schedule_cycle_last"], diag_asset["schedule_cycle_last"]
+        )
+        self.assertEqual(response.json["bf_active"], diag_asset["bf_active"])
+        # RPC statistics are filtered out by default.
+        self.assertIn("rpcs_by_user", diag_asset)
+        self.assertNotIn("rpcs_by_user", response.json)
+
+    @all_slurm_api_versions
     def test_request_associations(self, slurm_version, api_version):
         self.setup_slurmrestd(slurm_version, api_version)
         [associations_asset] = self.mock_slurmrestd_responses(
