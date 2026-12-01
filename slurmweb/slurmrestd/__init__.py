@@ -256,8 +256,27 @@ class Slurmrestd:
         )
 
     def job_cancel(self, job_id: int) -> t.Dict[str, t.Any]:
-        """Cancel job (equivalent to scancel)."""
-        return self._write("slurm", f"job/{job_id}", "DELETE")
+        """Cancel job (equivalent to scancel). Raise SlurmrestdInternalError when
+        slurmctld reports an error on the job signal."""
+        result = self._write("slurm", f"job/{job_id}", "DELETE")
+        # Since API v0.0.42, slurmrestd responds with HTTP/200 and an empty errors
+        # list when slurmctld fails to signal the job (ex: job already completed).
+        # The failure is only reported in the status list of the response.
+        # Before API v0.0.42, the response has no status list: these failures are
+        # not reported at all, and the job is considered cancelled.
+        # Raise SlurmrestdInternalError on the first failure found in status list,
+        # so that it is reported to the user like errors reported by slurmrestd in
+        # errors list.
+        for status in result.get("status", []):
+            error = status["error"]
+            if error["code"]:
+                raise SlurmrestdInternalError(
+                    error["message"],
+                    error["code"],
+                    error["string"],
+                    f"kill job {job_id}",
+                )
+        return result
 
     def job_hold(self, job_id: int) -> t.Dict[str, t.Any]:
         """Hold pending job (equivalent to scontrol hold)."""

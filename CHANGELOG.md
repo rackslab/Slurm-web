@@ -26,7 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Add `/job/<id>/cancel`, `/job/<id>/hold` and `/job/<id>/release`
     endpoints to cancel, hold and release jobs, restricted by `jobs-cancel` and
     `jobs-hold` actions with their `-own` and `-coord` variants. Job control
-    operations are logged with the user login (#282).
+    operations are logged with the user login. Errors reported by slurmctld
+    in status of job cancel responses are detected (#282).
   - Invalidate cached job and jobs list after job control operations (#282).
 - gateway: Add `/api/agents/<cluster>/diag` endpoint to proxy scheduling
   statistics requests to agents (#272).
