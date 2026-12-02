@@ -155,7 +155,7 @@ onMounted(() => {
             <div class="flex flex-wrap items-center gap-2">
               <RouterLink
                 v-if="
-                  runtimeStore.hasAnyPermission(['jobs-view', 'jobs-view-own', 'jobs-view-coord'])
+                  runtimeStore.hasAnyPermission(['jobs-view', 'jobs-own-view', 'jobs-coord-view'])
                 "
                 data-testid="jobs-scope-toggle"
                 :to="{ name: 'jobs', params: { cluster } }"

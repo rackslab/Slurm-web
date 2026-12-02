@@ -48,11 +48,11 @@ const navigation: Array<{
     icon: PlayCircleIcon,
     permissions: [
       'jobs-view',
-      'jobs-view-own',
-      'jobs-view-coord',
-      'jobs-view-past',
-      'jobs-view-past-own',
-      'jobs-view-past-coord'
+      'jobs-own-view',
+      'jobs-coord-view',
+      'jobs-past-view',
+      'jobs-past-own-view',
+      'jobs-past-coord-view'
     ]
   },
   { name: 'Resources', route: 'resources', icon: CpuChipIcon, permissions: ['nodes-view'] },

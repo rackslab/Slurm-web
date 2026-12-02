@@ -34,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - gateway: Add `/api/agents/<cluster>/job/<id>/{cancel,hold,release}`
   endpoints to proxy job control requests to agents (#282).
 - front:
-  - Support `jobs-view-coord` and `jobs-view-past-coord` permissions in jobs
+  - Support `jobs-coord-view` and `jobs-past-coord-view` permissions in jobs
     menu, scope toggles and node jobs (#260).
   - Add 3D layout of resources diagrams, beside the 2D layout, for both nodes
     and cores representations, based on 3D representations of infrastructures

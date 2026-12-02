@@ -36,20 +36,20 @@ const runtimeStore = useRuntimeStore()
 const authStore = useAuthStore()
 const { reportAuthenticationError, reportPermissionError, reportServerError } = useErrorsHandler()
 
-/* Check user is allowed to perform the action on the job, with either the broad
- * action, the -own action on its own jobs or the -coord action. Coordinated accounts
- * are not known by the frontend, the agent eventually checks the job account is
- * coordinated by the user. */
-function allowed(action: string): boolean {
-  if (runtimeStore.hasClusterPermission(cluster, action)) return true
+/* Check user is allowed to perform the verb on the job, with either the broad
+ * jobs-{verb} action, the jobs-own-{verb} action on its own jobs or the
+ * jobs-coord-{verb} action. Coordinated accounts are not known by the frontend, the
+ * agent eventually checks the job account is coordinated by the user. */
+function allowed(verb: string): boolean {
+  if (runtimeStore.hasClusterPermission(cluster, `jobs-${verb}`)) return true
   if (
-    runtimeStore.hasClusterPermission(cluster, `${action}-own`) &&
+    runtimeStore.hasClusterPermission(cluster, `jobs-own-${verb}`) &&
     authStore.username !== null &&
     job.user.toLowerCase() === authStore.username.toLowerCase()
   ) {
     return true
   }
-  return runtimeStore.hasClusterPermission(cluster, `${action}-coord`)
+  return runtimeStore.hasClusterPermission(cluster, `jobs-coord-${verb}`)
 }
 
 interface JobControl {
@@ -65,7 +65,7 @@ const controls = computed((): JobControl[] => {
   const result: JobControl[] = []
   const states = job.state.current
   const held = isJobHeld(states, job.state.reason)
-  if (allowed('jobs-hold') && isJobPending(states)) {
+  if (allowed('hold') && isJobPending(states)) {
     if (held) {
       result.push({
         operation: 'release',
@@ -86,7 +86,7 @@ const controls = computed((): JobControl[] => {
       })
     }
   }
-  if (allowed('jobs-cancel') && isJobActive(states)) {
+  if (allowed('cancel') && isJobActive(states)) {
     result.push({
       operation: 'cancel',
       label: 'Cancel',

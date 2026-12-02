@@ -33,10 +33,10 @@ const router = useRouter()
 const runtimeStore = useRuntimeStore()
 const authStore = useAuthStore()
 
-// Link targets active jobs only. Broad jobs-view allows any user; jobs-view-own
+// Link targets active jobs only. Broad jobs-view allows any user; jobs-own-view
 // allows the link on the signed-in user's own profile only.
 const canLinkToUserJobs = computed(() => {
-  if (!runtimeStore.hasAnyPermission(['jobs-view', 'jobs-view-own'])) {
+  if (!runtimeStore.hasAnyPermission(['jobs-view', 'jobs-own-view'])) {
     return false
   }
   return (

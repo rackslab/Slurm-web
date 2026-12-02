@@ -118,9 +118,9 @@ onMounted(() => {
               <RouterLink
                 v-if="
                   runtimeStore.hasAnyPermission([
-                    'jobs-view-past',
-                    'jobs-view-past-own',
-                    'jobs-view-past-coord'
+                    'jobs-past-view',
+                    'jobs-past-own-view',
+                    'jobs-past-coord-view'
                   ])
                 "
                 data-testid="jobs-scope-toggle"

@@ -66,7 +66,7 @@ const showUserFilter = computed(
   () =>
     runtimeConfiguration.authentication &&
     (pastTimeRange
-      ? runtimeStore.hasPermission('jobs-view-past')
+      ? runtimeStore.hasPermission('jobs-past-view')
       : runtimeStore.hasPermission('jobs-view'))
 )
 
