@@ -557,5 +557,57 @@ Run this command to update repositories and packages:
 # zypper update
 ----
 
+=== Authorization policy actions
+
+Slurm-web 8 introduces new actions in authorization policy:
+
+[cols="1,2"]
+|===
+|Action |Permission
+
+|`diag-view` |View Slurm scheduling statistics in _Scheduling_ page.
+|`jobs-view-coord` |View active jobs of the accounts coordinated by the user,
+including their sub-accounts.
+|`jobs-view-past-coord` |View terminated jobs of the accounts coordinated by
+the user, including their sub-accounts.
+|`jobs-cancel` |Cancel all users active jobs.
+|`jobs-cancel-own` |Cancel the user's own active jobs.
+|`jobs-cancel-coord` |Cancel active jobs of the accounts coordinated by the
+user, including their sub-accounts.
+|`jobs-hold` |Hold and release all users pending jobs.
+|`jobs-hold-own` |Hold and release the user's own pending jobs.
+|`jobs-hold-coord` |Hold and release pending jobs of the accounts coordinated
+by the user, including their sub-accounts.
+|===
+
+If defined, the custom site policy in [.path]#`/etc/slurm-web/policy.ini`# must
+be updated to grant these actions to the relevant roles, otherwise the
+corresponding features are not available to users. For example, to grant the
+same permissions as the default vendor policy to all authenticated users,
+update the `user` role definition from:
+
+[source,ini]
+----
+[user]
+actions=stats-view,jobs-view,jobs-view-past,nodes-view,partitions-view,qos-view,accounts-view,associations-view,reservations-view,cache-view,cache-reset
+----
+
+to:
+
+[source,ini]
+----
+[user]
+actions=stats-view,jobs-view,jobs-view-past,jobs-cancel-own,jobs-hold-own,nodes-view,partitions-view,qos-view,accounts-view,associations-view,reservations-view,diag-view,cache-view,cache-reset
+----
+
+IMPORTANT: Installations without a custom [.path]#`/etc/slurm-web/policy.ini`#
+file use the updated vendor default policy which grants `diag-view`,
+`jobs-cancel-own` and `jobs-hold-own` actions to all authenticated users. After
+the upgrade, users can cancel, hold and release their own jobs in Slurm-web
+interface. Define a custom site policy without these actions to prevent this.
+
+See xref:conf:policy.adoc[authorization policy configuration guide] for the full
+list of actions and roles.
+
 Then follow the xref:#_general_procedure[general procedure] above to restart
 services and check their status to complete the upgrade.
