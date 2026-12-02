@@ -203,7 +203,7 @@ class TestAgentViews(TestAgentBase):
 
     def test_request_jobs_own_only(self):
         with ModifyActionsInPolicy(
-            self.app.policy, "user", remove="jobs-view", add="jobs-view-own"
+            self.app.policy, "user", remove="jobs-view", add="jobs-own-view"
         ):
             with mock.patch.object(
                 self.app.slurmrestd,
@@ -229,9 +229,9 @@ class TestAgentViews(TestAgentBase):
         self.assertEqual(response.json[0]["job_id"], 1)
 
     def test_request_jobs_own_precedence(self):
-        # Add jobs-view-own permission to user role in addition to jobs-view permission.
+        # Add jobs-own-view permission to user role in addition to jobs-view permission.
         # In this case, jobs-view should take precedence and user should see all jobs.
-        with ModifyActionsInPolicy(self.app.policy, "user", add="jobs-view-own"):
+        with ModifyActionsInPolicy(self.app.policy, "user", add="jobs-own-view"):
             with mock.patch.object(
                 self.app.slurmrestd,
                 "jobs_current",
@@ -287,7 +287,7 @@ class TestAgentViews(TestAgentBase):
             },
         ]
         with ModifyActionsInPolicy(
-            self.app.policy, "user", remove="jobs-view", add="jobs-view-coord"
+            self.app.policy, "user", remove="jobs-view", add="jobs-coord-view"
         ):
             with mock.patch.object(
                 self.app.slurmrestd, "jobs_current", return_value=jobs
@@ -335,7 +335,7 @@ class TestAgentViews(TestAgentBase):
             self.app.policy,
             "user",
             remove="jobs-view",
-            add=("jobs-view-own", "jobs-view-coord"),
+            add=("jobs-own-view", "jobs-coord-view"),
         ):
             with mock.patch.object(
                 self.app.slurmrestd, "jobs_current", return_value=jobs
@@ -347,7 +347,7 @@ class TestAgentViews(TestAgentBase):
         self.assertEqual([job["job_id"] for job in response.json], [1, 2, 3])
 
     def test_request_jobs_coord_none(self):
-        # User with jobs-view-coord but coordinator of no account gets empty list.
+        # User with jobs-coord-view but coordinator of no account gets empty list.
         jobs = [
             {
                 "job_id": 1,
@@ -375,7 +375,7 @@ class TestAgentViews(TestAgentBase):
             },
         ]
         with ModifyActionsInPolicy(
-            self.app.policy, "user", remove="jobs-view", add="jobs-view-coord"
+            self.app.policy, "user", remove="jobs-view", add="jobs-coord-view"
         ):
             with mock.patch.object(
                 self.app.slurmrestd, "jobs_current", return_value=jobs
@@ -389,7 +389,7 @@ class TestAgentViews(TestAgentBase):
         self.assertEqual(response.json, [])
 
     def test_request_jobs_coord_precedence(self):
-        # Add jobs-view-coord in addition to jobs-view: broad action wins and
+        # Add jobs-coord-view in addition to jobs-view: broad action wins and
         # coordinated accounts are not even resolved.
         jobs = [
             {
@@ -417,7 +417,7 @@ class TestAgentViews(TestAgentBase):
                 "job_state": ["RUNNING"],
             },
         ]
-        with ModifyActionsInPolicy(self.app.policy, "user", add="jobs-view-coord"):
+        with ModifyActionsInPolicy(self.app.policy, "user", add="jobs-coord-view"):
             with mock.patch.object(
                 self.app.slurmrestd, "jobs_current", return_value=jobs
             ), mock.patch.object(
@@ -428,7 +428,7 @@ class TestAgentViews(TestAgentBase):
         accounts_coordinators.assert_not_called()
 
     def test_request_jobs_own_no_coord_resolution(self):
-        # Coordinated accounts are not resolved without jobs-view-coord.
+        # Coordinated accounts are not resolved without jobs-coord-view.
         jobs = [
             {
                 "job_id": 1,
@@ -456,7 +456,7 @@ class TestAgentViews(TestAgentBase):
             },
         ]
         with ModifyActionsInPolicy(
-            self.app.policy, "user", remove="jobs-view", add="jobs-view-own"
+            self.app.policy, "user", remove="jobs-view", add="jobs-own-view"
         ):
             with mock.patch.object(
                 self.app.slurmrestd, "jobs_current", return_value=jobs
@@ -546,8 +546,8 @@ class TestAgentViews(TestAgentBase):
         with ModifyActionsInPolicy(
             self.app.policy,
             "user",
-            remove="jobs-view-past",
-            add="jobs-view-past-own",
+            remove="jobs-past-view",
+            add="jobs-past-own-view",
         ):
             with mock.patch.object(
                 self.app.slurmrestd,
@@ -564,8 +564,8 @@ class TestAgentViews(TestAgentBase):
         jobs_past.assert_called_once_with(6)
 
     def test_request_jobs_past_own_precedence(self):
-        # Add jobs-view-past-own in addition to jobs-view-past: broad action wins.
-        with ModifyActionsInPolicy(self.app.policy, "user", add="jobs-view-past-own"):
+        # Add jobs-past-own-view in addition to jobs-past-view: broad action wins.
+        with ModifyActionsInPolicy(self.app.policy, "user", add="jobs-past-own-view"):
             with mock.patch.object(
                 self.app.slurmrestd,
                 "jobs_past",
@@ -593,8 +593,8 @@ class TestAgentViews(TestAgentBase):
         with ModifyActionsInPolicy(
             self.app.policy,
             "user",
-            remove="jobs-view-past",
-            add="jobs-view-past-coord",
+            remove="jobs-past-view",
+            add="jobs-past-coord-view",
         ):
             with mock.patch.object(
                 self.app.slurmrestd, "jobs_past", return_value=jobs
@@ -621,8 +621,8 @@ class TestAgentViews(TestAgentBase):
         with ModifyActionsInPolicy(
             self.app.policy,
             "user",
-            remove="jobs-view-past",
-            add=("jobs-view-past-own", "jobs-view-past-coord"),
+            remove="jobs-past-view",
+            add=("jobs-past-own-view", "jobs-past-coord-view"),
         ):
             with mock.patch.object(
                 self.app.slurmrestd, "jobs_past", return_value=jobs
@@ -640,7 +640,7 @@ class TestAgentViews(TestAgentBase):
             {"job_id": 12, "user": "other", "account": "acoustic"},
             {"job_id": 13, "user": "other", "account": "biology"},
         ]
-        with ModifyActionsInPolicy(self.app.policy, "user", add="jobs-view-past-coord"):
+        with ModifyActionsInPolicy(self.app.policy, "user", add="jobs-past-coord-view"):
             with mock.patch.object(
                 self.app.slurmrestd, "jobs_past", return_value=jobs
             ), mock.patch.object(
@@ -654,7 +654,7 @@ class TestAgentViews(TestAgentBase):
         with ModifyActionsInPolicy(
             self.app.policy,
             "user",
-            remove=("jobs-view-past", "jobs-view-past-own"),
+            remove=("jobs-past-view", "jobs-past-own-view"),
         ):
             with mock.patch.object(self.app.slurmrestd, "jobs_past") as jobs_past:
                 response = self.client.get(f"/v{get_version()}/jobs/past?hours=6")
@@ -895,7 +895,7 @@ class TestAgentViews(TestAgentBase):
 
     def test_request_job_own_only(self):
         with ModifyActionsInPolicy(
-            self.app.policy, "user", remove="jobs-view", add="jobs-view-own"
+            self.app.policy, "user", remove="jobs-view", add="jobs-own-view"
         ):
             with mock.patch.object(
                 self.app.slurmrestd,
@@ -908,7 +908,7 @@ class TestAgentViews(TestAgentBase):
 
     def test_request_job_own_only_not_found(self):
         with ModifyActionsInPolicy(
-            self.app.policy, "user", remove="jobs-view", add="jobs-view-own"
+            self.app.policy, "user", remove="jobs-view", add="jobs-own-view"
         ):
             with mock.patch.object(
                 self.app.slurmrestd,
@@ -927,9 +927,9 @@ class TestAgentViews(TestAgentBase):
         )
 
     def test_request_job_own_precedence(self):
-        # Add jobs-view-own in addition to jobs-view: broad action wins.
+        # Add jobs-own-view in addition to jobs-view: broad action wins.
         other_job = {"job_id": 2, "user": "other"}
-        with ModifyActionsInPolicy(self.app.policy, "user", add="jobs-view-own"):
+        with ModifyActionsInPolicy(self.app.policy, "user", add="jobs-own-view"):
             with mock.patch.object(self.app.slurmrestd, "job", return_value=other_job):
                 response = self.client.get(f"/v{get_version()}/job/2")
         self.assertEqual(response.status_code, 200)
@@ -944,7 +944,7 @@ class TestAgentViews(TestAgentBase):
         }
         job = {"job_id": 2, "user": "other", "account": "acoustic"}
         with ModifyActionsInPolicy(
-            self.app.policy, "user", remove="jobs-view", add="jobs-view-coord"
+            self.app.policy, "user", remove="jobs-view", add="jobs-coord-view"
         ):
             with mock.patch.object(
                 self.app.slurmrestd, "job", return_value=job
@@ -965,7 +965,7 @@ class TestAgentViews(TestAgentBase):
         }
         job = {"job_id": 2, "user": "other", "association": {"account": "physic"}}
         with ModifyActionsInPolicy(
-            self.app.policy, "user", remove="jobs-view", add="jobs-view-coord"
+            self.app.policy, "user", remove="jobs-view", add="jobs-coord-view"
         ):
             with mock.patch.object(
                 self.app.slurmrestd, "job", return_value=job
@@ -989,7 +989,7 @@ class TestAgentViews(TestAgentBase):
             self.app.policy,
             "user",
             remove="jobs-view",
-            add=("jobs-view-own", "jobs-view-coord"),
+            add=("jobs-own-view", "jobs-coord-view"),
         ):
             with mock.patch.object(
                 self.app.slurmrestd, "job", return_value=job
@@ -1020,7 +1020,7 @@ class TestAgentViews(TestAgentBase):
             self.app.policy,
             "user",
             remove="jobs-view",
-            add=("jobs-view-own", "jobs-view-coord"),
+            add=("jobs-own-view", "jobs-coord-view"),
         ):
             with mock.patch.object(
                 self.app.slurmrestd, "job", return_value=job
@@ -1033,7 +1033,7 @@ class TestAgentViews(TestAgentBase):
 
     def test_request_job_denied(self):
         with ModifyActionsInPolicy(
-            self.app.policy, "user", remove=("jobs-view", "jobs-view-own")
+            self.app.policy, "user", remove=("jobs-view", "jobs-own-view")
         ):
             with mock.patch.object(self.app.slurmrestd, "job") as job_mock:
                 response = self.client.get(f"/v{get_version()}/job/1")
@@ -1053,7 +1053,7 @@ class TestAgentViews(TestAgentBase):
     #
 
     def test_job_control_own(self):
-        # Default vendor policy grants jobs-cancel-own and jobs-hold-own to user role.
+        # Default vendor policy grants jobs-own-cancel and jobs-own-hold to user role.
         job = {"job_id": 1, "user": "test", "account": "biology"}
         for operation in ("cancel", "hold", "release"):
             with self.subTest(operation=operation):
@@ -1127,8 +1127,8 @@ class TestAgentViews(TestAgentBase):
         with ModifyActionsInPolicy(
             self.app.policy,
             "user",
-            remove=("jobs-cancel-own",),
-            add=("jobs-cancel-coord",),
+            remove=("jobs-own-cancel",),
+            add=("jobs-coord-cancel",),
         ):
             for job, status in (
                 ({"job_id": 2, "user": "other", "account": "acoustic"}, 200),
@@ -1154,7 +1154,7 @@ class TestAgentViews(TestAgentBase):
                         cancel_mock.assert_not_called()
 
     def test_job_control_denied(self):
-        with ModifyActionsInPolicy(self.app.policy, "user", remove="jobs-cancel-own"):
+        with ModifyActionsInPolicy(self.app.policy, "user", remove="jobs-own-cancel"):
             with mock.patch.object(
                 self.app.slurmrestd, "job"
             ) as job_mock, mock.patch.object(
