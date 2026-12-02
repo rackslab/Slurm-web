@@ -22,7 +22,7 @@ describe('JobsPastView.vue', () => {
     runtimeStore.availableClusters = [
       {
         name: 'foo',
-        permissions: { roles: [], actions: ['jobs-view-past'] },
+        permissions: { roles: [], actions: ['jobs-past-view'] },
         racksdb: true,
         infrastructure: 'foo',
         metrics: true,
@@ -104,10 +104,10 @@ describe('JobsPastView.vue', () => {
     })
     expect(wrapper.find('[data-testid="jobs-scope-toggle"]').exists()).toBe(true)
   })
-  test('shows scope toggle when jobs-view-own is allowed', () => {
+  test('shows scope toggle when jobs-own-view is allowed', () => {
     useRuntimeStore().getCluster('foo')!.permissions.actions = [
-      'jobs-view-own',
-      'jobs-view-past-own'
+      'jobs-own-view',
+      'jobs-past-own-view'
     ]
     mockClusterDataPoller.data.value = pastJobs as SlurmAcctJob[]
     const wrapper = mount(JobsPastView, {
@@ -117,10 +117,10 @@ describe('JobsPastView.vue', () => {
     })
     expect(wrapper.find('[data-testid="jobs-scope-toggle"]').exists()).toBe(true)
   })
-  test('shows scope toggle when jobs-view-coord is allowed', () => {
+  test('shows scope toggle when jobs-coord-view is allowed', () => {
     useRuntimeStore().getCluster('foo')!.permissions.actions = [
-      'jobs-view-coord',
-      'jobs-view-past-coord'
+      'jobs-coord-view',
+      'jobs-past-coord-view'
     ]
     mockClusterDataPoller.data.value = pastJobs as SlurmAcctJob[]
     const wrapper = mount(JobsPastView, {
@@ -130,7 +130,7 @@ describe('JobsPastView.vue', () => {
     })
     expect(wrapper.find('[data-testid="jobs-scope-toggle"]').exists()).toBe(true)
   })
-  test('hides scope toggle without jobs-view and jobs-view-own', () => {
+  test('hides scope toggle without jobs-view and jobs-own-view', () => {
     mockClusterDataPoller.data.value = pastJobs as SlurmAcctJob[]
     const wrapper = mount(JobsPastView, {
       props: {

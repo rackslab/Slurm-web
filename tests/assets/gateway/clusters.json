@@ -14,7 +14,7 @@
         "jobs-view",
         "reservations-view",
         "cache-view",
-        "jobs-view-past",
+        "jobs-past-view",
         "nodes-view",
         "partitions-view"
       ],
@@ -41,7 +41,7 @@
         "associations-view",
         "partitions-view",
         "stats-view",
-        "jobs-view-past",
+        "jobs-past-view",
         "cache-view",
         "jobs-view",
         "accounts-view"
@@ -64,7 +64,7 @@
       "actions": [
         "nodes-view",
         "qos-view",
-        "jobs-view-past",
+        "jobs-past-view",
         "reservations-view",
         "associations-view",
         "stats-view",
@@ -97,7 +97,7 @@
         "associations-view",
         "stats-view",
         "qos-view",
-        "jobs-view-past",
+        "jobs-past-view",
         "cache-reset",
         "jobs-view",
         "nodes-view"
@@ -126,7 +126,7 @@
         "cache-view",
         "nodes-view",
         "jobs-view",
-        "jobs-view-past",
+        "jobs-past-view",
         "reservations-view",
         "accounts-view"
       ],

@@ -85,19 +85,19 @@ describe('JobControlButtons.vue', () => {
     expect(wrapper.find('button').exists()).toBe(false)
   })
   test('own permissions on own job', () => {
-    setActions(['jobs-cancel-own', 'jobs-hold-own'])
+    setActions(['jobs-own-cancel', 'jobs-own-hold'])
     // Username comparison is case insensitive.
     useAuthStore().username = jobPending.user.toUpperCase()
     const wrapper = mountButtons(jobPending as SlurmJobDetail)
     expect(buttonsIds(wrapper)).toStrictEqual(['job-hold-button', 'job-cancel-button'])
   })
   test('own permissions on other user job', () => {
-    setActions(['jobs-cancel-own', 'jobs-hold-own'])
+    setActions(['jobs-own-cancel', 'jobs-own-hold'])
     const wrapper = mountButtons(jobPending as SlurmJobDetail)
     expect(wrapper.find('button').exists()).toBe(false)
   })
   test('coord permissions on other user job', () => {
-    setActions(['jobs-cancel-coord'])
+    setActions(['jobs-coord-cancel'])
     const wrapper = mountButtons(jobPending as SlurmJobDetail)
     expect(buttonsIds(wrapper)).toStrictEqual(['job-cancel-button'])
   })
@@ -159,7 +159,7 @@ describe('JobControlButtons.vue', () => {
     expect(wrapper.findComponent(ConfirmDialog).props('show')).toBe(false)
   })
   test('report permission error', async () => {
-    setActions(['jobs-cancel-coord'])
+    setActions(['jobs-coord-cancel'])
     mockGatewayAPI.job_cancel.mockRejectedValue(new PermissionError('Forbidden'))
     const wrapper = mountButtons(jobRunning as SlurmJobDetail)
     await wrapper.get('button#job-cancel-button').trigger('click')

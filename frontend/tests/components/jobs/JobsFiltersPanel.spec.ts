@@ -116,9 +116,9 @@ describe('JobsFiltersPanel.vue', () => {
     wrapper.unmount()
   })
 
-  test('hides user filter with jobs-view-own only', async () => {
+  test('hides user filter with jobs-own-view only', async () => {
     const runtimeStore = useRuntimeStore()
-    runtimeStore.currentCluster!.permissions.actions = ['jobs-view-own']
+    runtimeStore.currentCluster!.permissions.actions = ['jobs-own-view']
     const wrapper = mount(JobsFiltersPanel, {
       props: { cluster: 'foo', nbJobs: 0 },
       global: {

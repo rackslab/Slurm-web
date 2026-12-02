@@ -90,10 +90,10 @@ describe('UserView.vue', () => {
     expect(breadcrumbs.length).toBeGreaterThan(0)
   })
 
-  test('hides view jobs link for other users with jobs-view-own only', () => {
+  test('hides view jobs link for other users with jobs-own-view only', () => {
     mockClusterDataPoller.loaded.value = true
     mockClusterDataPoller.data.value = associations as SlurmAssociation[]
-    useRuntimeStore().availableClusters[0].permissions.actions = ['jobs-view-own']
+    useRuntimeStore().availableClusters[0].permissions.actions = ['jobs-own-view']
     useAuthStore().username = 'alice'
 
     const wrapper = mount(UserView, {
@@ -107,10 +107,10 @@ describe('UserView.vue', () => {
     expect(userHeading.text()).not.toContain('View jobs')
   })
 
-  test('shows view jobs link with jobs-view-own only for current user', () => {
+  test('shows view jobs link with jobs-own-view only for current user', () => {
     mockClusterDataPoller.loaded.value = true
     mockClusterDataPoller.data.value = associations as SlurmAssociation[]
-    useRuntimeStore().availableClusters[0].permissions.actions = ['jobs-view-own']
+    useRuntimeStore().availableClusters[0].permissions.actions = ['jobs-own-view']
     useAuthStore().username = 'root'
 
     const wrapper = mount(UserView, {

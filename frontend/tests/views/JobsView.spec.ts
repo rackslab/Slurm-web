@@ -96,8 +96,8 @@ describe('JobView.vue', () => {
       { title: 'Active' }
     ])
   })
-  test('shows scope toggle when jobs-view-past is allowed', () => {
-    useRuntimeStore().getCluster('foo')!.permissions.actions.push('jobs-view-past')
+  test('shows scope toggle when jobs-past-view is allowed', () => {
+    useRuntimeStore().getCluster('foo')!.permissions.actions.push('jobs-past-view')
     mockClusterDataPoller.data.value = jobs
     const wrapper = mount(JobsView, {
       props: {
@@ -106,10 +106,10 @@ describe('JobView.vue', () => {
     })
     expect(wrapper.find('[data-testid="jobs-scope-toggle"]').exists()).toBe(true)
   })
-  test('shows scope toggle when jobs-view-past-own is allowed', () => {
+  test('shows scope toggle when jobs-past-own-view is allowed', () => {
     useRuntimeStore().getCluster('foo')!.permissions.actions = [
-      'jobs-view-own',
-      'jobs-view-past-own'
+      'jobs-own-view',
+      'jobs-past-own-view'
     ]
     mockClusterDataPoller.data.value = jobs
     const wrapper = mount(JobsView, {
@@ -119,10 +119,10 @@ describe('JobView.vue', () => {
     })
     expect(wrapper.find('[data-testid="jobs-scope-toggle"]').exists()).toBe(true)
   })
-  test('shows scope toggle when jobs-view-past-coord is allowed', () => {
+  test('shows scope toggle when jobs-past-coord-view is allowed', () => {
     useRuntimeStore().getCluster('foo')!.permissions.actions = [
-      'jobs-view-coord',
-      'jobs-view-past-coord'
+      'jobs-coord-view',
+      'jobs-past-coord-view'
     ]
     mockClusterDataPoller.data.value = jobs
     const wrapper = mount(JobsView, {
@@ -132,7 +132,7 @@ describe('JobView.vue', () => {
     })
     expect(wrapper.find('[data-testid="jobs-scope-toggle"]').exists()).toBe(true)
   })
-  test('hides scope toggle without jobs-view-past and jobs-view-past-own', () => {
+  test('hides scope toggle without jobs-past-view and jobs-past-own-view', () => {
     mockClusterDataPoller.data.value = jobs
     const wrapper = mount(JobsView, {
       props: {

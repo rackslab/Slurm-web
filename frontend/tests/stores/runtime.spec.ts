@@ -174,7 +174,7 @@ describe('Runtime Store', () => {
       const runtime = useRuntimeStore()
       runtime.addCluster(clusterFoo)
       runtime.currentCluster = clusterFoo
-      expect(runtime.hasAnyPermission(['nodes-view', 'jobs-view-past'])).toBe(false)
+      expect(runtime.hasAnyPermission(['nodes-view', 'jobs-past-view'])).toBe(false)
     })
 
     test('returns false for an empty permission list', () => {
