@@ -70,6 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `jobs-hold`, `jobs-hold-own` and `jobs-hold-coord` actions in authorization
     policy, with `jobs-cancel-own` and `jobs-hold-own` granted to `user` role in
     default vendor policy (#282).
+- docs: Add upgrade guide for migration from v7 to v8.
 
 ### Changed
 - api: Requests on protected endpoints without bearer token now get
