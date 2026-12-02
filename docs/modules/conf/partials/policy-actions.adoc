@@ -14,24 +14,15 @@
 |View general cluster statistics in home dashboard and clusters list.
 
 
-|view-stats
-|Deprecated. Use stats-view instead.
-
 |jobs-view
 |Get _Jobs_ entry in main menu and permission to view all users jobs in
 queue and all jobs details.
 
 
-|view-jobs
-|Deprecated. Use jobs-view instead.
-
 |jobs-own-view
 |Get _Jobs_ entry in main menu and permission to view only the current
 user's own jobs in queue and own job details.
 
-
-|jobs-view-own
-|Deprecated. Use jobs-own-view instead.
 
 |jobs-coord-view
 |Get _Jobs_ entry in main menu and permission to view jobs in queue and job
@@ -44,16 +35,10 @@ sub-accounts.
 accounting.
 
 
-|jobs-view-past
-|Deprecated. Use jobs-past-view instead.
-
 |jobs-past-own-view
 |Permission to view only the current user's own terminated jobs from Slurm
 accounting.
 
-
-|jobs-view-past-own
-|Deprecated. Use jobs-past-own-view instead.
 
 |jobs-past-coord-view
 |Permission to view terminated jobs from Slurm accounting of the accounts
@@ -91,29 +76,17 @@ the current user, including their sub-accounts.
 compute nodes in cluster with their status in Slurm.
 
 
-|view-nodes
-|Deprecated. Use nodes-view instead.
-
 |partitions-view
 |Permission to filter jobs and nodes by partition.
 
-
-|view-partitions
-|Deprecated. Use partitions-view instead.
 
 |qos-view
 |Get _QOS_ entry in main menu and permission to view the list of defined QOS.
 
 
-|view-qos
-|Deprecated. Use qos-view instead.
-
 |accounts-view
 |Permission to filter jobs by account.
 
-
-|view-accounts
-|Deprecated. Use accounts-view instead.
 
 |associations-view
 |Get _Accounts_ entry in main menu and permission to view the list of
@@ -124,9 +97,6 @@ associations (accounts, users and limits).
 |Get _Reservations_ entry in main menu and permission to view the list of
 defined reservations.
 
-
-|view-reservations
-|Deprecated. Use reservations-view instead.
 
 |diag-view
 |Get _Scheduling_ entry in main menu and permission to view Slurm scheduling
@@ -142,3 +112,46 @@ statistics.
 
 
 |===
+
+Deprecated actions are still accepted in custom policy, with warnings in logs,
+but they should be replaced by their new names.
+
+.Show deprecated actions
+[%collapsible]
+====
+[cols="1s,1s"]
+|===
+|Deprecated action|Replaced by
+
+|view-stats
+|stats-view
+
+|view-jobs
+|jobs-view
+
+|jobs-view-own
+|jobs-own-view
+
+|jobs-view-past
+|jobs-past-view
+
+|jobs-view-past-own
+|jobs-past-own-view
+
+|view-nodes
+|nodes-view
+
+|view-partitions
+|partitions-view
+
+|view-qos
+|qos-view
+
+|view-accounts
+|accounts-view
+
+|view-reservations
+|reservations-view
+
+|===
+====

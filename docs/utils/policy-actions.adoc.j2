@@ -15,8 +15,24 @@
 [cols="1s,4a"]
 |===
 |Action|Description
-{% for action, definition in actions.items() %}
+{% for action, definition in actions.items() if definition is not mapping or not definition.deprecated %}
 |{{ action }}
 |{% if definition is mapping %}{{ definition.description }}{% else %}{{ definition }}{% endif %}
 {% endfor %}
 |===
+
+Deprecated actions are still accepted in custom policy, with warnings in logs,
+but they should be replaced by their new names.
+
+.Show deprecated actions
+[%collapsible]
+====
+[cols="1s,1s"]
+|===
+|Deprecated action|Replaced by
+{% for action, definition in actions.items() if definition is mapping and definition.deprecated %}
+|{{ action }}
+|{{ definition.replaced_by }}
+{% endfor %}
+|===
+====
