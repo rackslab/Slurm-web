@@ -108,6 +108,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Add job control example in authorization policy guide (#282).
   - Mention jobs control in overview page with a screenshot and in README
     (#282).
+  - Mention renamed authorization policy actions in upgrade guide.
 - agent:
   - Return JSON error responses for HTTP/400 Bad Request errors.
   - Report state of active jobs from slurmctld in job endpoint, instead of

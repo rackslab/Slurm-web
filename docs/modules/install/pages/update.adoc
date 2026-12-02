@@ -566,25 +566,41 @@ Slurm-web 8 introduces new actions in authorization policy:
 |Action |Permission
 
 |`diag-view` |View Slurm scheduling statistics in _Scheduling_ page.
-|`jobs-view-coord` |View active jobs of the accounts coordinated by the user,
+|`jobs-coord-view` |View active jobs of the accounts coordinated by the user,
 including their sub-accounts.
-|`jobs-view-past-coord` |View terminated jobs of the accounts coordinated by
+|`jobs-past-coord-view` |View terminated jobs of the accounts coordinated by
 the user, including their sub-accounts.
 |`jobs-cancel` |Cancel all users active jobs.
-|`jobs-cancel-own` |Cancel the user's own active jobs.
-|`jobs-cancel-coord` |Cancel active jobs of the accounts coordinated by the
+|`jobs-own-cancel` |Cancel the user's own active jobs.
+|`jobs-coord-cancel` |Cancel active jobs of the accounts coordinated by the
 user, including their sub-accounts.
 |`jobs-hold` |Hold and release all users pending jobs.
-|`jobs-hold-own` |Hold and release the user's own pending jobs.
-|`jobs-hold-coord` |Hold and release pending jobs of the accounts coordinated
+|`jobs-own-hold` |Hold and release the user's own pending jobs.
+|`jobs-coord-hold` |Hold and release pending jobs of the accounts coordinated
 by the user, including their sub-accounts.
 |===
 
+Slurm-web 8 also renames some actions to consistently place the verb in last
+position:
+
+[cols="1,1"]
+|===
+|Legacy action |New action
+
+|`jobs-view-past` |`jobs-past-view`
+|`jobs-view-own` |`jobs-own-view`
+|`jobs-view-past-own` |`jobs-past-own-view`
+|===
+
+Legacy action names remain accepted in custom site policy with deprecation
+warnings in logs, until the policy is updated with the new names.
+
 If defined, the custom site policy in [.path]#`/etc/slurm-web/policy.ini`# must
-be updated to grant these actions to the relevant roles, otherwise the
-corresponding features are not available to users. For example, to grant the
-same permissions as the default vendor policy to all authenticated users,
-update the `user` role definition from:
+be updated to grant the new actions to the relevant roles, otherwise the
+corresponding features are not available to users, and to replace legacy actions
+by their new names. For example, to grant the same permissions as the default
+vendor policy to all authenticated users, update the `user` role definition
+from:
 
 [source,ini]
 ----
@@ -597,12 +613,12 @@ to:
 [source,ini]
 ----
 [user]
-actions=stats-view,jobs-view,jobs-view-past,jobs-cancel-own,jobs-hold-own,nodes-view,partitions-view,qos-view,accounts-view,associations-view,reservations-view,diag-view,cache-view,cache-reset
+actions=stats-view,jobs-view,jobs-past-view,jobs-own-cancel,jobs-own-hold,nodes-view,partitions-view,qos-view,accounts-view,associations-view,reservations-view,diag-view,cache-view,cache-reset
 ----
 
 IMPORTANT: Installations without a custom [.path]#`/etc/slurm-web/policy.ini`#
 file use the updated vendor default policy which grants `diag-view`,
-`jobs-cancel-own` and `jobs-hold-own` actions to all authenticated users. After
+`jobs-own-cancel` and `jobs-own-hold` actions to all authenticated users. After
 the upgrade, users can cancel, hold and release their own jobs in Slurm-web
 interface. Define a custom site policy without these actions to prevent this.
 
