@@ -57,7 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Prepend default list of supported API versions in `[slurmrestd]` >
     `versions` parameter with _0.0.46_.
   - Add `account` in default `[filters]` > `acctjob` agent setting.
-  - Introduce `jobs-view-coord` and `jobs-view-past-coord` actions in
+  - Introduce `jobs-coord-view` and `jobs-past-coord-view` actions in
     authorization policy (#260).
   - Add `[ldap]` > `page_size` gateway setting to control the number of entries
     requested per page when listing users and groups from LDAP directory
@@ -66,9 +66,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     role in default vendor policy (#272).
   - Add `[filters]` > `diag` and `[cache]` > `diag` agent settings for
     scheduling statistics (#272).
-  - Introduce `jobs-cancel`, `jobs-cancel-own`, `jobs-cancel-coord`,
-    `jobs-hold`, `jobs-hold-own` and `jobs-hold-coord` actions in authorization
-    policy, with `jobs-cancel-own` and `jobs-hold-own` granted to `user` role in
+  - Introduce `jobs-cancel`, `jobs-own-cancel`, `jobs-coord-cancel`,
+    `jobs-hold`, `jobs-own-hold` and `jobs-coord-hold` actions in authorization
+    policy, with `jobs-own-cancel` and `jobs-own-hold` granted to `user` role in
     default vendor policy (#282).
 - docs: Add upgrade guide for migration from v7 to v8, with specific section
   for authorization policy new actions.
@@ -86,6 +86,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     _0.8.0_ (#289).
   - Add `job_state` and `state_reason` in default `[filters]` > `ctldjob` agent
     setting (#282).
+  - Rename authorization policy actions `jobs-view-past`, `jobs-view-own` and
+    `jobs-view-past-own` to respectively `jobs-past-view`, `jobs-own-view` and
+    `jobs-past-own-view` to consistently place the verb in last position. Legacy
+    names remain accepted in custom `policy.ini` files with deprecation warnings
+    until updated.
+  - Update default vendor `policy.ini` to use new action names.
 - docs:
   - Mention 3D layout of resources diagrams in overview page with a
     screenshot (#289).

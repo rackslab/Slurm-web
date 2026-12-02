@@ -27,8 +27,8 @@ Slurm-web features:
 
 On all clusters, the first member of _physic_ group coordinates _physic_
 account and its sub-accounts, and the first member of _optic_ group coordinates
-_optic_ account. On nova, these users get `jobs-view-coord` and
-`jobs-view-past-coord` permissions with the extra user group policy.
+_optic_ account. On nova, these users get `jobs-coord-view` and
+`jobs-past-coord-view` permissions with the extra user group policy.
 
 > [!NOTE]
 > No cluster is deployed on Debian 14 _« forky »_ because hpck.it does not
