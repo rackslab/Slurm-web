@@ -163,14 +163,19 @@ def stats():
 
 
 def jobs_actions_scope(
-    user_key: str, action: str
+    user_key: str, resource: str, verb: str
 ) -> Optional[Callable[[Dict[str, Any]], bool]]:
     """Return a predicate function to select the jobs on which the user is allowed
-    to perform the given action: all jobs with broad action, own jobs with action
-    suffixed by -own and jobs of coordinated accounts with action suffixed by
-    -coord. Return None if the user is not allowed to perform the action on any job.
+    to perform the given verb on the given resource: all jobs with broad action
+    {resource}-{verb}, own jobs with action {resource}-own-{verb} and jobs of
+    coordinated accounts with action {resource}-coord-{verb}. Return None if the
+    user is not allowed to perform the action on any job.
     """
-    broad, own, coord = action, f"{action}-own", f"{action}-coord"
+    broad, own, coord = (
+        f"{resource}-{verb}",
+        f"{resource}-own-{verb}",
+        f"{resource}-coord-{verb}",
+    )
     user = request.user
     policy = current_app.policy
     if policy.allowed_user_action(user, broad):
@@ -212,8 +217,8 @@ def jobs_scope(
     any job.
     """
     if past:
-        return jobs_actions_scope(user_key, "jobs-view-past")
-    return jobs_actions_scope(user_key, "jobs-view")
+        return jobs_actions_scope(user_key, "jobs-past", "view")
+    return jobs_actions_scope(user_key, "jobs", "view")
 
 
 @check_jwt
@@ -241,10 +246,12 @@ def job(job: int):
     return jsonify(job_data)
 
 
+# Map job control operations to the verb of the policy actions required to perform
+# them and the participle reported in logs.
 JOB_CONTROL_OPERATIONS = {
-    "cancel": ("jobs-cancel", "cancelled"),
-    "hold": ("jobs-hold", "held"),
-    "release": ("jobs-hold", "released"),
+    "cancel": ("cancel", "cancelled"),
+    "hold": ("hold", "held"),
+    "release": ("hold", "released"),
 }
 
 
@@ -252,8 +259,8 @@ JOB_CONTROL_OPERATIONS = {
 def job_control(job: int, operation: str):
     """Perform control operation on job, after checking the user is allowed to
     perform the operation on this job."""
-    action, verb = JOB_CONTROL_OPERATIONS[operation]
-    control_allowed = jobs_actions_scope("user", action)
+    verb, participle = JOB_CONTROL_OPERATIONS[operation]
+    control_allowed = jobs_actions_scope("user", "jobs", verb)
     if control_allowed is None:
         abort(403, f"User is not allowed to {operation} jobs")
     job_data = slurmrest("job", job)
@@ -276,7 +283,7 @@ def job_control(job: int, operation: str):
             err.description,
         )
         abort(400, f"Unable to {operation} job {job}: {err.description}")
-    logger.info("Job %d %s by user %s", job, verb, request.user.login)
+    logger.info("Job %d %s by user %s", job, participle, request.user.login)
     return jsonify({"job_id": job, "operation": operation})
 
 

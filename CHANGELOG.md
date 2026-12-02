@@ -13,10 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Implement (dummy) Slurm REST API adapter from v0.0.45 to v0.0.46.
   - Resolve accounts coordinated by users, including sub-accounts, from Slurm
     accounts with their coordinators (#260).
-  - Enforce RBAC actions `jobs-view-coord` and `jobs-view-past-coord` to
+  - Enforce RBAC actions `jobs-coord-view` and `jobs-past-coord-view` to
     restrict job lists and details to the accounts coordinated by the
-    authenticated user, in addition to own jobs with `jobs-view-own` and
-    `jobs-view-past-own` actions (#260).
+    authenticated user, in addition to own jobs with `jobs-own-view` and
+    `jobs-past-own-view` actions (#260).
   - Return previous runs of requeued jobs stored in accounting in
     `previous_runs` key of individual job response (#777).
   - Add `/diag` endpoint to retrieve Slurm scheduling statistics, similarly to
