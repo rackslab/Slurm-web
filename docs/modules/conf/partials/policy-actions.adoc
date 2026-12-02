@@ -114,44 +114,44 @@ statistics.
 |===
 
 Deprecated actions are still accepted in custom policy, with warnings in logs,
-but they should be replaced by their new names.
+but they should be replaced by their new names before their removal.
 
 .Show deprecated actions
 [%collapsible]
 ====
-[cols="1s,1s"]
+[cols="1s,4a"]
 |===
-|Deprecated action|Replaced by
+|Deprecated action|Description
 
 |view-stats
-|stats-view
+|Deprecated. Use stats-view instead. Will be removed in Slurm-web v9.
 
 |view-jobs
-|jobs-view
+|Deprecated. Use jobs-view instead. Will be removed in Slurm-web v9.
 
 |jobs-view-own
-|jobs-own-view
+|Deprecated. Use jobs-own-view instead. Will be removed in Slurm-web v10.
 
 |jobs-view-past
-|jobs-past-view
+|Deprecated. Use jobs-past-view instead. Will be removed in Slurm-web v10.
 
 |jobs-view-past-own
-|jobs-past-own-view
+|Deprecated. Use jobs-past-own-view instead. Will be removed in Slurm-web v10.
 
 |view-nodes
-|nodes-view
+|Deprecated. Use nodes-view instead. Will be removed in Slurm-web v9.
 
 |view-partitions
-|partitions-view
+|Deprecated. Use partitions-view instead. Will be removed in Slurm-web v9.
 
 |view-qos
-|qos-view
+|Deprecated. Use qos-view instead. Will be removed in Slurm-web v9.
 
 |view-accounts
-|accounts-view
+|Deprecated. Use accounts-view instead. Will be removed in Slurm-web v9.
 
 |view-reservations
-|reservations-view
+|Deprecated. Use reservations-view instead. Will be removed in Slurm-web v9.
 
 |===
 ====

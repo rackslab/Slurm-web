@@ -22,17 +22,17 @@
 |===
 
 Deprecated actions are still accepted in custom policy, with warnings in logs,
-but they should be replaced by their new names.
+but they should be replaced by their new names before their removal.
 
 .Show deprecated actions
 [%collapsible]
 ====
-[cols="1s,1s"]
+[cols="1s,4a"]
 |===
-|Deprecated action|Replaced by
+|Deprecated action|Description
 {% for action, definition in actions.items() if definition is mapping and definition.deprecated %}
 |{{ action }}
-|{{ definition.replaced_by }}
+|{{ definition.description }}
 {% endfor %}
 |===
 ====

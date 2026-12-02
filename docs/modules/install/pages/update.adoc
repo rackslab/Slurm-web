@@ -593,7 +593,8 @@ position:
 |===
 
 Legacy action names remain accepted in custom site policy with deprecation
-warnings in logs, until the policy is updated with the new names.
+warnings in logs, until the policy is updated with the new names. They will be
+removed in Slurm-web v10.
 
 If defined, the custom site policy in [.path]#`/etc/slurm-web/policy.ini`# must
 be updated to grant the new actions to the relevant roles, otherwise the
