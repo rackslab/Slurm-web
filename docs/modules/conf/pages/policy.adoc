@@ -62,7 +62,7 @@ user=@biology
 admin=njones
 
 [user]
-actions=stats-view,jobs-view,jobs-view-past,nodes-view
+actions=stats-view,jobs-view,jobs-past-view,nodes-view
 
 [admin]
 actions=partitions-view,qos-view,accounts-view,reservations-view,associations-view
@@ -71,7 +71,7 @@ actions=partitions-view,qos-view,accounts-view,reservations-view,associations-vi
 This policy defines *two roles*:
 
 * *user* for members of _biology_ group. This role has permission on
-  `stats-view`, `jobs-view`, `jobs-view-past` and `nodes-view` actions.
+  `stats-view`, `jobs-view`, `jobs-past-view` and `nodes-view` actions.
 * *admin* for _njones_ user. This role has permission on `partitions-view`,
   `qos-view`, `accounts-view`, `reservations-view` and `associations-view`
   actions.
@@ -107,7 +107,7 @@ admin=@it,jdoe
 actions=stats-view
 
 [user]
-actions=stats-view,jobs-view,jobs-view-past,accounts-view
+actions=stats-view,jobs-view,jobs-past-view,accounts-view
 
 [admin]
 actions=nodes-view,partitions-view,qos-view,reservations-view,diag-view
@@ -120,7 +120,7 @@ granted the `stats-view` action.
 Two other roles are defined in this authorization policy:
 
 * *user* role is assigned to all users authenticated on LDAP directory. This
-  role gives permissions on `stats-view`, `jobs-view`, `jobs-view-past` and
+  role gives permissions on `stats-view`, `jobs-view`, `jobs-past-view` and
   `accounts-view` actions.
 * *admin* role is assigned to all members of _it_ LDAP group and _jdoe_
   individual user. Users with this role haves permissions on `nodes-view`,
@@ -139,13 +139,13 @@ union of all granted actions.
 user=ALL
 
 [user]
-actions=stats-view,jobs-view-own,jobs-view-past-own,nodes-view
+actions=stats-view,jobs-own-view,jobs-past-own-view,nodes-view
 ----
 
 Authenticated users with the *user* role can access the _Jobs_ menu and see only
-their own active and terminated jobs. The `jobs-view-own` and
-`jobs-view-past-own` actions restrict job lists and details to the
-current user. Users with `jobs-view` or `jobs-view-past` still see all users'
+their own active and terminated jobs. The `jobs-own-view` and
+`jobs-past-own-view` actions restrict job lists and details to the
+current user. Users with `jobs-view` or `jobs-past-view` still see all users'
 jobs for the corresponding scope.
 ====
 
@@ -158,15 +158,15 @@ jobs for the corresponding scope.
 user=ALL
 
 [user]
-actions=stats-view,jobs-view-own,jobs-view-coord,jobs-view-past-own,jobs-view-past-coord,nodes-view
+actions=stats-view,jobs-own-view,jobs-coord-view,jobs-past-own-view,jobs-past-coord-view,nodes-view
 ----
 
 Authenticated users with the *user* role can access the _Jobs_ menu and see
 their own active and terminated jobs. Additionally, Slurm accounts coordinators
 also see all active and terminated jobs of the accounts they coordinate. The
-`jobs-view-coord` and `jobs-view-past-coord` actions restrict job lists and
+`jobs-coord-view` and `jobs-past-coord-view` actions restrict job lists and
 details to the accounts coordinated by the current user. When combined with
-`jobs-view-own` and `jobs-view-past-own` actions, users see both their own jobs
+`jobs-own-view` and `jobs-past-own-view` actions, users see both their own jobs
 and the jobs of their coordinated accounts.
 
 As in Slurm, coordinators of an account are also considered coordinators of all
@@ -179,7 +179,7 @@ database, for example with this command:
 ----
 
 In this example, user _jdoe_ is able to see jobs of _physic_ account and all
-its sub-accounts. Users with `jobs-view` or `jobs-view-past` still see all
+its sub-accounts. Users with `jobs-view` or `jobs-past-view` still see all
 users' jobs for the corresponding scope.
 ====
 
@@ -193,7 +193,7 @@ user=ALL
 admin=@it
 
 [user]
-actions=stats-view,jobs-view-own,jobs-view-coord,jobs-cancel-own,jobs-hold-own,jobs-cancel-coord
+actions=stats-view,jobs-own-view,jobs-coord-view,jobs-own-cancel,jobs-own-hold,jobs-coord-cancel
 
 [admin]
 actions=stats-view,jobs-view,jobs-cancel,jobs-hold

@@ -97,7 +97,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     screenshot (#289).
   - Update configuration reference documentation.
   - Update authorization policy actions reference documentation.
-  - Add example with `jobs-view-coord` and `jobs-view-past-coord` actions in
+  - Add example with `jobs-coord-view` and `jobs-past-coord-view` actions in
     authorization policy guide (#260).
   - Update Slurm REST API supported versions section in architecture page.
   - Mention scheduling statistics page in overview page with a screenshot

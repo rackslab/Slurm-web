@@ -25,28 +25,37 @@ queue and all jobs details.
 |view-jobs
 |Deprecated. Use jobs-view instead.
 
-|jobs-view-own
+|jobs-own-view
 |Get _Jobs_ entry in main menu and permission to view only the current
 user's own jobs in queue and own job details.
 
 
-|jobs-view-coord
+|jobs-view-own
+|Deprecated. Use jobs-own-view instead.
+
+|jobs-coord-view
 |Get _Jobs_ entry in main menu and permission to view jobs in queue and job
 details of the accounts coordinated by the current user, including their
 sub-accounts.
 
 
-|jobs-view-past
+|jobs-past-view
 |Permission to view all users past jobs and query finished jobs from Slurm
 accounting.
 
 
-|jobs-view-past-own
+|jobs-view-past
+|Deprecated. Use jobs-past-view instead.
+
+|jobs-past-own-view
 |Permission to view only the current user's own terminated jobs from Slurm
 accounting.
 
 
-|jobs-view-past-coord
+|jobs-view-past-own
+|Deprecated. Use jobs-past-own-view instead.
+
+|jobs-past-coord-view
 |Permission to view terminated jobs from Slurm accounting of the accounts
 coordinated by the current user, including their sub-accounts.
 
@@ -55,11 +64,11 @@ coordinated by the current user, including their sub-accounts.
 |Permission to cancel all users active jobs.
 
 
-|jobs-cancel-own
+|jobs-own-cancel
 |Permission to cancel only the current user's own active jobs.
 
 
-|jobs-cancel-coord
+|jobs-coord-cancel
 |Permission to cancel active jobs of the accounts coordinated by the current
 user, including their sub-accounts.
 
@@ -68,11 +77,11 @@ user, including their sub-accounts.
 |Permission to hold and release all users pending jobs.
 
 
-|jobs-hold-own
+|jobs-own-hold
 |Permission to hold and release only the current user's own pending jobs.
 
 
-|jobs-hold-coord
+|jobs-coord-hold
 |Permission to hold and release pending jobs of the accounts coordinated by
 the current user, including their sub-accounts.
 
