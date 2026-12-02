@@ -3,21 +3,24 @@ actions:
   stats-view: |
     View general cluster statistics in home dashboard and clusters list.
   view-stats:
-    description: Deprecated. Use stats-view instead.
+    description: Deprecated. Use stats-view instead. Will be removed in
+      Slurm-web v9.
     deprecated: true
     replaced_by: stats-view
   jobs-view: |
     Get _Jobs_ entry in main menu and permission to view all users jobs in
     queue and all jobs details.
   view-jobs:
-    description: Deprecated. Use jobs-view instead.
+    description: Deprecated. Use jobs-view instead. Will be removed in
+      Slurm-web v9.
     deprecated: true
     replaced_by: jobs-view
   jobs-own-view: |
     Get _Jobs_ entry in main menu and permission to view only the current
     user's own jobs in queue and own job details.
   jobs-view-own:
-    description: Deprecated. Use jobs-own-view instead.
+    description: Deprecated. Use jobs-own-view instead. Will be removed in
+      Slurm-web v10.
     deprecated: true
     replaced_by: jobs-own-view
   jobs-coord-view: |
@@ -28,14 +31,16 @@ actions:
     Permission to view all users past jobs and query finished jobs from Slurm
     accounting.
   jobs-view-past:
-    description: Deprecated. Use jobs-past-view instead.
+    description: Deprecated. Use jobs-past-view instead. Will be removed in
+      Slurm-web v10.
     deprecated: true
     replaced_by: jobs-past-view
   jobs-past-own-view: |
     Permission to view only the current user's own terminated jobs from Slurm
     accounting.
   jobs-view-past-own:
-    description: Deprecated. Use jobs-past-own-view instead.
+    description: Deprecated. Use jobs-past-own-view instead. Will be removed in
+      Slurm-web v10.
     deprecated: true
     replaced_by: jobs-past-own-view
   jobs-past-coord-view: |
@@ -59,25 +64,29 @@ actions:
     Get _Resources_ entry in main menu and permission to view the list of
     compute nodes in cluster with their status in Slurm.
   view-nodes:
-    description: Deprecated. Use nodes-view instead.
+    description: Deprecated. Use nodes-view instead. Will be removed in
+      Slurm-web v9.
     deprecated: true
     replaced_by: nodes-view
   partitions-view: |
     Permission to filter jobs and nodes by partition.
   view-partitions:
-    description: Deprecated. Use partitions-view instead.
+    description: Deprecated. Use partitions-view instead. Will be removed in
+      Slurm-web v9.
     deprecated: true
     replaced_by: partitions-view
   qos-view: |
     Get _QOS_ entry in main menu and permission to view the list of defined QOS.
   view-qos:
-    description: Deprecated. Use qos-view instead.
+    description: Deprecated. Use qos-view instead. Will be removed in
+      Slurm-web v9.
     deprecated: true
     replaced_by: qos-view
   accounts-view: |
     Permission to filter jobs by account.
   view-accounts:
-    description: Deprecated. Use accounts-view instead.
+    description: Deprecated. Use accounts-view instead. Will be removed in
+      Slurm-web v9.
     deprecated: true
     replaced_by: accounts-view
   associations-view: |
@@ -87,7 +96,8 @@ actions:
     Get _Reservations_ entry in main menu and permission to view the list of
     defined reservations.
   view-reservations:
-    description: Deprecated. Use reservations-view instead.
+    description: Deprecated. Use reservations-view instead. Will be removed in
+      Slurm-web v9.
     deprecated: true
     replaced_by: reservations-view
   diag-view: |
