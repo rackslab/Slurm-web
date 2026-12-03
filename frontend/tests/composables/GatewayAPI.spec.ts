@@ -1,11 +1,12 @@
 import { describe, expect, test, beforeEach, afterEach, vi } from 'vitest'
 
-import { useGatewayAPI } from '@/composables/GatewayAPI'
+import { useGatewayAPI, requestClusterAPI } from '@/composables/GatewayAPI'
 
 // Stub REST API for infrastructureImagePng tests; we only care about parsing.
 const mockRestAPI = {
   post: vi.fn(),
-  postRaw: vi.fn()
+  postRaw: vi.fn(),
+  get: vi.fn()
 }
 
 vi.mock('@/composables/RESTAPI', () => ({
@@ -112,5 +113,36 @@ describe('job control', () => {
     const result = await gateway[`job_${operation}`]('cluster', 1234)
     expect(result).toStrictEqual(response)
     expect(mockRestAPI.post).toHaveBeenCalledWith(`/agents/cluster/job/1234/${operation}`, {})
+  })
+})
+
+describe('requestClusterAPI', () => {
+  afterEach(() => {
+    vi.clearAllMocks()
+  })
+
+  test('requests cluster API without parameter', async () => {
+    mockRestAPI.get.mockResolvedValue([])
+    await requestClusterAPI(useGatewayAPI(), 'nodes', 'foo')
+    expect(mockRestAPI.get).toHaveBeenCalledWith('/agents/foo/nodes')
+  })
+
+  test('requests cluster API with string parameter', async () => {
+    mockRestAPI.get.mockResolvedValue({})
+    await requestClusterAPI(useGatewayAPI(), 'node', 'foo', 'cn1')
+    expect(mockRestAPI.get).toHaveBeenCalledWith('/agents/foo/node/cn1')
+  })
+
+  test('requests cluster API with number parameter', async () => {
+    mockRestAPI.get.mockResolvedValue({})
+    await requestClusterAPI(useGatewayAPI(), 'job', 'foo', 42)
+    expect(mockRestAPI.get).toHaveBeenCalledWith('/agents/foo/job/42')
+  })
+
+  test('returns result of cluster API', async () => {
+    mockRestAPI.get.mockResolvedValue([{ name: 'cn1' }])
+    expect(await requestClusterAPI(useGatewayAPI(), 'nodes', 'foo')).toStrictEqual([
+      { name: 'cn1' }
+    ])
   })
 })

@@ -8,7 +8,7 @@ import { createTestingPinia } from '@pinia/testing'
 import { config, RouterLinkStub } from '@vue/test-utils'
 import { createRouterMock, injectRouterMock } from 'vue-router-mock'
 import type { RouterMock } from 'vue-router-mock'
-import { type GatewayAnyClusterApiKey } from '@/composables/GatewayAPI'
+import { type GatewayAnyClusterApiKey, type GatewayClusterAPIParam } from '@/composables/GatewayAPI'
 
 const defaultRuntimeConfiguration: RuntimeConfiguration = {
   api_server: 'http://localhost',
@@ -54,7 +54,7 @@ interface MockClusterDataPoller<ResultType> {
   unable: Ref<boolean>
   loaded: Ref<boolean>
   setCallback: (newCallback: GatewayAnyClusterApiKey) => void
-  setParam: (newOtherParam: string | number) => void
+  setParam: (newParam: GatewayClusterAPIParam) => void
 }
 
 export function getMockClusterDataPoller<ResultType>(): MockClusterDataPoller<ResultType> {
