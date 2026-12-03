@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import itertools
+import re
 from pathlib import Path
 
 import yaml
@@ -86,9 +87,20 @@ def main():
     assemblies = rules["assemblies"]
     for assembly_s, sizes in assemblies.items():
         assembly = Path(SCREENSHOTS_DIR) / ASSEMBLIES_DIR / assembly_s
+        # Bitmaps must be generated again when screenshots embedded in the
+        # assembly change.
+        embedded = [
+            assembly.parent / href
+            for href in re.findall(r'xlink:href="([^"#:]+)"', assembly.read_text())
+        ]
         for size in sizes:
             png = assembly.parent / BITMAPS_DIR / f"{assembly.stem}-{size}.png"
-            builder.build(outputs=[png], rule=f"png-{size}", inputs=[assembly])
+            builder.build(
+                outputs=[png],
+                rule=f"png-{size}",
+                inputs=[assembly],
+                implicit=embedded,
+            )
 
     shadow = (
         "convert $in -gravity 'northwest' -background 'rgba(255,255,255,0)' "
