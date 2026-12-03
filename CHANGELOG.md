@@ -158,6 +158,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Show job state reason in job page for pending jobs only, as Slurm keeps
     outdated reasons in accounting after jobs start, and fix its style in dark
     mode.
+  - Update dependencies to fix:
+    - cross-spawn: CVE-2026-137197, CVE-2026-137198, CVE-2026-137199
 - gateway: Report LDAP errors in `/api/users` responses, for example when the
   LDAP server size limit is exceeded, instead of a generic internal server error
   (#794).
