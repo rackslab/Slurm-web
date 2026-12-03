@@ -66,9 +66,13 @@ slurm_qos:
   - MaxSubmitJobsPU=20
   - MaxSubmitJobsPA=30
   - Priority=200
+# The limit of CPUs per user in standby QOS keeps titan partially allocated by
+# firehpc load, with enough free nodes in racks diagrams of documentation
+# screenshots: without limit the cluster is fully allocated, with a lower limit
+# most jobs are blocked by QOSMaxCpuPerUserLimit.
 - name: standby
   args:
-  - MaxTRESPU=cpu=256
+  - MaxTRESPU=cpu=1024
   - MaxWall=12:00:00
   - Priority=10
 slurmweb_enabled: true
