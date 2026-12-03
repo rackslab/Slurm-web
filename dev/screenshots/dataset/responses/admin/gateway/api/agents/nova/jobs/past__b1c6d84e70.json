@@ -1,0 +1,7180 @@
+[
+  {
+    "account": "biology",
+    "job_id": 3362,
+    "name": "Distributed Training ImageNet1k FP16",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 555,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "PREEMPTED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 109,
+      "eligible": 1796281122,
+      "end": 1796283055,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 1824,
+        "set": true
+      },
+      "start": 1796282946,
+      "submission": 1796281122,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jlam"
+  },
+  {
+    "account": "biology",
+    "job_id": 3362,
+    "name": "Distributed Training ImageNet1k FP16",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 555,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "PREEMPTED"
+      ],
+      "reason": "BeginTime"
+    },
+    "time": {
+      "elapsed": 343,
+      "eligible": 1796283177,
+      "end": 1796285683,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 2163,
+        "set": true
+      },
+      "start": 1796285340,
+      "submission": 1796283056,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jlam"
+  },
+  {
+    "account": "admin",
+    "job_id": 3333,
+    "name": "MD Production Run Stage 2",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 919,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "PREEMPTED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 30,
+      "eligible": 1796280208,
+      "end": 1796280417,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 179,
+        "set": true
+      },
+      "start": 1796280387,
+      "submission": 1796280208,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "admin",
+    "job_id": 3333,
+    "name": "MD Production Run Stage 2",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 919,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "PREEMPTED"
+      ],
+      "reason": "BeginTime"
+    },
+    "time": {
+      "elapsed": 3,
+      "eligible": 1796280540,
+      "end": 1796281124,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 581,
+        "set": true
+      },
+      "start": 1796281121,
+      "submission": 1796280419,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "admin",
+    "job_id": 3333,
+    "name": "MD Production Run Stage 2",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 919,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "PREEMPTED"
+      ],
+      "reason": "BeginTime"
+    },
+    "time": {
+      "elapsed": 19,
+      "eligible": 1796281246,
+      "end": 1796281864,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 599,
+        "set": true
+      },
+      "start": 1796281845,
+      "submission": 1796281125,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "admin",
+    "job_id": 3333,
+    "name": "MD Production Run Stage 2",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 919,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "PREEMPTED"
+      ],
+      "reason": "BeginTime"
+    },
+    "time": {
+      "elapsed": 342,
+      "eligible": 1796281986,
+      "end": 1796282945,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 617,
+        "set": true
+      },
+      "start": 1796282603,
+      "submission": 1796281865,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "admin",
+    "job_id": 3333,
+    "name": "MD Production Run Stage 2",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 919,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "PREEMPTED"
+      ],
+      "reason": "BeginTime"
+    },
+    "time": {
+      "elapsed": 62,
+      "eligible": 1796283067,
+      "end": 1796283422,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 293,
+        "set": true
+      },
+      "start": 1796283360,
+      "submission": 1796282946,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "admin",
+    "job_id": 3333,
+    "name": "MD Production Run Stage 2",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 919,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "PREEMPTED"
+      ],
+      "reason": "BeginTime"
+    },
+    "time": {
+      "elapsed": 0,
+      "eligible": 1796283544,
+      "end": 1796284169,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 625,
+        "set": true
+      },
+      "start": 1796284169,
+      "submission": 1796283423,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "admin",
+    "job_id": 3333,
+    "name": "MD Production Run Stage 2",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 919,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "PREEMPTED"
+      ],
+      "reason": "BeginTime"
+    },
+    "time": {
+      "elapsed": 278,
+      "eligible": 1796284290,
+      "end": 1796285347,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 779,
+        "set": true
+      },
+      "start": 1796285069,
+      "submission": 1796284169,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "admin",
+    "job_id": 3333,
+    "name": "MD Production Run Stage 2",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 919,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "PREEMPTED"
+      ],
+      "reason": "BeginTime"
+    },
+    "time": {
+      "elapsed": 88,
+      "eligible": 1796285469,
+      "end": 1796285796,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 239,
+        "set": true
+      },
+      "start": 1796285708,
+      "submission": 1796285348,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "acoustic",
+    "job_id": 1693,
+    "name": "PyTorch DDP Epoch",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 100,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "AssocMaxSubmitJobLimit"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796246639,
+      "end": 1796287260,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 40261,
+        "set": true
+      },
+      "start": 1796286900,
+      "submission": 1796246518,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jsantos"
+  },
+  {
+    "account": "acoustic",
+    "job_id": 1723,
+    "name": "distributed_imagenet1k_resnet152_mixed_precision_fp16",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 181,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "AssocMaxSubmitJobLimit"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796195170,
+      "end": 1796287980,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 92450,
+        "set": true
+      },
+      "start": 1796287620,
+      "submission": 1796195170,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jsantos"
+  },
+  {
+    "account": "acoustic",
+    "job_id": 1801,
+    "name": "finetune bert base",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 181,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "AssocMaxSubmitJobLimit"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796197909,
+      "end": 1796287980,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 89711,
+        "set": true
+      },
+      "start": 1796287620,
+      "submission": 1796197909,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jsantos"
+  },
+  {
+    "account": "acoustic",
+    "job_id": 1921,
+    "name": "lattice qcd beta 4.2",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 100,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "AssocMaxSubmitJobLimit"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796246639,
+      "end": 1796287868,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 40868,
+        "set": true
+      },
+      "start": 1796287507,
+      "submission": 1796246518,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jsantos"
+  },
+  {
+    "account": "acoustic",
+    "job_id": 1993,
+    "name": "monte_carlo_sampling",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 181,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "AssocMaxSubmitJobLimit"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796207643,
+      "end": 1796287980,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 79977,
+        "set": true
+      },
+      "start": 1796287620,
+      "submission": 1796207643,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jsantos"
+  },
+  {
+    "account": "acoustic",
+    "job_id": 2012,
+    "name": "nextflow_rnaseq",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 181,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "AssocMaxSubmitJobLimit"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796208546,
+      "end": 1796288340,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 79434,
+        "set": true
+      },
+      "start": 1796287980,
+      "submission": 1796208546,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jsantos"
+  },
+  {
+    "account": "acoustic",
+    "job_id": 2017,
+    "name": "monte_carlo_sampling",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 181,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "AssocMaxSubmitJobLimit"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796208732,
+      "end": 1796288340,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 79248,
+        "set": true
+      },
+      "start": 1796287980,
+      "submission": 1796208732,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jsantos"
+  },
+  {
+    "account": "acoustic",
+    "job_id": 2201,
+    "name": "large_eddy_simulation_turbulent_channel_reynolds_180",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 181,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "AssocMaxSubmitJobLimit"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796217350,
+      "end": 1796288340,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 70630,
+        "set": true
+      },
+      "start": 1796287980,
+      "submission": 1796217350,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jsantos"
+  },
+  {
+    "account": "acoustic",
+    "job_id": 2239,
+    "name": "hpl_weak_scale",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 100,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "AssocMaxSubmitJobLimit"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796218978,
+      "end": 1796287620,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 68282,
+        "set": true
+      },
+      "start": 1796287260,
+      "submission": 1796218978,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jsantos"
+  },
+  {
+    "account": "acoustic",
+    "job_id": 2281,
+    "name": "Nextflow RNAseq Pipeline",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 90,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "AssocMaxSubmitJobLimit"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796220628,
+      "end": 1796288700,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 67712,
+        "set": true
+      },
+      "start": 1796288340,
+      "submission": 1796220628,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jsantos"
+  },
+  {
+    "account": "acoustic",
+    "job_id": 2483,
+    "name": "dft_scf_relax",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 100,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "AssocMaxSubmitJobLimit"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796246645,
+      "end": 1796287868,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 40863,
+        "set": true
+      },
+      "start": 1796287508,
+      "submission": 1796246524,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jsantos"
+  },
+  {
+    "account": "admin",
+    "job_id": 3333,
+    "name": "MD Production Run Stage 2",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 919,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "BeginTime"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796285919,
+      "end": 1796286519,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 240,
+        "set": true
+      },
+      "start": 1796286159,
+      "submission": 1796285798,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "biology",
+    "job_id": 3362,
+    "name": "Distributed Training ImageNet1k FP16",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 555,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "BeginTime"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796285805,
+      "end": 1796286785,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 619,
+        "set": true
+      },
+      "start": 1796286424,
+      "submission": 1796285684,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jlam"
+  },
+  {
+    "account": "biology",
+    "job_id": 3401,
+    "name": "CFD_LES_Channel_Re180",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 545,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796283301,
+      "end": 1796287146,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 3484,
+        "set": true
+      },
+      "start": 1796286785,
+      "submission": 1796283301,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jlam"
+  },
+  {
+    "account": "biology",
+    "job_id": 3429,
+    "name": "hpl_weak_scale",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 545,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796285316,
+      "end": 1796286900,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 1224,
+        "set": true
+      },
+      "start": 1796286540,
+      "submission": 1796285316,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jlam"
+  },
+  {
+    "account": "biology",
+    "job_id": 3431,
+    "name": "CFD_LES_Channel_Re180",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 545,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796285343,
+      "end": 1796286900,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 1197,
+        "set": true
+      },
+      "start": 1796286540,
+      "submission": 1796285343,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jlam"
+  },
+  {
+    "account": "optic",
+    "job_id": 3432,
+    "name": "large_eddy_simulation_turbulent_channel_reynolds_180",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 554,
+      "set": true
+    },
+    "qos": "study",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796285344,
+      "end": 1796285708,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 4,
+        "set": true
+      },
+      "start": 1796285348,
+      "submission": 1796285344,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "ekelly"
+  },
+  {
+    "account": "optic",
+    "job_id": 3433,
+    "name": "MPI IO Bandwidth Test",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 554,
+      "set": true
+    },
+    "qos": "study",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 720,
+      "eligible": 1796285681,
+      "end": 1796286404,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 3,
+        "set": true
+      },
+      "start": 1796285684,
+      "submission": 1796285681,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "ekelly"
+  },
+  {
+    "account": "optic",
+    "job_id": 3435,
+    "name": "openfoam_cavity",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 554,
+      "set": true
+    },
+    "qos": "study",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796285796,
+      "end": 1796286158,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 2,
+        "set": true
+      },
+      "start": 1796285798,
+      "submission": 1796285796,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "ekelly"
+  },
+  {
+    "account": "biology",
+    "job_id": 3436,
+    "name": "Train ResNet50 v2",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 918,
+      "set": true
+    },
+    "qos": "study",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796286061,
+      "end": 1796286424,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 3,
+        "set": true
+      },
+      "start": 1796286064,
+      "submission": 1796286061,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "djackson"
+  },
+  {
+    "account": "optic",
+    "job_id": 3437,
+    "name": "tensorflow_benchmark",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 373,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796286121,
+      "end": 1796286483,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 2,
+        "set": true
+      },
+      "start": 1796286123,
+      "submission": 1796286121,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 32,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 16384,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 32,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 32,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 16384,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 32,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "mkim"
+  },
+  {
+    "account": "biology",
+    "job_id": 3438,
+    "name": "WGS Variant Call Chr21",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 545,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796286164,
+      "end": 1796287241,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 716,
+        "set": true
+      },
+      "start": 1796286880,
+      "submission": 1796286164,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jlam"
+  },
+  {
+    "account": "optic",
+    "job_id": 3439,
+    "name": "distributed_imagenet1k_resnet152_mixed_precision_fp16",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 190,
+      "set": true
+    },
+    "qos": "study",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796286408,
+      "end": 1796286769,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 0,
+        "set": true
+      },
+      "start": 1796286408,
+      "submission": 1796286408,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 4,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 2048,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 4,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 4,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 2048,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 4,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "mkim"
+  },
+  {
+    "account": "admin",
+    "job_id": 3440,
+    "name": "weak_scaling_hpl_benchmark_custom_matrix_size_1048576",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 1009,
+      "set": true
+    },
+    "qos": "study",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796286429,
+      "end": 1796286790,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 0,
+        "set": true
+      },
+      "start": 1796286429,
+      "submission": 1796286429,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "biology",
+    "job_id": 3441,
+    "name": "WGS Variant Call Chr21",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 555,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796286487,
+      "end": 1796286880,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 32,
+        "set": true
+      },
+      "start": 1796286519,
+      "submission": 1796286487,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jlam"
+  },
+  {
+    "account": "admin",
+    "job_id": 3442,
+    "name": "tensorflow_benchmark",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 919,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796286526,
+      "end": 1796286887,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 1,
+        "set": true
+      },
+      "start": 1796286527,
+      "submission": 1796286526,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 4,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 2048,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 4,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 4,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 2048,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 4,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "optic",
+    "job_id": 3444,
+    "name": "WGS Variant Call Chr21",
+    "nodes": "gpu2",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 190,
+      "set": true
+    },
+    "qos": "study",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796286787,
+      "end": 1796287260,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 113,
+        "set": true
+      },
+      "start": 1796286900,
+      "submission": 1796286787,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "mkim"
+  },
+  {
+    "account": "biology",
+    "job_id": 3445,
+    "name": "hpl_weak_scale",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 828,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796286793,
+      "end": 1796287155,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 1,
+        "set": true
+      },
+      "start": 1796286794,
+      "submission": 1796286793,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 8,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 4096,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 8,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 8,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 4096,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 8,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "djackson"
+  },
+  {
+    "account": "optic",
+    "job_id": 3446,
+    "name": "lattice qcd beta 4.2",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 181,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796286881,
+      "end": 1796287243,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 2,
+        "set": true
+      },
+      "start": 1796286883,
+      "submission": 1796286881,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "ekelly"
+  },
+  {
+    "account": "biology",
+    "job_id": 3448,
+    "name": "production_molecular_dynamics_equilibration_extended_300k",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 918,
+      "set": true
+    },
+    "qos": "study",
+    "state": {
+      "current": [
+        "FAILED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796286907,
+      "end": 1796287507,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 239,
+        "set": true
+      },
+      "start": 1796287146,
+      "submission": 1796286907,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "djackson"
+  },
+  {
+    "account": "biology",
+    "job_id": 3449,
+    "name": "pytorch_ddp_epoch",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 737,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 720,
+      "eligible": 1796286908,
+      "end": 1796287630,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 2,
+        "set": true
+      },
+      "start": 1796286910,
+      "submission": 1796286908,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "cchapman"
+  },
+  {
+    "account": "biology",
+    "job_id": 3450,
+    "name": "WGS Variant Call Chr21",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 818,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796287149,
+      "end": 1796287510,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 0,
+        "set": true
+      },
+      "start": 1796287149,
+      "submission": 1796287149,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "djackson"
+  },
+  {
+    "account": "biology",
+    "job_id": 3451,
+    "name": "CFD_LES_Channel_Re180",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 818,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796287156,
+      "end": 1796287518,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 2,
+        "set": true
+      },
+      "start": 1796287158,
+      "submission": 1796287156,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "djackson"
+  },
+  {
+    "account": "optic",
+    "job_id": 3453,
+    "name": "large_eddy_simulation_turbulent_channel_reynolds_180",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 181,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796287246,
+      "end": 1796287608,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 1,
+        "set": true
+      },
+      "start": 1796287247,
+      "submission": 1796287246,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 2,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 1024,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 2,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 2,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 1024,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 2,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "ekelly"
+  },
+  {
+    "account": "admin",
+    "job_id": 3454,
+    "name": "pytorch_ddp_epoch",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 1009,
+      "set": true
+    },
+    "qos": "study",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796287264,
+      "end": 1796287625,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 0,
+        "set": true
+      },
+      "start": 1796287264,
+      "submission": 1796287264,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "biology",
+    "job_id": 3456,
+    "name": "monte_carlo_sampling",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 828,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796287513,
+      "end": 1796287874,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 1,
+        "set": true
+      },
+      "start": 1796287514,
+      "submission": 1796287513,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 2,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 1024,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 2,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 2,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 1024,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 2,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "djackson"
+  },
+  {
+    "account": "optic",
+    "job_id": 3458,
+    "name": "dft_scf_relax",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 90,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796287523,
+      "end": 1796287884,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 0,
+        "set": true
+      },
+      "start": 1796287523,
+      "submission": 1796287523,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "mkim"
+  },
+  {
+    "account": "admin",
+    "job_id": 3459,
+    "name": "Large Eddy Simulation Channel Re180",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 919,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796287613,
+      "end": 1796287974,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 0,
+        "set": true
+      },
+      "start": 1796287613,
+      "submission": 1796287613,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "biology",
+    "job_id": 3460,
+    "name": "Train ResNet50 v2",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 828,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796287625,
+      "end": 1796288234,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 249,
+        "set": true
+      },
+      "start": 1796287874,
+      "submission": 1796287625,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "djackson"
+  },
+  {
+    "account": "admin",
+    "job_id": 3461,
+    "name": "WGS Variant Call Chr21",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 919,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "PREEMPTED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 6,
+      "eligible": 1796287627,
+      "end": 1796287874,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 241,
+        "set": true
+      },
+      "start": 1796287868,
+      "submission": 1796287627,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "biology",
+    "job_id": 3462,
+    "name": "large_eddy_simulation_turbulent_channel_reynolds_180",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 555,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796287634,
+      "end": 1796288234,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 240,
+        "set": true
+      },
+      "start": 1796287874,
+      "submission": 1796287634,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 2,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jlam"
+  },
+  {
+    "account": "biology",
+    "job_id": 3463,
+    "name": "lattice qcd beta 4.2",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 645,
+      "set": true
+    },
+    "qos": "study",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796287873,
+      "end": 1796288234,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 1,
+        "set": true
+      },
+      "start": 1796287874,
+      "submission": 1796287873,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 1,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "jlam"
+  },
+  {
+    "account": "optic",
+    "job_id": 3464,
+    "name": "Train ResNet50 v2",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 100,
+      "set": true
+    },
+    "qos": "low",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 540,
+      "eligible": 1796287873,
+      "end": 1796288414,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 1,
+        "set": true
+      },
+      "start": 1796287874,
+      "submission": 1796287873,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 8,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 4096,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 8,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 8,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 4096,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 8,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "mkim"
+  },
+  {
+    "account": "optic",
+    "job_id": 3466,
+    "name": "ab_initio_molecular_dynamics_car_parrinello_benzene_298k_1fs",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 190,
+      "set": true
+    },
+    "qos": "study",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796287888,
+      "end": 1796288249,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 1,
+        "set": true
+      },
+      "start": 1796287889,
+      "submission": 1796287888,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 4,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 2048,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 4,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 4,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 2048,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 4,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "mkim"
+  },
+  {
+    "account": "admin",
+    "job_id": 3470,
+    "name": "radiative_hydrodynamics_supernova_remant_post_shock_turb",
+    "nodes": "gpu1",
+    "partition": "gpu",
+    "priority": {
+      "infinite": false,
+      "number": 1009,
+      "set": true
+    },
+    "qos": "study",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796287982,
+      "end": 1796288595,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 253,
+        "set": true
+      },
+      "start": 1796288235,
+      "submission": 1796287982,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        },
+        {
+          "count": 4,
+          "id": 1001,
+          "name": "gpu:h100",
+          "type": "gres"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "biology",
+    "job_id": 3471,
+    "name": "HPL Weak Scaling Benchmark",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 645,
+      "set": true
+    },
+    "qos": "study",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796288237,
+      "end": 1796288598,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 0,
+        "set": true
+      },
+      "start": 1796288237,
+      "submission": 1796288237,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 4,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 2048,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 4,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 4,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 2048,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 4,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "jlam"
+  },
+  {
+    "account": "biology",
+    "job_id": 3472,
+    "name": "dft_scf_relax",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 636,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796288238,
+      "end": 1796288600,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 2,
+        "set": true
+      },
+      "start": 1796288240,
+      "submission": 1796288238,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 4,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 2048,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 4,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 4,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 2048,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 4,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "kho"
+  },
+  {
+    "account": "admin",
+    "job_id": 3473,
+    "name": "weather forecast ensemble",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 909,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796288238,
+      "end": 1796288600,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 2,
+        "set": true
+      },
+      "start": 1796288240,
+      "submission": 1796288238,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "emorales"
+  },
+  {
+    "account": "biology",
+    "job_id": 3474,
+    "name": "train_resnet50",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 727,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "FAILED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 361,
+      "eligible": 1796288249,
+      "end": 1796288610,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 0,
+        "set": true
+      },
+      "start": 1796288249,
+      "submission": 1796288249,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 2,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 1024,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 2,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 2,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 1024,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 2,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "cchapman"
+  },
+  {
+    "account": "acoustic",
+    "job_id": 3476,
+    "name": "gromacs_npt_equil",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 272,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796288342,
+      "end": 1796288704,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 2,
+        "set": true
+      },
+      "start": 1796288344,
+      "submission": 1796288342,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 4,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 2048,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 4,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 4,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 2048,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 4,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "jsantos"
+  },
+  {
+    "account": "optic",
+    "job_id": 3477,
+    "name": "Large Eddy Simulation Channel Re180",
+    "nodes": "cn1",
+    "partition": "normal",
+    "priority": {
+      "infinite": false,
+      "number": 181,
+      "set": true
+    },
+    "qos": "normal",
+    "state": {
+      "current": [
+        "COMPLETED"
+      ],
+      "reason": "None"
+    },
+    "time": {
+      "elapsed": 360,
+      "eligible": 1796288342,
+      "end": 1796288704,
+      "limit": {
+        "infinite": false,
+        "number": 120,
+        "set": true
+      },
+      "planned": {
+        "infinite": false,
+        "number": 2,
+        "set": true
+      },
+      "start": 1796288344,
+      "submission": 1796288342,
+      "suspended": 0,
+      "system": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "total": {
+        "microseconds": 0,
+        "seconds": 0
+      },
+      "user": {
+        "microseconds": 0,
+        "seconds": 0
+      }
+    },
+    "tres": {
+      "allocated": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": -2,
+          "id": 3,
+          "name": "",
+          "type": "energy"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ],
+      "requested": [
+        {
+          "count": 1,
+          "id": 1,
+          "name": "",
+          "type": "cpu"
+        },
+        {
+          "count": 512,
+          "id": 2,
+          "name": "",
+          "type": "mem"
+        },
+        {
+          "count": 1,
+          "id": 4,
+          "name": "",
+          "type": "node"
+        },
+        {
+          "count": 1,
+          "id": 5,
+          "name": "",
+          "type": "billing"
+        }
+      ]
+    },
+    "user": "ekelly"
+  }
+]

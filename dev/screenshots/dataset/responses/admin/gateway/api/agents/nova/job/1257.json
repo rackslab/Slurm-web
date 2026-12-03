@@ -1,0 +1,179 @@
+{
+  "account": "optic",
+  "accrue_time": {
+    "infinite": false,
+    "number": 1796170392,
+    "set": true
+  },
+  "association": {
+    "account": "",
+    "cluster": "hpc",
+    "id": 17,
+    "partition": "",
+    "user": ""
+  },
+  "batch_flag": true,
+  "command": "",
+  "comment": {
+    "administrator": "",
+    "job": "",
+    "system": ""
+  },
+  "cpus": {
+    "infinite": false,
+    "number": 256,
+    "set": true
+  },
+  "current_working_directory": "/home/ekelly",
+  "derived_exit_code": {
+    "return_code": {
+      "infinite": false,
+      "number": 0,
+      "set": true
+    },
+    "signal": {
+      "id": {
+        "infinite": false,
+        "number": 0,
+        "set": false
+      },
+      "name": ""
+    },
+    "status": [
+      "SUCCESS"
+    ]
+  },
+  "exit_code": {
+    "return_code": {
+      "infinite": false,
+      "number": 0,
+      "set": true
+    },
+    "signal": {
+      "id": {
+        "infinite": false,
+        "number": 0,
+        "set": false
+      },
+      "name": ""
+    },
+    "status": [
+      "SUCCESS"
+    ]
+  },
+  "gres_detail": [],
+  "group": "scientists",
+  "last_sched_evaluation": {
+    "infinite": false,
+    "number": 1796288760,
+    "set": true
+  },
+  "name": "multi_node_mpi_io_bandwidth_stripe_16_lustre_ost_rotation",
+  "node_count": {
+    "infinite": false,
+    "number": 4,
+    "set": true
+  },
+  "nodes": "None assigned",
+  "partition": "normal",
+  "previous_runs": [],
+  "priority": {
+    "infinite": false,
+    "number": 554,
+    "set": true
+  },
+  "qos": "study",
+  "script": "",
+  "shared": [],
+  "sockets_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+  },
+  "state": {
+    "current": [
+      "PENDING"
+    ],
+    "reason": "QOSMaxCpuPerJobLimit"
+  },
+  "stderr_expanded": "",
+  "stdin_expanded": "/dev/null",
+  "stdout_expanded": "/dev/null",
+  "steps": [],
+  "submit_line": "sbatch --qos study --job-name multi_node_mpi_io_bandwidth_stripe_16_lustre_ost_rotation --partition normal --time 120 --output /dev/null --wrap /usr/bin/sleep 360 && /bin/false --ntasks 256",
+  "tasks": {
+    "infinite": false,
+    "number": 256,
+    "set": true
+  },
+  "time": {
+    "elapsed": 0,
+    "eligible": 1796170392,
+    "end": 0,
+    "limit": {
+      "infinite": false,
+      "number": 120,
+      "set": true
+    },
+    "planned": {
+      "infinite": false,
+      "number": 118370,
+      "set": true
+    },
+    "start": 0,
+    "submission": 1796170392,
+    "suspended": 0,
+    "system": {
+      "microseconds": 0,
+      "seconds": 0
+    },
+    "total": {
+      "microseconds": 0,
+      "seconds": 0
+    },
+    "user": {
+      "microseconds": 0,
+      "seconds": 0
+    }
+  },
+  "tres": {
+    "allocated": [],
+    "requested": [
+      {
+        "count": 256,
+        "id": 1,
+        "name": "",
+        "type": "cpu"
+      },
+      {
+        "count": 131072,
+        "id": 2,
+        "name": "",
+        "type": "mem"
+      },
+      {
+        "count": 1,
+        "id": 4,
+        "name": "",
+        "type": "node"
+      },
+      {
+        "count": 256,
+        "id": 5,
+        "name": "",
+        "type": "billing"
+      }
+    ]
+  },
+  "tres_per_job": "",
+  "tres_per_node": "",
+  "tres_per_socket": "",
+  "tres_per_task": "",
+  "tres_req_str": "cpu=256,mem=128G,node=1,billing=256",
+  "user": "ekelly",
+  "wckey": {
+    "flags": [],
+    "wckey": ""
+  },
+  "working_directory": "/home/ekelly"
+}

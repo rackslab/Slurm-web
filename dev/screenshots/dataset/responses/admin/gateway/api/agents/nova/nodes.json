@@ -1,0 +1,148 @@
+[
+  {
+    "alloc_cpus": 9,
+    "alloc_idle_cpus": 55,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn1",
+    "partitions": [
+      "normal"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 1,
+    "alloc_idle_cpus": 63,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn2",
+    "partitions": [
+      "normal"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn3",
+    "partitions": [
+      "normal"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn4",
+    "partitions": [
+      "normal"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 1,
+    "alloc_idle_cpus": 31,
+    "cores": 16,
+    "cpus": 32,
+    "gres": "gpu:h100:4",
+    "gres_used": "gpu:h100:4(IDX:0-3)",
+    "name": "gpu1",
+    "partitions": [
+      "gpu"
+    ],
+    "real_memory": 524288,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED",
+      "PLANNED"
+    ]
+  },
+  {
+    "alloc_cpus": 3,
+    "alloc_idle_cpus": 29,
+    "cores": 16,
+    "cpus": 32,
+    "gres": "gpu:h100:4",
+    "gres_used": "gpu:h100:4(IDX:0-3)",
+    "name": "gpu2",
+    "partitions": [
+      "gpu"
+    ],
+    "real_memory": 524288,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED",
+      "PLANNED"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 32,
+    "cores": 16,
+    "cpus": 32,
+    "gres": "gpu:4(S:0-1),shard:16(S:0-1)",
+    "gres_used": "gpu:0(IDX:N/A),shard:0(0/4,0/4,0/4,0/4)",
+    "name": "gpu3",
+    "partitions": [
+      "gpu"
+    ],
+    "real_memory": 524288,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 32,
+    "cores": 16,
+    "cpus": 32,
+    "gres": "gpu:4(S:0-1),shard:16(S:0-1)",
+    "gres_used": "gpu:0(IDX:N/A),shard:0(0/4,0/4,0/4,0/4)",
+    "name": "gpu4",
+    "partitions": [
+      "gpu"
+    ],
+    "real_memory": 524288,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  }
+]

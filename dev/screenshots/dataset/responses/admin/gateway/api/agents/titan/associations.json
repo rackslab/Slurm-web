@@ -1,0 +1,1388 @@
+[
+  {
+    "account": "root",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": ""
+  },
+  {
+    "account": "root",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": "root"
+  },
+  {
+    "account": "admin",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "root",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": ""
+  },
+  {
+    "account": "admin",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": "emorales"
+  },
+  {
+    "account": "biology",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "root",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": ""
+  },
+  {
+    "account": "biology",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": "cchapman"
+  },
+  {
+    "account": "biology",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": "djackson"
+  },
+  {
+    "account": "biology",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": "jlam"
+  },
+  {
+    "account": "biology",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": "kho"
+  },
+  {
+    "account": "physic",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "root",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": ""
+  },
+  {
+    "account": "acoustic",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "physic",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": ""
+  },
+  {
+    "account": "acoustic",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": "jedwards"
+  },
+  {
+    "account": "acoustic",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": "jjackson"
+  },
+  {
+    "account": "acoustic",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": "jsantos"
+  },
+  {
+    "account": "optic",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "physic",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": ""
+  },
+  {
+    "account": "optic",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": "ekelly"
+  },
+  {
+    "account": "optic",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": "mkim"
+  },
+  {
+    "account": "scientists",
+    "max": {
+      "jobs": {
+        "accruing": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "active": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "per": {
+          "accruing": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "count": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "submitted": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          },
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        },
+        "total": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        }
+      },
+      "per": {
+        "account": {
+          "wall_clock": {
+            "infinite": true,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "tres": {
+        "group": {
+          "active": [],
+          "minutes": []
+        },
+        "minutes": {
+          "per": {
+            "job": []
+          },
+          "total": []
+        },
+        "per": {
+          "job": [],
+          "node": []
+        },
+        "total": []
+      }
+    },
+    "parent_account": "root",
+    "qos": [
+      "normal",
+      "critical",
+      "standby"
+    ],
+    "user": ""
+  }
+]

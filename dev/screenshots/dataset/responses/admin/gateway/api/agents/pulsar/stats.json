@@ -1,0 +1,12 @@
+{
+  "jobs": {
+    "running": 0,
+    "total": 0
+  },
+  "resources": {
+    "cores": 320,
+    "gpus": 12,
+    "memory": 1572864,
+    "nodes": 6
+  }
+}

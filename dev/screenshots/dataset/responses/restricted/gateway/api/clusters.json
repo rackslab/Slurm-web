@@ -1,0 +1,119 @@
+[
+  {
+    "cache": true,
+    "infrastructure": "comet",
+    "metrics": {
+      "builtin": false,
+      "jobs": false
+    },
+    "name": "comet",
+    "permissions": {
+      "actions": [],
+      "roles": []
+    },
+    "racksdb": false,
+    "slurmdbd": {
+      "jobs_max_hours": 168
+    }
+  },
+  {
+    "cache": true,
+    "infrastructure": "nova",
+    "metrics": {
+      "builtin": true,
+      "jobs": true
+    },
+    "name": "nova",
+    "permissions": {
+      "actions": [
+        "jobs-coord-view",
+        "jobs-own-cancel",
+        "stats-view",
+        "jobs-past-own-view",
+        "partitions-view",
+        "nodes-view",
+        "qos-view",
+        "jobs-past-coord-view",
+        "jobs-metrics-view",
+        "jobs-coord-hold",
+        "jobs-own-hold",
+        "jobs-own-view",
+        "jobs-coord-cancel"
+      ],
+      "roles": [
+        "limited"
+      ]
+    },
+    "racksdb": true,
+    "slurmdbd": {
+      "jobs_max_hours": 168
+    }
+  },
+  {
+    "cache": true,
+    "infrastructure": "pulsar",
+    "metrics": {
+      "builtin": true,
+      "jobs": true
+    },
+    "name": "pulsar",
+    "permissions": {
+      "actions": [],
+      "roles": []
+    },
+    "racksdb": true,
+    "slurmdbd": {
+      "jobs_max_hours": 168
+    }
+  },
+  {
+    "cache": true,
+    "infrastructure": "titan",
+    "metrics": {
+      "builtin": true,
+      "jobs": false
+    },
+    "name": "titan",
+    "permissions": {
+      "actions": [],
+      "roles": []
+    },
+    "racksdb": true,
+    "slurmdbd": {
+      "jobs_max_hours": 168
+    }
+  },
+  {
+    "cache": true,
+    "infrastructure": "zenith",
+    "metrics": {
+      "builtin": true,
+      "jobs": true
+    },
+    "name": "zenith",
+    "permissions": {
+      "actions": [
+        "qos-view",
+        "nodes-view",
+        "jobs-own-cancel",
+        "jobs-past-coord-view",
+        "jobs-own-view",
+        "partitions-view",
+        "jobs-past-own-view",
+        "jobs-own-hold",
+        "stats-view",
+        "jobs-coord-view",
+        "jobs-coord-cancel",
+        "jobs-coord-hold",
+        "jobs-metrics-view"
+      ],
+      "roles": [
+        "limited"
+      ]
+    },
+    "racksdb": true,
+    "slurmdbd": {
+      "jobs_max_hours": 168
+    }
+  }
+]

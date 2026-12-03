@@ -1,0 +1,24 @@
+[
+  {
+    "accounts": "biology",
+    "end_time": {
+      "infinite": false,
+      "number": 1796573083,
+      "set": true
+    },
+    "flags": [
+      "IGNORE_JOBS",
+      "SPEC_NODES",
+      "FLEX"
+    ],
+    "name": "training",
+    "node_count": 4,
+    "node_list": "cn[1-4]",
+    "start_time": {
+      "infinite": false,
+      "number": 1796375083,
+      "set": true
+    },
+    "users": "jlam,kho"
+  }
+]

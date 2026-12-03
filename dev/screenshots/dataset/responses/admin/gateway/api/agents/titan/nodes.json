@@ -1,0 +1,9580 @@
+[
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn001",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn002",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn003",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn004",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn005",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn006",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn007",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn008",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn009",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn010",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn011",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn012",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn013",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn014",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn015",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn016",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn017",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn018",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn019",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn020",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 62,
+    "alloc_idle_cpus": 2,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn021",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn022",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn023",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn024",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn025",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn026",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn027",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn028",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn029",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn030",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 8,
+    "alloc_idle_cpus": 56,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn031",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn032",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 56,
+    "alloc_idle_cpus": 8,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn033",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn034",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn035",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn036",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn037",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn038",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn039",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn040",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn041",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 59,
+    "alloc_idle_cpus": 5,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn042",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn043",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn044",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn045",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn046",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn047",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn048",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn049",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn050",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn051",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn052",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn053",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn054",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn055",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn056",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn057",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn058",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn059",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 35,
+    "alloc_idle_cpus": 29,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn060",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn061",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn062",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn063",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn064",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn065",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn066",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn067",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn068",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 63,
+    "alloc_idle_cpus": 1,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn069",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 62,
+    "alloc_idle_cpus": 2,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn070",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 32,
+    "alloc_idle_cpus": 32,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn071",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn072",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 16,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn073",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 18,
+    "alloc_idle_cpus": 46,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn074",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn075",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn076",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 8,
+    "alloc_idle_cpus": 56,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn077",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 3,
+    "alloc_idle_cpus": 61,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn078",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 24,
+    "alloc_idle_cpus": 40,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn079",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 20,
+    "alloc_idle_cpus": 44,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn080",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 22,
+    "alloc_idle_cpus": 42,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn081",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 64,
+    "alloc_idle_cpus": 0,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn082",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn083",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn084",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn085",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn086",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn087",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn088",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn089",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn090",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn091",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn092",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn093",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn094",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn095",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn096",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn097",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn098",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn099",
+    "partitions": [
+      "debug"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 64,
+    "cores": 32,
+    "cpus": 64,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn100",
+    "partitions": [
+      "interactive"
+    ],
+    "real_memory": 131072,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn101",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn102",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn103",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn104",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn105",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn106",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn107",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn108",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn109",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn110",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn111",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn112",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn113",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn114",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn115",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn116",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn117",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn118",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn119",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn120",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn121",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn122",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn123",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn124",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn125",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn126",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn127",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn128",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn129",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn130",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn131",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn132",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn133",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn134",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn135",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn136",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn137",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn138",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn139",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn140",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn141",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn142",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn143",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn144",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn145",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn146",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn147",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn148",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn149",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn150",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn151",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn152",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn153",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn154",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn155",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn156",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn157",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn158",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn159",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn160",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn161",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn162",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn163",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn164",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn165",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn166",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn167",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn168",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn169",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn170",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn171",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn172",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn173",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn174",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn175",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn176",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn177",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn178",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn179",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn180",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn181",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn182",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn183",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn184",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn185",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn186",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn187",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn188",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn189",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn190",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn191",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn192",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn193",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn194",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn195",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn196",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn197",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn198",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn199",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn200",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn201",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn202",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn203",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn204",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn205",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn206",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn207",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn208",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn209",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn210",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn211",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn212",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn213",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn214",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn215",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn216",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn217",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn218",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn219",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn220",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn221",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn222",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn223",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn224",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn225",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn226",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn227",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn228",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn229",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn230",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn231",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn232",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn233",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn234",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn235",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn236",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn237",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn238",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn239",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn240",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn241",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn242",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn243",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn244",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn245",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn246",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn247",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn248",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn249",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn250",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn251",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn252",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn253",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn254",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn255",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn256",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn257",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn258",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn259",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn260",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn261",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn262",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn263",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn264",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn265",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn266",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn267",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn268",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn269",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn270",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn271",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn272",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn273",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn274",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn275",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn276",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn277",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn278",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn279",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn280",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn281",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn282",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn283",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn284",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn285",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn286",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn287",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn288",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn289",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn290",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn291",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn292",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn293",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn294",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn295",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn296",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn297",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn298",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn299",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn300",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn301",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn302",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn303",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn304",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn305",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn306",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn307",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn308",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn309",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn310",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn311",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn312",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn313",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn314",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn315",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn316",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn317",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn318",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn319",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn320",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn321",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn322",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn323",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn324",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn325",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn326",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn327",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn328",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn329",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn330",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn331",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn332",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn333",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn334",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn335",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn336",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn337",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn338",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn339",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn340",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn341",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn342",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn343",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn344",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn345",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn346",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn347",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn348",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn349",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn350",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn351",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn352",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn353",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn354",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn355",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn356",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn357",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn358",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn359",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn360",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn361",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn362",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn363",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn364",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn365",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn366",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn367",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn368",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn369",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn370",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn371",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn372",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn373",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn374",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn375",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn376",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn377",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn378",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn379",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn380",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn381",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn382",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn383",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn384",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn385",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn386",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn387",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn388",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn389",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn390",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn391",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 16,
+    "alloc_idle_cpus": 32,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn392",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 0,
+    "alloc_idle_cpus": 48,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn393",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "IDLE"
+    ]
+  },
+  {
+    "alloc_cpus": 32,
+    "alloc_idle_cpus": 16,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn394",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "MIXED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn395",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn396",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn397",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn398",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn399",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn400",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn401",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn402",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn403",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn404",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn405",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn406",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn407",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn408",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn409",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn410",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn411",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn412",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn413",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn414",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn415",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn416",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn417",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn418",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn419",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn420",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn421",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn422",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn423",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn424",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn425",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn426",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn427",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn428",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn429",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn430",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn431",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn432",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn433",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn434",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn435",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn436",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn437",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn438",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn439",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn440",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn441",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn442",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn443",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn444",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn445",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn446",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn447",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn448",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn449",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn450",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn451",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn452",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn453",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn454",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn455",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn456",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn457",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn458",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn459",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn460",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn461",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn462",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn463",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn464",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn465",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn466",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn467",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn468",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn469",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn470",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn471",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn472",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn473",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn474",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn475",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn476",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn477",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn478",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn479",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn480",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn481",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn482",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn483",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn484",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn485",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn486",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn487",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn488",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn489",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn490",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn491",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn492",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn493",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn494",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn495",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn496",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn497",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn498",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn499",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn500",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn501",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn502",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn503",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn504",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn505",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn506",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn507",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn508",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn509",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn510",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn511",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn512",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn513",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn514",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn515",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn516",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn517",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn518",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn519",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn520",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn521",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn522",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn523",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn524",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn525",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn526",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn527",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn528",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn529",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn530",
+    "partitions": [
+      "batch"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn531",
+    "partitions": [
+      "batch",
+      "maintenance"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  },
+  {
+    "alloc_cpus": 48,
+    "alloc_idle_cpus": 0,
+    "cores": 24,
+    "cpus": 48,
+    "gres": "",
+    "gres_used": "",
+    "name": "cn532",
+    "partitions": [
+      "batch",
+      "maintenance"
+    ],
+    "real_memory": 65536,
+    "reason": "",
+    "sockets": 2,
+    "state": [
+      "ALLOCATED"
+    ]
+  }
+]

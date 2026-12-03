@@ -1,0 +1,66 @@
+{
+  "api_server": "http://localhost:5012/",
+  "identities": {
+    "admin": {
+      "fullname": "Eric Morales",
+      "groups": [
+        "scientists",
+        "admin"
+      ],
+      "login": "emorales"
+    },
+    "restricted": {
+      "fullname": "Joshua Santos",
+      "groups": [
+        "scientists",
+        "physic",
+        "acoustic"
+      ],
+      "login": "jsantos"
+    }
+  },
+  "scenes": {
+    "account_page": "2026-12-03T09:05:30+00:00",
+    "accounts_tree": "2026-12-03T09:05:27+00:00",
+    "auth_ldap": "2026-12-03T09:05:19+00:00",
+    "auth_oidc": "2026-12-03T09:05:21+00:00",
+    "auth_phone": "2026-12-03T09:05:23+00:00",
+    "charts": "2026-12-03T09:05:48+00:00",
+    "cluster_change": "2026-12-03T09:05:13+00:00",
+    "clusters": "2026-12-03T09:05:25+00:00",
+    "cores_3d": "2026-12-03T09:07:41+00:00",
+    "cores_tablet": "2026-12-03T09:08:03+00:00",
+    "dashboard_dark": "2026-12-03T09:05:38+00:00",
+    "dashboard_light": "2026-12-03T09:05:33+00:00",
+    "dashboard_tablet": "2026-12-03T09:05:43+00:00",
+    "help_modal": "2026-12-03T09:07:10+00:00",
+    "included_help": "2026-12-03T09:07:04+00:00",
+    "job_badges": "2026-12-03T09:06:37+00:00",
+    "job_control": "2026-12-03T09:05:59+00:00",
+    "job_metric_fullscreen": "2026-12-03T09:06:11+00:00",
+    "job_metric_options": "2026-12-03T09:06:24+00:00",
+    "job_metrics": "2026-12-03T09:06:04+00:00",
+    "job_status": "2026-12-03T09:05:54+00:00",
+    "jobs_dark": "2026-12-03T09:06:55+00:00",
+    "jobs_filters": "2026-12-03T09:06:58+00:00",
+    "jobs_laptop": "2026-12-03T09:06:49+00:00",
+    "jobs_light": "2026-12-03T09:06:52+00:00",
+    "login_service_message": "2026-12-03T09:05:07+00:00",
+    "nodes_hovering": "2026-12-03T09:07:18+00:00",
+    "nodes_issues": "2026-12-03T09:07:55+00:00",
+    "nodes_monitor": "2026-12-03T09:08:08+00:00",
+    "nodes_tablet": "2026-12-03T09:07:58+00:00",
+    "perms": "2026-12-03T09:09:28+00:00",
+    "qos": "2026-12-03T09:07:01+00:00",
+    "rbac": "2026-12-03T09:05:10+00:00",
+    "reservations": "2026-12-03T09:08:13+00:00",
+    "responsive_fullhd": "2026-12-03T09:08:16+00:00",
+    "responsive_smartphone": "2026-12-03T09:07:51+00:00",
+    "scheduling": "2026-12-03T09:08:19+00:00",
+    "theme_default": "2026-12-03T09:04:49+00:00",
+    "theme_green": "2026-12-03T09:05:02+00:00",
+    "theme_orange": "2026-12-03T09:05:04+00:00"
+  },
+  "timezone": "Europe/Paris",
+  "version": "7.1.0"
+}

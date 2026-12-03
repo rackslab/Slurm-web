@@ -1,0 +1,492 @@
+{
+  "account": "biology",
+  "accrue_time": {
+    "infinite": false,
+    "number": 1796286692,
+    "set": true
+  },
+  "association": {
+    "account": "",
+    "cluster": "hpc",
+    "id": 10,
+    "partition": "",
+    "user": ""
+  },
+  "batch_flag": true,
+  "command": "",
+  "comment": {
+    "administrator": "",
+    "job": "",
+    "system": ""
+  },
+  "cpus": {
+    "infinite": false,
+    "number": 2,
+    "set": true
+  },
+  "current_working_directory": "/home/jlam",
+  "derived_exit_code": {
+    "return_code": {
+      "infinite": false,
+      "number": 0,
+      "set": true
+    },
+    "signal": {
+      "id": {
+        "infinite": false,
+        "number": 0,
+        "set": false
+      },
+      "name": ""
+    },
+    "status": [
+      "SUCCESS"
+    ]
+  },
+  "exit_code": {
+    "return_code": {
+      "infinite": false,
+      "number": 0,
+      "set": true
+    },
+    "signal": {
+      "id": {
+        "infinite": false,
+        "number": 0,
+        "set": false
+      },
+      "name": ""
+    },
+    "status": [
+      "SUCCESS"
+    ]
+  },
+  "gres_detail": [],
+  "group": "scientists",
+  "last_sched_evaluation": {
+    "infinite": false,
+    "number": 1796286692,
+    "set": true
+  },
+  "name": "cfd_openfoam_multinode",
+  "node_count": {
+    "infinite": false,
+    "number": 2,
+    "set": true
+  },
+  "nodes": "cn[1-2]",
+  "partition": "normal",
+  "previous_runs": [],
+  "priority": {
+    "infinite": false,
+    "number": 545,
+    "set": true
+  },
+  "qos": "normal",
+  "script": "",
+  "shared": [],
+  "sockets_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+  },
+  "state": {
+    "current": [
+      "RUNNING"
+    ],
+    "reason": "None"
+  },
+  "stderr_expanded": "",
+  "stdin_expanded": "/dev/null",
+  "stdout_expanded": "/dev/null",
+  "steps": [
+    {
+      "CPU": {
+        "governor": "0",
+        "requested_frequency": {
+          "max": {
+            "infinite": false,
+            "number": 0,
+            "set": true
+          },
+          "min": {
+            "infinite": false,
+            "number": 0,
+            "set": true
+          }
+        }
+      },
+      "exit_code": {
+        "return_code": {
+          "infinite": false,
+          "number": 0,
+          "set": true
+        },
+        "signal": {
+          "id": {
+            "infinite": false,
+            "number": 0,
+            "set": false
+          },
+          "name": ""
+        },
+        "status": [
+          "SUCCESS"
+        ]
+      },
+      "kill_request_user": "",
+      "nodes": {
+        "count": 1,
+        "list": [
+          "cn1"
+        ],
+        "range": "cn1"
+      },
+      "state": [
+        "RUNNING"
+      ],
+      "statistics": {
+        "CPU": {
+          "actual_frequency": 0
+        },
+        "energy": {
+          "consumed": {
+            "infinite": false,
+            "number": 0,
+            "set": true
+          }
+        }
+      },
+      "step": {
+        "id": "3443.batch",
+        "name": "batch",
+        "stderr": "",
+        "stderr_expanded": "",
+        "stdin": "",
+        "stdin_expanded": "",
+        "stdout": "",
+        "stdout_expanded": ""
+      },
+      "submit_line": "",
+      "task": {
+        "distribution": "Unknown"
+      },
+      "tasks": {
+        "count": 1
+      },
+      "time": {
+        "elapsed": 2095,
+        "end": {
+          "infinite": false,
+          "number": 0,
+          "set": true
+        },
+        "limit": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "start": {
+          "infinite": false,
+          "number": 1796286692,
+          "set": true
+        },
+        "suspended": 0,
+        "system": {
+          "microseconds": 0,
+          "seconds": 0
+        },
+        "total": {
+          "microseconds": 0,
+          "seconds": 0
+        },
+        "user": {
+          "microseconds": 0,
+          "seconds": 0
+        }
+      },
+      "tres": {
+        "allocated": [
+          {
+            "count": 1,
+            "id": 1,
+            "name": "",
+            "type": "cpu"
+          },
+          {
+            "count": 512,
+            "id": 2,
+            "name": "",
+            "type": "mem"
+          },
+          {
+            "count": 1,
+            "id": 4,
+            "name": "",
+            "type": "node"
+          }
+        ],
+        "consumed": {
+          "average": [],
+          "max": [],
+          "min": [],
+          "total": []
+        },
+        "requested": {
+          "average": [],
+          "max": [],
+          "min": [],
+          "total": []
+        }
+      }
+    },
+    {
+      "CPU": {
+        "governor": "Unknown",
+        "requested_frequency": {
+          "max": {
+            "infinite": false,
+            "number": 0,
+            "set": false
+          },
+          "min": {
+            "infinite": false,
+            "number": 0,
+            "set": false
+          }
+        }
+      },
+      "exit_code": {
+        "return_code": {
+          "infinite": false,
+          "number": 0,
+          "set": true
+        },
+        "signal": {
+          "id": {
+            "infinite": false,
+            "number": 0,
+            "set": false
+          },
+          "name": ""
+        },
+        "status": [
+          "SUCCESS"
+        ]
+      },
+      "kill_request_user": "",
+      "nodes": {
+        "count": 2,
+        "list": [
+          "cn1",
+          "cn2"
+        ],
+        "range": "cn[1-2]"
+      },
+      "state": [
+        "RUNNING"
+      ],
+      "statistics": {
+        "CPU": {
+          "actual_frequency": 0
+        },
+        "energy": {
+          "consumed": {
+            "infinite": false,
+            "number": 0,
+            "set": true
+          }
+        }
+      },
+      "step": {
+        "id": "3443.0",
+        "name": "sleep",
+        "stderr": "",
+        "stderr_expanded": "",
+        "stdin": "",
+        "stdin_expanded": "",
+        "stdout": "",
+        "stdout_expanded": ""
+      },
+      "submit_line": "srun sleep 3600",
+      "task": {
+        "distribution": "Cyclic"
+      },
+      "tasks": {
+        "count": 2
+      },
+      "time": {
+        "elapsed": 2094,
+        "end": {
+          "infinite": false,
+          "number": 0,
+          "set": true
+        },
+        "limit": {
+          "infinite": true,
+          "number": 0,
+          "set": false
+        },
+        "start": {
+          "infinite": false,
+          "number": 1796286693,
+          "set": true
+        },
+        "suspended": 0,
+        "system": {
+          "microseconds": 0,
+          "seconds": 0
+        },
+        "total": {
+          "microseconds": 0,
+          "seconds": 0
+        },
+        "user": {
+          "microseconds": 0,
+          "seconds": 0
+        }
+      },
+      "tres": {
+        "allocated": [
+          {
+            "count": 2,
+            "id": 1,
+            "name": "",
+            "type": "cpu"
+          },
+          {
+            "count": 1024,
+            "id": 2,
+            "name": "",
+            "type": "mem"
+          },
+          {
+            "count": 2,
+            "id": 4,
+            "name": "",
+            "type": "node"
+          }
+        ],
+        "consumed": {
+          "average": [],
+          "max": [],
+          "min": [],
+          "total": []
+        },
+        "requested": {
+          "average": [],
+          "max": [],
+          "min": [],
+          "total": []
+        }
+      }
+    }
+  ],
+  "submit_line": "sbatch --job-name=cfd_openfoam_multinode --partition=normal --nodes=2 --time=90 --output=/dev/null --wrap=srun sleep 3600",
+  "tasks": {
+    "infinite": false,
+    "number": 2,
+    "set": true
+  },
+  "time": {
+    "elapsed": 2095,
+    "eligible": 1796286692,
+    "end": 0,
+    "limit": {
+      "infinite": false,
+      "number": 90,
+      "set": true
+    },
+    "planned": {
+      "infinite": false,
+      "number": 0,
+      "set": true
+    },
+    "start": 1796286692,
+    "submission": 1796286692,
+    "suspended": 0,
+    "system": {
+      "microseconds": 0,
+      "seconds": 0
+    },
+    "total": {
+      "microseconds": 0,
+      "seconds": 0
+    },
+    "user": {
+      "microseconds": 0,
+      "seconds": 0
+    }
+  },
+  "tres": {
+    "allocated": [
+      {
+        "count": 2,
+        "id": 1,
+        "name": "",
+        "type": "cpu"
+      },
+      {
+        "count": 1024,
+        "id": 2,
+        "name": "",
+        "type": "mem"
+      },
+      {
+        "count": -2,
+        "id": 3,
+        "name": "",
+        "type": "energy"
+      },
+      {
+        "count": 2,
+        "id": 4,
+        "name": "",
+        "type": "node"
+      },
+      {
+        "count": 2,
+        "id": 5,
+        "name": "",
+        "type": "billing"
+      }
+    ],
+    "requested": [
+      {
+        "count": 2,
+        "id": 1,
+        "name": "",
+        "type": "cpu"
+      },
+      {
+        "count": 1024,
+        "id": 2,
+        "name": "",
+        "type": "mem"
+      },
+      {
+        "count": 2,
+        "id": 4,
+        "name": "",
+        "type": "node"
+      },
+      {
+        "count": 2,
+        "id": 5,
+        "name": "",
+        "type": "billing"
+      }
+    ]
+  },
+  "tres_per_job": "",
+  "tres_per_node": "",
+  "tres_per_socket": "",
+  "tres_per_task": "",
+  "tres_req_str": "cpu=2,mem=1G,node=2,billing=2",
+  "user": "jlam",
+  "wckey": {
+    "flags": [],
+    "wckey": ""
+  },
+  "working_directory": "/home/jlam"
+}

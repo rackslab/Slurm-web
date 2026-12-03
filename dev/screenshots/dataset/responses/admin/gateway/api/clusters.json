@@ -1,0 +1,177 @@
+[
+  {
+    "cache": true,
+    "infrastructure": "comet",
+    "metrics": {
+      "builtin": false,
+      "jobs": false
+    },
+    "name": "comet",
+    "permissions": {
+      "actions": [
+        "jobs-view",
+        "jobs-hold",
+        "jobs-metrics-view",
+        "qos-view",
+        "associations-view",
+        "jobs-cancel",
+        "stats-view",
+        "nodes-view",
+        "reservations-view",
+        "jobs-past-view",
+        "partitions-view",
+        "diag-view",
+        "cache-reset",
+        "accounts-view",
+        "cache-view"
+      ],
+      "roles": [
+        "admin"
+      ]
+    },
+    "racksdb": false,
+    "slurmdbd": {
+      "jobs_max_hours": 168
+    }
+  },
+  {
+    "cache": true,
+    "infrastructure": "nova",
+    "metrics": {
+      "builtin": true,
+      "jobs": true
+    },
+    "name": "nova",
+    "permissions": {
+      "actions": [
+        "associations-view",
+        "jobs-past-view",
+        "jobs-view",
+        "stats-view",
+        "reservations-view",
+        "cache-view",
+        "partitions-view",
+        "nodes-view",
+        "qos-view",
+        "accounts-view",
+        "jobs-metrics-view",
+        "diag-view",
+        "cache-reset",
+        "jobs-cancel",
+        "jobs-hold"
+      ],
+      "roles": [
+        "admin"
+      ]
+    },
+    "racksdb": true,
+    "slurmdbd": {
+      "jobs_max_hours": 168
+    }
+  },
+  {
+    "cache": true,
+    "infrastructure": "pulsar",
+    "metrics": {
+      "builtin": true,
+      "jobs": true
+    },
+    "name": "pulsar",
+    "permissions": {
+      "actions": [
+        "jobs-cancel",
+        "cache-reset",
+        "cache-view",
+        "jobs-hold",
+        "accounts-view",
+        "associations-view",
+        "stats-view",
+        "jobs-metrics-view",
+        "reservations-view",
+        "partitions-view",
+        "jobs-past-view",
+        "diag-view",
+        "jobs-view",
+        "nodes-view",
+        "qos-view"
+      ],
+      "roles": [
+        "admin"
+      ]
+    },
+    "racksdb": true,
+    "slurmdbd": {
+      "jobs_max_hours": 168
+    }
+  },
+  {
+    "cache": true,
+    "infrastructure": "titan",
+    "metrics": {
+      "builtin": true,
+      "jobs": false
+    },
+    "name": "titan",
+    "permissions": {
+      "actions": [
+        "accounts-view",
+        "cache-view",
+        "jobs-hold",
+        "cache-reset",
+        "associations-view",
+        "qos-view",
+        "jobs-view",
+        "jobs-past-view",
+        "diag-view",
+        "nodes-view",
+        "jobs-metrics-view",
+        "partitions-view",
+        "stats-view",
+        "reservations-view",
+        "jobs-cancel"
+      ],
+      "roles": [
+        "admin"
+      ]
+    },
+    "racksdb": true,
+    "slurmdbd": {
+      "jobs_max_hours": 168
+    }
+  },
+  {
+    "cache": true,
+    "infrastructure": "zenith",
+    "metrics": {
+      "builtin": true,
+      "jobs": true
+    },
+    "name": "zenith",
+    "permissions": {
+      "actions": [
+        "diag-view",
+        "jobs-view",
+        "reservations-view",
+        "jobs-hold",
+        "qos-view",
+        "nodes-view",
+        "jobs-cancel",
+        "accounts-view",
+        "jobs-past-view",
+        "cache-reset",
+        "stats-view",
+        "cache-view",
+        "associations-view",
+        "partitions-view",
+        "jobs-metrics-view"
+      ],
+      "roles": [
+        "admin"
+      ]
+    },
+    "racksdb": true,
+    "slurmdbd": {
+      "jobs_max_hours": 168
+    }
+  }
+]

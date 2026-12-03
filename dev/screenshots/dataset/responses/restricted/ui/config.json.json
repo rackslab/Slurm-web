@@ -1,0 +1,8 @@
+{
+  "API_SERVER": "http://localhost:5012/",
+  "AUTHENTICATION": true,
+  "AUTHENTICATION_METHOD": "ldap",
+  "RACKSDB_RACKS_LABELS": false,
+  "RACKSDB_ROWS_LABELS": false,
+  "VERSION": "7.1.0"
+}
