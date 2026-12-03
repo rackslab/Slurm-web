@@ -1,0 +1,15 @@
+// Restart Prometheus. Include inside Docker/Podman tabs.
+
+ifeval::["{quickstart}" == "containers"]
+[source,console,subs=attributes]
+----
+$ {runtime} restart slurm-web-prometheus
+----
+endif::[]
+
+ifeval::["{quickstart}" == "compose"]
+[source,console,subs=attributes]
+----
+$ {compose-env} {compose-cmd} restart prometheus
+----
+endif::[]

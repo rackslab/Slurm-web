@@ -140,7 +140,7 @@ ifeval::["{quickstart}" == "compose"]
 With the reference stack, the agent API is also published on port TCP/5012 of
 localhost. The optional Prometheus UI is available at
 http://localhost:9090[http://localhost:9090] after
-<<_metrics_optional,Metrics>> is configured.
+<<_slurm_metrics_optional,Slurm Metrics>> is configured.
 endif::[]
 
 TIP: In case of failure, please refer to

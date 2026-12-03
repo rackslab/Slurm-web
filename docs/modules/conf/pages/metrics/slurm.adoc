@@ -1,4 +1,4 @@
-= Built-in Metrics
+= Slurm Metrics
 
 Slurm-web can be integrated with https://prometheus.io/[Prometheus] (or any
 compatible solution) to manage Slurm metrics.
@@ -11,7 +11,7 @@ Prometheus (or compatible) in order to store these metrics in timeseries
 database. The agent can then query this database, so the frontend can produce
 charts with historical values.
 
-This first section explains how to <<start,enable this metrics feature>>. For
+This first section explains how to <<start,enable Slurm metrics feature>>. For
 security reasons, access to exported metrics can be
 <<restrict,restricted to specific hosts>>. Next section explains how to
 <<prometheus,configure Prometheus>> to collect Slurm-web metrics. Then
@@ -21,8 +21,8 @@ security reasons, access to exported metrics can be
 [#start]
 == Get Started
 
-The metrics feature is disabled by default. It can be enabled with the following
-lines in [.path]#`/etc/slurm-web/agent.ini`#:
+The Slurm metrics feature is disabled by default. It can be enabled with the
+following lines in [.path]#`/etc/slurm-web/agent.ini`#:
 
 [source,ini]
 ----

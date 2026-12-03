@@ -1,0 +1,82 @@
+// Shared: jobs metrics with CEEMS.
+
+[#_jobs_metrics_optional]
+=== Jobs Metrics
+
+Slurm-web can display
+xref:overview:overview.adoc#jobs-metrics[charts of resources usage by individual jobs]
+(CPU, memory, GPU and GPU memory) in job details page. These metrics are
+collected on compute nodes by https://ceems-dev.github.io/ceems/[CEEMS] exporter
+and stored in Prometheus. This feature requires
+<<_slurm_metrics_optional,Slurm Metrics>> to be configured first.
+
+This feature is disabled by default.
+
+Deploy
+https://ceems-dev.github.io/ceems/docs/components/ceems-exporter[CEEMS exporter]
+with its Slurm collector on all compute nodes.
+
+ifeval::["{quickstart}" == "compose"]
+Add a `ceems` scrape job in [.path]#`conf/prometheus/prometheus.yml`#:
+endif::[]
+ifeval::["{quickstart}" == "containers"]
+Add a `ceems` scrape job in [.path]#`/etc/slurm-web/prometheus.yml`#:
+endif::[]
+ifeval::["{quickstart}" == "packages"]
+Add a `ceems` scrape job in Prometheus configuration, for example in
+[.path]#`/etc/prometheus/prometheus.yml`#:
+endif::[]
+
+[source,yaml]
+----
+scrape_configs:
+  # …
+  - job_name: ceems
+    scrape_interval: 15s
+    static_configs:
+      - targets:
+        - cn1:9010
+        - cn2:9010
+----
+
+Replace `cn1` and `cn2` with the hostnames of your compute nodes.
+
+ifeval::["{quickstart}" == "compose"]
+Restart Prometheus to apply the new configuration:
+
+:tab-body: partial$quickstart/containers/commands/restart-prometheus.adoc
+include::partial$quickstart/containers/runtime-tabs.adoc[]
+
+Enable jobs metrics in `[metrics]` section of [.path]#`conf/agent.ini`#:
+endif::[]
+ifeval::["{quickstart}" == "containers"]
+Restart Prometheus to apply the new configuration:
+
+:tab-body: partial$quickstart/containers/commands/restart-prometheus.adoc
+include::partial$quickstart/containers/runtime-tabs.adoc[]
+
+Enable jobs metrics in `[metrics]` section of [.path]#`{config-dir}/agent.ini`#:
+endif::[]
+ifeval::["{quickstart}" == "packages"]
+Reload Prometheus to apply the new configuration, then enable jobs metrics in
+`[metrics]` section of [.path]#`/etc/slurm-web/agent.ini`#:
+endif::[]
+
+[source,ini]
+----
+[metrics]
+enabled=yes
+jobs=yes
+----
+
+Restart the _agent_ component to apply the new configuration:
+
+include::partial$quickstart/restart-agent.adoc[]
+
+GPU charts require additional CEEMS recording rules in Prometheus, see
+configuration documentation for details.
+
+.More details
+****
+* xref:conf:metrics/jobs.adoc[Jobs metrics configuration documentation].
+****

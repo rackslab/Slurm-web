@@ -10,7 +10,7 @@
 * xref:branding.adoc[Custom Branding]
 * xref:messages.adoc[]
 * xref:metrics/index.adoc[Metrics]
-** xref:metrics/builtin.adoc[Built-in Metrics]
+** xref:metrics/slurm.adoc[Slurm Metrics]
 ** xref:metrics/jobs.adoc[Jobs Metrics]
 * xref:conf/index.adoc[]
 ** xref:conf/gateway.adoc[Gateway]

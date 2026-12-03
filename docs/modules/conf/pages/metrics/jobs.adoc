@@ -1,6 +1,6 @@
 = Jobs Metrics
 
-When xref:metrics/builtin.adoc#start[metrics feature is enabled], Slurm-web can
+When xref:metrics/slurm.adoc#start[Slurm metrics are enabled], Slurm-web can
 display charts of resources usage by individual jobs in job details page:
 
 * CPU usage, in percentage of allocated CPUs,

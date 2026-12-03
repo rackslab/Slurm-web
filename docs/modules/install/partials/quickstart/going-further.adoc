@@ -18,4 +18,6 @@ include::partial$quickstart/options/racksdb.adoc[]
 
 include::partial$quickstart/options/metrics.adoc[]
 
+include::partial$quickstart/options/jobs-metrics.adoc[]
+
 include::partial$quickstart/options/multi-clusters.adoc[]

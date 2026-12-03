@@ -61,9 +61,13 @@ Optionally, the *agent* can also:
 - Connect to https://redis.io/[Redis] in-memory key/value database to
   xref:overview.adoc#cache[save cached data] from Slurm.
 - Integrate with https://prometheus.io/[Prometheus] (or compatible) by exporting
-  xref:overview.adoc#metrics[various Slurm metrics] for storage in timeseries
+  xref:overview.adoc#slurm-metrics[Slurm metrics] for storage in timeseries
   database. The agent can then query this database to get historical values of
   these metrics.
+- Query Prometheus (or compatible) for
+  xref:overview.adoc#jobs-metrics[jobs metrics] of resources usage by individual
+  jobs, collected on compute nodes by https://ceems-dev.github.io/ceems/[CEEMS]
+  exporter.
 
 [#protocols]
 == Protocols

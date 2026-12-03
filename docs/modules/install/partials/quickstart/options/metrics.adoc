@@ -1,10 +1,10 @@
-// Shared: metrics export.
+// Shared: Slurm metrics export.
 
-[#_metrics_optional]
-=== Metrics
+[#_slurm_metrics_optional]
+=== Slurm Metrics
 
 Slurm-web offers the possibility to
-xref:overview:overview.adoc#metrics[export Slurm metrics] in
+xref:overview:overview.adoc#slurm-metrics[export Slurm metrics] in
 https://openmetrics.io/[OpenMetrics] format and integrate with
 https://prometheus.io/[Prometheus]. This feature can be used to store metrics in
 timeseries databases and draw diagrams of historical data.
@@ -120,5 +120,5 @@ endif::[]
 
 .More details
 ****
-* xref:conf:metrics/builtin.adoc[Metrics export configuration documentation].
+* xref:conf:metrics/slurm.adoc[Slurm metrics configuration documentation].
 ****
