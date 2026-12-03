@@ -56,62 +56,32 @@ export interface JobControlResult {
 export const GatewayGenericAPIKeys = ['clusters', 'users', 'message_login'] as const
 export type GatewayGenericAPIKey = (typeof GatewayGenericAPIKeys)[number]
 
+/* Cluster API requests which can be sent by data pollers and getters, with the
+ * cluster name as first argument and an optional additional parameter. */
 export const GatewayClusterAPIKeys = [
   'stats',
+  'jobs',
+  'jobsPast',
+  'job',
   'nodes',
+  'node',
   'partitions',
   'qos',
   'reservations',
   'accounts',
   'associations',
   'diag',
-  'cache_stats'
-] as const
-export type GatewayClusterAPIKey = (typeof GatewayClusterAPIKeys)[number]
-
-export const GatewayClusterWithNumberAPIKeys = ['job', 'jobsPast'] as const
-export type GatewayClusterWithNumberAPIKey = (typeof GatewayClusterWithNumberAPIKeys)[number]
-
-export const GatewayClusterWithStringAPIKeys = [
-  'node',
-  'jobs',
+  'cache_stats',
   'metrics_nodes',
   'metrics_cores',
   'metrics_gpus',
   'metrics_jobs',
   'metrics_cache'
 ] as const
-export type GatewayClusterWithStringAPIKey = (typeof GatewayClusterWithStringAPIKeys)[number]
-
-export type GatewayAnyClusterApiKey =
-  | GatewayClusterAPIKey
-  | GatewayClusterWithNumberAPIKey
-  | GatewayClusterWithStringAPIKey
+export type GatewayAnyClusterApiKey = (typeof GatewayClusterAPIKeys)[number]
 
 export function isValidGatewayGenericAPIKey(key: string): key is GatewayGenericAPIKey {
   return typeof key === 'string' && GatewayGenericAPIKeys.includes(key as GatewayGenericAPIKey)
-}
-
-export function isValidGatewayClusterAPIKey(key: string): key is GatewayClusterAPIKey {
-  return typeof key === 'string' && GatewayClusterAPIKeys.includes(key as GatewayClusterAPIKey)
-}
-
-export function isValidGatewayClusterWithStringAPIKey(
-  key: string
-): key is GatewayClusterWithStringAPIKey {
-  return (
-    typeof key === 'string' &&
-    GatewayClusterWithStringAPIKeys.includes(key as GatewayClusterWithStringAPIKey)
-  )
-}
-
-export function isValidGatewayClusterWithNumberAPIKey(
-  key: string
-): key is GatewayClusterWithNumberAPIKey {
-  return (
-    typeof key === 'string' &&
-    GatewayClusterWithNumberAPIKeys.includes(key as GatewayClusterWithNumberAPIKey)
-  )
 }
 
 export function useGatewayAPI() {
@@ -372,9 +342,35 @@ export function useGatewayAPI() {
     infrastructureImagePng,
     infrastructureGlb,
     abort,
-    isValidGatewayGenericAPIKey,
-    isValidGatewayClusterAPIKey,
-    isValidGatewayClusterWithStringAPIKey,
-    isValidGatewayClusterWithNumberAPIKey
+    isValidGatewayGenericAPIKey
   }
+}
+
+export type GatewayAPI = ReturnType<typeof useGatewayAPI>
+
+/* Additional parameter of cluster API request, after the cluster name, of the
+ * given request or of any cluster API request by default */
+export type GatewayClusterAPIParam<K extends GatewayAnyClusterApiKey = GatewayAnyClusterApiKey> =
+  Parameters<GatewayAPI[K]>[1]
+
+/* Result of cluster API request */
+export type GatewayClusterAPIResult<K extends GatewayAnyClusterApiKey> = Awaited<
+  ReturnType<GatewayAPI[K]>
+>
+
+/* Send the cluster API request of the given key, with the cluster name and the
+ * optional additional parameter of this request. */
+export function requestClusterAPI<K extends GatewayAnyClusterApiKey>(
+  gateway: GatewayAPI,
+  key: K,
+  cluster: string,
+  param?: GatewayClusterAPIParam<K>
+): Promise<GatewayClusterAPIResult<K>> {
+  /* TypeScript cannot relate the function to the key in the union of keys, the
+   * types of the parameter and result are checked by the signature above. */
+  const request = gateway[key] as unknown as (
+    cluster: string,
+    param?: GatewayClusterAPIParam<K>
+  ) => Promise<GatewayClusterAPIResult<K>>
+  return request(cluster, param)
 }

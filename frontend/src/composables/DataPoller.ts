@@ -13,7 +13,12 @@ import {
   PermissionError,
   CanceledRequestError
 } from '@/composables/HTTPErrors'
-import { useGatewayAPI, type GatewayAnyClusterApiKey } from '@/composables/GatewayAPI'
+import {
+  useGatewayAPI,
+  requestClusterAPI,
+  type GatewayAnyClusterApiKey,
+  type GatewayClusterAPIParam
+} from '@/composables/GatewayAPI'
 import { useRuntimeStore } from '@/stores/runtime'
 import { useErrorsHandler } from '@/composables/ErrorsHandler'
 
@@ -23,17 +28,17 @@ export interface ClusterDataPoller<ResponseType> {
   loaded: Ref<boolean>
   setCluster: (newCluster: string) => void
   setCallback: (newCallback: GatewayAnyClusterApiKey) => void
-  setParam: (newOtherParam: string | number | undefined) => void
+  setParam: (newParam: GatewayClusterAPIParam) => void
 }
 
 export function useClusterDataPoller<Type>(
   cluster: string,
   initialCallback: GatewayAnyClusterApiKey,
   timeout: number,
-  initialOtherParam?: number | string
+  initialParam?: GatewayClusterAPIParam
 ): ClusterDataPoller<Type> {
   let callback = initialCallback
-  let otherParam = initialOtherParam
+  let param = initialParam
   const data: Ref<Type | undefined> = ref()
   const unable: Ref<boolean> = ref(false)
   const loaded: Ref<boolean> = ref(false)
@@ -58,13 +63,7 @@ export function useClusterDataPoller<Type>(
   async function poll() {
     try {
       unable.value = false
-      if (gateway.isValidGatewayClusterWithStringAPIKey(callback)) {
-        data.value = (await gateway[callback](cluster, otherParam as string)) as Type
-      } else if (gateway.isValidGatewayClusterWithNumberAPIKey(callback)) {
-        data.value = (await gateway[callback](cluster, otherParam as number)) as Type
-      } else {
-        data.value = (await gateway[callback](cluster)) as Type
-      }
+      data.value = (await requestClusterAPI(gateway, callback, cluster, param)) as Type
 
       loaded.value = true
     } catch (error) {
@@ -121,9 +120,9 @@ export function useClusterDataPoller<Type>(
     start()
   }
 
-  function setParam(newOtherParam: string | number | undefined) {
+  function setParam(newParam: GatewayClusterAPIParam) {
     stop()
-    otherParam = newOtherParam
+    param = newParam
     loaded.value = false
     start()
   }

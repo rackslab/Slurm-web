@@ -15,8 +15,10 @@ import {
 } from '@/composables/HTTPErrors'
 import {
   useGatewayAPI,
+  requestClusterAPI,
   type GatewayGenericAPIKey,
-  type GatewayAnyClusterApiKey
+  type GatewayAnyClusterApiKey,
+  type GatewayClusterAPIParam
 } from '@/composables/GatewayAPI'
 import { useRuntimeStore } from '@/stores/runtime'
 import { useErrorsHandler } from '@/composables/ErrorsHandler'
@@ -71,10 +73,10 @@ export function useGatewayDataGetter<Type>(
 export function useClusterDataGetter<Type>(
   cluster: string,
   initialCallback: GatewayAnyClusterApiKey,
-  initialOtherParam?: string | number
+  initialParam?: GatewayClusterAPIParam
 ) {
   let callback = initialCallback
-  let otherParam = initialOtherParam
+  let param = initialParam
   const data: Ref<Type | undefined> = ref()
   const unable: Ref<boolean> = ref(false)
   const loaded: Ref<boolean> = ref(false)
@@ -90,13 +92,7 @@ export function useClusterDataGetter<Type>(
   async function get() {
     try {
       unable.value = false
-      if (gateway.isValidGatewayClusterWithStringAPIKey(callback)) {
-        data.value = (await gateway[callback](cluster, otherParam as string)) as Type
-      } else if (gateway.isValidGatewayClusterWithNumberAPIKey(callback)) {
-        data.value = (await gateway[callback](cluster, otherParam as number)) as Type
-      } else {
-        data.value = (await gateway[callback](cluster)) as Type
-      }
+      data.value = (await requestClusterAPI(gateway, callback, cluster, param)) as Type
       loaded.value = true
     } catch (error) {
       if (error instanceof AuthenticationError) {
@@ -116,8 +112,8 @@ export function useClusterDataGetter<Type>(
     get()
   }
 
-  function setParam(newOtherParam: string | number) {
-    otherParam = newOtherParam
+  function setParam(newParam: GatewayClusterAPIParam) {
+    param = newParam
     loaded.value = false
     get()
   }
