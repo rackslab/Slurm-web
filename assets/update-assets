@@ -116,6 +116,8 @@ def main():
         r'-background black -shadow "30x8+5+5" \) +swap '
         "-background none -mosaic +repage"
     )
+    # Shadowed images are not byte-identical between builds of the same raw image:
+    # restore unchanged raw screenshots shadowed images before committing.
     builder.rule(name="shadow", command=f"{shadow} $out")
     # Screenshots too heavy in PNG (ex: 3D views) are saved in WebP. Color channels
     # are rounded to 6 bits before lossless compression, like libwebp near-lossless

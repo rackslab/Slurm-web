@@ -29,6 +29,7 @@ readme = "README.md"
 dev = [
     "Flask-Cors",
     "paramiko",
+    "playwright",
     "sshtunnel",
 ]
 agent = [

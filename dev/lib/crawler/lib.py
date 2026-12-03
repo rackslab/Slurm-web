@@ -29,7 +29,7 @@ from rfl.settings.errors import (
 
 from slurmweb.slurmrestd.unix import SlurmrestdUnixAdapter
 
-from paths import ASSETS
+from paths import ASSETS, REPO_ROOT
 from fhpc import cluster_status
 
 if t.TYPE_CHECKING:
@@ -220,6 +220,39 @@ def load_settings(definitions: str, dev_tmp_dir: Path, overrides: str):
         logger.critical(err)
         sys.exit(1)
     return settings
+
+
+def development_tmp_dir() -> Path:
+    """Return the temporary directory of the running development environment
+    (dev/setup-dev-environment), with the agents and gateway settings."""
+    dev_tmp_dirs = list(Path("/tmp").glob("slurm-web-*"))
+    if len(dev_tmp_dirs) != 1:
+        raise RuntimeError(
+            f"Unexpectedly found {len(dev_tmp_dirs)} Slurm-web development "
+            "temporary directories, is dev/setup-dev-environment running?"
+        )
+    return dev_tmp_dirs[0]
+
+
+def development_cluster(name: str, dev_tmp_dir: Path) -> DevelopmentHostCluster:
+    """Return a cluster of the development environment, reached with the
+    slurmrestd settings and authentication of its agent."""
+    from slurmweb.slurmrestd.auth import SlurmrestdAuthentifier
+
+    settings = load_settings(
+        str(REPO_ROOT / "conf" / "vendor" / "agent.yml"),
+        dev_tmp_dir,
+        f"agent-{name}.ini",
+    )
+    auth = SlurmrestdAuthentifier(
+        settings.slurmrestd.auth,
+        settings.slurmrestd.jwt_mode,
+        settings.slurmrestd.jwt_user,
+        settings.slurmrestd.jwt_key,
+        settings.slurmrestd.jwt_lifespan,
+        settings.slurmrestd.jwt_token,
+    )
+    return DevelopmentHostCluster(name, settings, auth)
 
 
 def parse_gpu_gres(gres_s: str) -> tuple[str | None, int] | None:

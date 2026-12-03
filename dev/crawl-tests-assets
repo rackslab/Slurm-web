@@ -17,7 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 from rfl.log import setup_logger
 
 from crawler.lib import (
-    load_settings,
+    development_cluster,
+    development_tmp_dir,
     DevelopmentHostCluster,
     SUPPORTED_SLURMRESTD_API_VERSIONS,
 )
@@ -27,7 +28,6 @@ from crawler.gateway import slurmweb_token, GatewayCrawler
 from crawler.prometheus import PrometheusCrawler
 
 from racksdb import RacksDB
-from slurmweb.slurmrestd.auth import SlurmrestdAuthentifier
 
 logger = logging.getLogger("crawl-tests-assets")
 
@@ -100,20 +100,7 @@ def _create_cluster(
     Returns:
         DevelopmentHostCluster instance.
     """
-    # Load agent configuration
-    settings = load_settings(
-        "conf/vendor/agent.yml", dev_tmp_dir, f"agent-{infrastructure}.ini"
-    )
-    auth = SlurmrestdAuthentifier(
-        settings.slurmrestd.auth,
-        settings.slurmrestd.jwt_mode,
-        settings.slurmrestd.jwt_user,
-        settings.slurmrestd.jwt_key,
-        settings.slurmrestd.jwt_lifespan,
-        settings.slurmrestd.jwt_token,
-    )
-    cluster = DevelopmentHostCluster(infrastructure, settings, auth)
-    return cluster
+    return development_cluster(infrastructure, dev_tmp_dir)
 
 
 def _get_clusters_with_latest_api(
@@ -400,16 +387,11 @@ def main() -> None:
     )
 
     # Search for slurm-web development environment temporary directory
-    dev_tmp_dirs = list(Path("/tmp").glob("slurm-web-*"))
     try:
-        assert len(dev_tmp_dirs) == 1
-    except AssertionError:
-        logger.error(
-            "Unexpectedly found %d Slurm-web development temporary directories",
-            len(dev_tmp_dirs),
-        )
+        dev_tmp_dir = development_tmp_dir()
+    except RuntimeError as err:
+        logger.error(err)
         sys.exit(1)
-    dev_tmp_dir = dev_tmp_dirs[0]
     logger.info(
         "Slurm-web development environment temporary directory: %s", dev_tmp_dir
     )

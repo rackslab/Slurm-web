@@ -11,3 +11,5 @@ generated-doc
 node_modules
 /frontend/dist
 /docs/man/*.1
+dev/screenshots/failed/
+dev/screenshots/review.html
