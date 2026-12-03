@@ -13,7 +13,12 @@ CLUSTERS = {
         "policy_extra_user_group": True,
         "ceems": True,
     },
-    "zenith": {"auth": "jwt", "scheme": "http", "ceems": True},
+    "zenith": {
+        "auth": "jwt",
+        "scheme": "http",
+        "policy_extra_user_group": True,
+        "ceems": True,
+    },
     "pulsar": {"auth": "jwt", "ceems": True},
     "comet": {"auth": "local", "racksdb": False, "metrics": False},
     "titan": {"auth": "jwt", "mode": "static"},
