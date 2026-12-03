@@ -29,6 +29,9 @@ FAVICON_SIZES = [256, 64, 48, 32, 16]
 
 def main():
     builder = NinjaBuilder()
+    # Run inkscape processes one at a time, as concurrent processes randomly
+    # fail.
+    builder.pool("inkscape", 1)
 
     branding = Path("branding") / "branding.svg"
     for element in [
@@ -45,6 +48,7 @@ def main():
                 "--export-id-only --export-plain-svg --export-filename=- | "
                 "python3 -m scour.scour /dev/stdin $out"
             ),
+            pool="inkscape",
         )
         svg = Path(LOGO_DIR) / SCALABLES_DIR / f"{element[1]}.svg"
         builder.build(outputs=[svg], rule=f"svg-plain-{element[0]}", inputs=[branding])
@@ -60,6 +64,7 @@ def main():
             "| convert - -resize 256x256 -define "
             f"icon:auto-resize={','.join([str(size) for size in FAVICON_SIZES])} $out"
         ),
+        pool="inkscape",
     )
     favicon = Path(FAVICON_DIR) / "favicon.ico"
     builder.build(outputs=[favicon], rule="favicon", inputs=[branding])
@@ -72,6 +77,7 @@ def main():
                 f"inkscape $in {INKSCAPE_COMMON_OPTS} --export-type=png "
                 f"--export-dpi={dpi} --export-filename=$out"
             ),
+            pool="inkscape",
         )
 
     # Generate PNG bitmaps of all logos in multiples sizes
