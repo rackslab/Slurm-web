@@ -1,7 +1,7 @@
 import { describe, test, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import SchedulingMetricCard from '@/components/scheduling/SchedulingMetricCard.vue'
-import SchedulingHelpPopover from '@/components/scheduling/SchedulingHelpPopover.vue'
+import HelpPopover from '@/components/HelpPopover.vue'
 import SchedulingTrendBadge from '@/components/scheduling/SchedulingTrendBadge.vue'
 import type { SchedulingMetric } from '@/composables/SchedulingStatistics'
 import type { SlurmDiagStatistics } from '@/composables/gateway/slurm/types'
@@ -51,9 +51,10 @@ describe('SchedulingMetricCard.vue', () => {
   })
   test('show help on click', async () => {
     const wrapper = mount(SchedulingMetricCard, {
-      props: { metric: metric, diag: diag as SlurmDiagStatistics }
+      props: { metric: metric, diag: diag as SlurmDiagStatistics },
+      global: { stubs: { teleport: true } }
     })
-    const popover = wrapper.getComponent(SchedulingHelpPopover)
+    const popover = wrapper.getComponent(HelpPopover)
     expect(popover.text()).not.toContain(metric.help)
     await popover.get('button').trigger('click')
     expect(popover.text()).toContain(metric.help)

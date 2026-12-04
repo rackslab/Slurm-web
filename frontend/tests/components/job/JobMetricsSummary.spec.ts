@@ -2,7 +2,7 @@ import { describe, test, beforeEach, expect, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { init_plugins, getMockClusterDataPoller } from '../../lib/common'
 import JobMetricsSummary from '@/components/job/JobMetricsSummary.vue'
-import SchedulingHelpPopover from '@/components/scheduling/SchedulingHelpPopover.vue'
+import HelpPopover from '@/components/HelpPopover.vue'
 import jobRunning from '../../assets/job-running.json'
 import jobGpusRunning from '../../assets/job-gpus-running.json'
 import type { JobMetricsSummary as JobMetricsSummaryResult } from '@/composables/gateway/types/metrics'
@@ -81,7 +81,7 @@ describe('JobMetricsSummary.vue', () => {
   })
   test('display help on every value', () => {
     const wrapper = mountSummary(jobGpusRunning)
-    const helps = wrapper.findAllComponents(SchedulingHelpPopover)
+    const helps = wrapper.findAllComponents(HelpPopover)
     expect(helps.map((help) => help.props('label'))).toEqual([
       'CPU',
       'Memory peak',
@@ -91,20 +91,11 @@ describe('JobMetricsSummary.vue', () => {
     expect(helps[0].props('help')).toContain('CPU time consumed')
     expect(helps[1].props('help')).toContain('memory allocated to the job')
   })
-  test('keep help popovers inside the grid of tiles', () => {
-    const wrapper = mountSummary(jobGpusRunning)
-    const helps = wrapper.findAllComponents(SchedulingHelpPopover)
-    // First tile extends to the right, last tile to the left.
-    expect(helps[0].props('position')).toBe('left-0')
-    expect(helps[3].props('position')).toBe('right-0')
-  })
   test('span 2 tiles over the full width for job without GPU', () => {
     const wrapper = mountSummary(jobRunning)
     const grid = wrapper.get('[data-testid="job-metrics-summary"]')
     expect(grid.classes()).toContain('grid-cols-2')
     expect(grid.classes()).not.toContain('sm:grid-cols-4')
-    const helps = wrapper.findAllComponents(SchedulingHelpPopover)
-    expect(helps.map((help) => help.props('position'))).toEqual(['left-0', 'right-0'])
   })
   test('display 4 columns of tiles for job with GPU', () => {
     const wrapper = mountSummary(jobGpusRunning)

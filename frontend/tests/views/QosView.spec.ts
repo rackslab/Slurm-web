@@ -2,7 +2,7 @@ import { describe, test, expect, beforeEach, vi } from 'vitest'
 import { RouterLink } from 'vue-router'
 import { mount } from '@vue/test-utils'
 import QosView from '@/views/QosView.vue'
-import QosHelpModal from '@/components/qos/QosHelpModal.vue'
+import HelpPopover from '@/components/HelpPopover.vue'
 import ErrorAlert from '@/components/ErrorAlert.vue'
 import InfoAlert from '@/components/InfoAlert.vue'
 import { init_plugins, getMockClusterDataPoller } from '../lib/common'
@@ -72,26 +72,20 @@ describe('QosView.vue', () => {
     })
     expect(wrapper.getComponent(InfoAlert).text()).toBe('No qos defined on cluster foo')
   })
-  test('open qos help modal', async () => {
+  test('display help popovers on qos limits', () => {
     mockClusterDataPoller.data.value = qos
     const wrapper = mount(QosView, {
       props: {
         cluster: 'foo'
-      },
-      global: {
-        stubs: {
-          QosHelpModal: true
-        }
       }
     })
     /*
-     * Check help modal show property is set to true when help button is clicked in QOS
-     * table body.
+     * Check the help popover of the first job limit of the first QOS explains this
+     * limit.
      */
-    const modal = wrapper.getComponent(QosHelpModal)
-    expect(modal.props('helpModalShow')).toBeFalsy()
-    await wrapper.get('main table tbody button').trigger('click')
-    expect(modal.props('helpModalShow')).toBeTruthy()
+    const popover = wrapper.get('main table tbody').findAllComponents(HelpPopover)[0]
+    expect(popover.props('label')).toBe('Maximum number of running jobs (GrpJobs)')
+    expect(popover.props('help')).toContain(`QOS ${qos[0].name}`)
   })
   test('click qos jobs filter', async () => {
     mockClusterDataPoller.data.value = qos
