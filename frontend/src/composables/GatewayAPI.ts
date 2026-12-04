@@ -27,6 +27,8 @@ import type {
   JobMetrics,
   JobMetricsDetail,
   JobMetricsQuery,
+  JobMetricsSummary,
+  JobMetricsSummaryQuery,
   MetricCacheResult,
   MetricJobState,
   MetricResourceState,
@@ -67,6 +69,7 @@ export const GatewayClusterAPIKeys = [
   'jobsPast',
   'job',
   'job_metrics',
+  'job_metrics_summary',
   'nodes',
   'node',
   'partitions',
@@ -219,6 +222,18 @@ export function useGatewayAPI() {
     )
   }
 
+  /* Return summary of resources usage by the job over its lifetime, for a run of
+   * requeued job (latest run by default). */
+  async function job_metrics_summary(
+    cluster: string,
+    query: JobMetricsSummaryQuery
+  ): Promise<JobMetricsSummary> {
+    const suffix = query.run !== undefined ? `?run=${query.run}` : ''
+    return await restAPI.get<JobMetricsSummary>(
+      `/agents/${cluster}/job/${query.job}/metrics/summary${suffix}`
+    )
+  }
+
   async function cache_stats(cluster: string): Promise<CacheStatistics> {
     return await restAPI.get<CacheStatistics>(`/agents/${cluster}/cache/stats`)
   }
@@ -346,6 +361,7 @@ export function useGatewayAPI() {
     job_hold,
     job_release,
     job_metrics,
+    job_metrics_summary,
     nodes,
     node,
     partitions,

@@ -108,9 +108,21 @@ export const JOB_METRIC_CHARTS: JobMetricChartDefinition[] = [
   }
 ]
 
+/* Interval in milliseconds between requests of jobs metrics */
+export const JOB_METRICS_POLLING_INTERVAL = 30000
+
 /* Delay after job end during which metrics are still polled, so the last samples
  * scraped by Prometheus after the end of the job are retrieved. */
 const FINISHED_JOB_POLLING_DELAY = 2 * 60 * 1000
+
+/* True when job is terminated for long enough to get all its metrics. */
+export function jobMetricsFinished(job: SlurmJobDetail | undefined): boolean {
+  return (
+    job !== undefined &&
+    job.time.end > 0 &&
+    job.time.end * 1000 + FINISHED_JOB_POLLING_DELAY < Date.now()
+  )
+}
 
 /* Colors of series detailed per node or GPU, assigned in order of series. */
 export const JOB_METRIC_DETAIL_COLORS = [
@@ -196,7 +208,7 @@ export function useJobMetricsCharts(
   const metrics = useClusterDataPoller<JobMetrics | JobMetricsDetail>(
     toValue(cluster),
     'job_metrics',
-    30000,
+    JOB_METRICS_POLLING_INTERVAL,
     query()
   )
 
@@ -229,22 +241,12 @@ export function useJobMetricsCharts(
     return { min, max }
   })
 
-  /* True when job is terminated for long enough to get all its metrics. */
-  function jobFinished(): boolean {
-    const _job = toValue(job)
-    return (
-      _job !== undefined &&
-      _job.time.end > 0 &&
-      _job.time.end * 1000 + FINISHED_JOB_POLLING_DELAY < Date.now()
-    )
-  }
-
   /* Metrics of finished jobs do not change anymore, stop polling them once
    * loaded. */
   watch(
     () => metrics.data.value,
     () => {
-      if (metrics.loaded.value && jobFinished()) {
+      if (metrics.loaded.value && jobMetricsFinished(toValue(job))) {
         metrics.pause()
       }
     }

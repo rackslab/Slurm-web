@@ -68,6 +68,31 @@ export interface JobMetricsQuery {
   end?: number
 }
 
+/* Summary of resources usage by a job over its lifetime, in percent of resources
+ * allocated to the job, or null when no data is available:
+ * - cpu: average CPU usage
+ * - memory_peak: highest memory usage
+ * - memory_average: average memory usage
+ * - gpu: average GPU usage, averaged over allocated GPUs
+ * - gpu_memory_peak: highest GPU memory usage, averaged over allocated GPUs
+ * - gpu_memory_average: average GPU memory usage, averaged over allocated GPUs
+ * All values are missing when the job is not started yet. */
+export type JobMetricsSummaryKey =
+  | 'cpu'
+  | 'memory_peak'
+  | 'memory_average'
+  | 'gpu'
+  | 'gpu_memory_peak'
+  | 'gpu_memory_average'
+export type JobMetricsSummary = Partial<Record<JobMetricsSummaryKey, number | null>>
+
+/* Query of job metrics summary, with run of requeued job (1-based index of runs
+ * sorted by submission time, latest run when undefined). */
+export interface JobMetricsSummaryQuery {
+  job: number
+  run?: number
+}
+
 export function isMetricRange(range: unknown): range is MetricRange {
   return typeof range === 'string' && MetricRanges.includes(range as MetricRange)
 }

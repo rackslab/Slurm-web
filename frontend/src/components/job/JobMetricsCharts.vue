@@ -9,6 +9,7 @@
 <script setup lang="ts">
 import ErrorAlert from '@/components/ErrorAlert.vue'
 import JobMetricChart from '@/components/job/JobMetricChart.vue'
+import JobMetricsSummary from '@/components/job/JobMetricsSummary.vue'
 import { useJobMetricsCharts } from '@/composables/JobMetricsCharts'
 import type { SlurmJobDetail } from '@/composables/gateway/slurm/types'
 
@@ -34,6 +35,7 @@ const { metrics, displayedCharts, range, chartSeries } = useJobMetricsCharts(
     <h3 class="text-base leading-7 font-semibold text-gray-900 dark:text-gray-100">
       Resources usage
     </h3>
+    <JobMetricsSummary :cluster="cluster" :id="id" :job="job" :run="run" />
     <ErrorAlert v-if="metrics.unable.value" class="mt-4"
       >Unable to retrieve job metrics.</ErrorAlert
     >
