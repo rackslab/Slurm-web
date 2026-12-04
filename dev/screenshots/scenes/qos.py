@@ -34,7 +34,7 @@ def hover_help(shot: Shot) -> Locator:
         .first
     )
     shot.hover(limit.locator("dt"))
-    button = limit.locator("button")
+    button = limit.locator("button[id^=headlessui-popover-button]")
     shot.hover(button, cursor=True)
     return button
 
@@ -46,8 +46,9 @@ def included_help(shot: Shot) -> bytes:
     return shot.clip("table", size=(793, 518), anchor="top-left", offset=(0, -16))
 
 
-@scene("help_modal")
-def help_modal(shot: Shot) -> bytes:
-    """Help modal of a QOS limit, opened with its help button."""
-    shot.click(hover_help(shot))
-    return shot.clip("[id^=headlessui-dialog-panel]", size=(709, 382))
+@scene("help_popover")
+def help_popover(shot: Shot) -> bytes:
+    """Help popover of a QOS limit, opened with its help button."""
+    button = hover_help(shot)
+    shot.click(button, cursor=True)
+    return shot.clip([button, "[id^=headlessui-popover-panel]"], size=(709, 382))
