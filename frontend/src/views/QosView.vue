@@ -7,36 +7,29 @@
 -->
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import type { Ref } from 'vue'
+import { watch } from 'vue'
 import ClusterMainLayout from '@/components/ClusterMainLayout.vue'
 import { useClusterDataPoller } from '@/composables/DataPoller'
 import InfoAlert from '@/components/InfoAlert.vue'
 import ErrorAlert from '@/components/ErrorAlert.vue'
-import QosHelpModal from '@/components/qos/QosHelpModal.vue'
-import type { QosModalLimitDescription } from '@/components/qos/QosHelpModal.vue'
-import { QuestionMarkCircleIcon } from '@heroicons/vue/20/solid'
+import HelpPopover from '@/components/HelpPopover.vue'
 import { renderSlurmOptionalNumber } from '@/composables/gateway/slurm/numbers'
 import { renderSlurmTRES } from '@/composables/gateway/slurm/tres'
 import { renderSlurmDurationMinutes } from '@/composables/gateway/slurm/time'
-import { renderQosFlag } from '@/composables/gateway/slurm/qos'
+import { qosLimitHelp, renderQosFlag } from '@/composables/gateway/slurm/qos'
 import type { SlurmOptionalNumber, SlurmQos, SlurmTRES } from '@/composables/gateway/slurm/types'
 
 const { cluster } = defineProps<{ cluster: string }>()
 
 const { data, unable, setCluster } = useClusterDataPoller<SlurmQos[]>(cluster, 'qos', 10000)
 
-const helpModalShow: Ref<boolean> = ref(false)
-const modalQosLimit: Ref<QosModalLimitDescription | undefined> = ref()
-
-function openHelpModal(qos: string, limit: string, value: SlurmOptionalNumber | SlurmTRES[]) {
-  modalQosLimit.value = { id: limit, qos: qos, value: value }
-  helpModalShow.value = true
+/* Label of the help popover of a QOS limit, with its title and Slurm name. */
+function limitHelpLabel(qos: string, id: string, value: SlurmOptionalNumber | SlurmTRES[]) {
+  return `${qosLimitHelp(id, qos, value).title} (${id})`
 }
 
-function closeHelpModal() {
-  helpModalShow.value = false
-  modalQosLimit.value = undefined
+function limitHelpMessage(qos: string, id: string, value: SlurmOptionalNumber | SlurmTRES[]) {
+  return qosLimitHelp(id, qos, value).message
 }
 
 function qosJobLimits(qos: SlurmQos) {
@@ -117,11 +110,6 @@ watch(
         </p>
       </div>
     </div>
-    <QosHelpModal
-      :help-modal-show="helpModalShow"
-      :limit="modalQosLimit"
-      @close-help-modal="closeHelpModal"
-    />
     <ErrorAlert v-if="unable"
       >Unable to retrieve qos from cluster
       <span class="font-medium">{{ cluster }}</span></ErrorAlert
@@ -173,17 +161,16 @@ watch(
                       :key="limit.id"
                       :class="[
                         limit.value.set ? '' : 'text-gray-300 dark:text-gray-600',
-                        'invisible flex leading-relaxed hover:visible'
+                        'group -ml-5 flex leading-relaxed'
                       ]"
                     >
-                      <button
-                        @click="openHelpModal(qos.name, limit.id, limit.value)"
-                        class="mr-1 -ml-5"
-                      >
-                        <QuestionMarkCircleIcon class="text-slurmweb h-5 w-5" />
-                      </button>
-                      <dt class="visible">{{ limit.label }}:</dt>
-                      <dd class="visible ml-2">
+                      <HelpPopover
+                        :label="limitHelpLabel(qos.name, limit.id, limit.value)"
+                        :help="limitHelpMessage(qos.name, limit.id, limit.value)"
+                        class="mr-1 opacity-0 group-hover:opacity-100 has-focus-visible:opacity-100 has-[[aria-expanded=true]]:opacity-100"
+                      />
+                      <dt>{{ limit.label }}:</dt>
+                      <dd class="ml-2">
                         {{ renderSlurmOptionalNumber(limit.value) }}
                       </dd>
                     </div>
@@ -196,17 +183,16 @@ watch(
                       :key="limit.id"
                       :class="[
                         limit.value.length > 0 ? '' : 'text-gray-300 dark:text-gray-600',
-                        'invisible flex items-baseline leading-relaxed hover:visible'
+                        'group -ml-5 flex items-baseline leading-relaxed'
                       ]"
                     >
-                      <button
-                        @click="openHelpModal(qos.name, limit.id, limit.value)"
-                        class="mr-1 -ml-5 self-center"
-                      >
-                        <QuestionMarkCircleIcon class="text-slurmweb h-5 w-5" />
-                      </button>
-                      <dt class="visible">{{ limit.label }}:</dt>
-                      <dd class="visible ml-2 font-mono text-xs">
+                      <HelpPopover
+                        :label="limitHelpLabel(qos.name, limit.id, limit.value)"
+                        :help="limitHelpMessage(qos.name, limit.id, limit.value)"
+                        class="mr-1 self-center opacity-0 group-hover:opacity-100 has-focus-visible:opacity-100 has-[[aria-expanded=true]]:opacity-100"
+                      />
+                      <dt>{{ limit.label }}:</dt>
+                      <dd class="ml-2 font-mono text-xs">
                         {{ renderSlurmTRES(limit.value) }}
                       </dd>
                     </div>
@@ -218,16 +204,19 @@ watch(
                       qos.limits.max.wall_clock.per.job.set
                         ? ''
                         : 'text-gray-300 dark:text-gray-600',
-                      'invisible flex items-baseline leading-relaxed hover:visible'
+                      'group -ml-5 flex items-baseline leading-relaxed'
                     ]"
                   >
-                    <button
-                      @click="openHelpModal(qos.name, 'MaxWall', qos.limits.max.wall_clock.per.job)"
-                      class="mr-1 -ml-5 self-center"
-                    >
-                      <QuestionMarkCircleIcon class="text-slurmweb h-5 w-5" />
-                    </button>
-                    <span class="visible">
+                    <HelpPopover
+                      :label="
+                        limitHelpLabel(qos.name, 'MaxWall', qos.limits.max.wall_clock.per.job)
+                      "
+                      :help="
+                        limitHelpMessage(qos.name, 'MaxWall', qos.limits.max.wall_clock.per.job)
+                      "
+                      class="mr-1 self-center opacity-0 group-hover:opacity-100 has-focus-visible:opacity-100 has-[[aria-expanded=true]]:opacity-100"
+                    />
+                    <span>
                       {{ renderSlurmDurationMinutes(qos.limits.max.wall_clock.per.job) }}
                     </span>
                   </div>

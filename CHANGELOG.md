@@ -163,6 +163,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     jobs metrics (#288).
 - gateway: Report `metrics` in clusters list as an object with `builtin` and
   `jobs` booleans (#288).
+- front: Show help on QOS limits in popovers instead of modal dialogs.
 
 ### Fixed
 - front:

@@ -12,7 +12,7 @@ import {
   type SchedulingExitReason,
   representSchedulingTrend
 } from '@/composables/SchedulingStatistics'
-import SchedulingHelpPopover from '@/components/scheduling/SchedulingHelpPopover.vue'
+import HelpPopover from '@/components/HelpPopover.vue'
 import SchedulingTrendBadge from '@/components/scheduling/SchedulingTrendBadge.vue'
 
 const { title, reasons, counters, previous } = defineProps<{
@@ -45,7 +45,7 @@ const availableReasons = computed(() =>
       >
         <dt class="flex items-center gap-x-1.5 text-gray-500 dark:text-gray-400">
           {{ reason.label }}
-          <SchedulingHelpPopover :label="reason.label" :help="reason.help" />
+          <HelpPopover :label="reason.label" :help="reason.help" />
         </dt>
         <dd class="flex items-center gap-x-3">
           <SchedulingTrendBadge v-if="reasonTrend(reason.key)" :trend="reasonTrend(reason.key)!" />

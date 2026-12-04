@@ -8,7 +8,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import SchedulingHelpPopover from '@/components/scheduling/SchedulingHelpPopover.vue'
+import HelpPopover from '@/components/HelpPopover.vue'
 import JobMetricGauge from '@/components/job/JobMetricGauge.vue'
 import { useJobMetricsSummary } from '@/composables/JobMetricsSummary'
 import type { SlurmJobDetail } from '@/composables/gateway/slurm/types'
@@ -32,22 +32,6 @@ const { summary, tiles } = useJobMetricsSummary(
 /* Tiles span the full width: 2 columns for jobs without GPU, or 4 columns with
  * GPU tiles (2 columns on small screens). */
 const wide = computed(() => tiles.value.length > 2)
-
-/* Position of help popover panels, extending toward the inside of the grid of
- * tiles so they are not clipped: to the right in the first column, to the left in
- * the last column. */
-const HELP_POSITIONS_NARROW = ['left-0', 'right-0']
-const HELP_POSITIONS_WIDE = [
-  'left-0',
-  'right-0 sm:right-auto sm:left-0',
-  'left-0 sm:left-auto sm:right-0',
-  'right-0'
-]
-
-function helpPosition(index: number): string {
-  const positions = wide.value ? HELP_POSITIONS_WIDE : HELP_POSITIONS_NARROW
-  return positions[index % positions.length]
-}
 </script>
 
 <template>
@@ -57,7 +41,7 @@ function helpPosition(index: number): string {
     data-testid="job-metrics-summary"
   >
     <div
-      v-for="(tile, index) in tiles"
+      v-for="tile in tiles"
       :key="tile.id"
       class="rounded-md border border-gray-200 px-4 py-3 dark:border-gray-700"
       :data-testid="`job-metrics-summary-${tile.id}`"
@@ -66,11 +50,7 @@ function helpPosition(index: number): string {
         <span class="truncate text-sm font-medium text-gray-500 dark:text-gray-400">
           {{ tile.label }}
         </span>
-        <SchedulingHelpPopover
-          :label="tile.label"
-          :help="tile.help"
-          :position="helpPosition(index)"
-        />
+        <HelpPopover :label="tile.label" :help="tile.help" />
       </div>
       <JobMetricGauge
         class="mt-2"

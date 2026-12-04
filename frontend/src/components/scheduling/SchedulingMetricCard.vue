@@ -15,7 +15,7 @@ import {
   representSchedulingTrend,
   representTimestampAgo
 } from '@/composables/SchedulingStatistics'
-import SchedulingHelpPopover from '@/components/scheduling/SchedulingHelpPopover.vue'
+import HelpPopover from '@/components/HelpPopover.vue'
 import SchedulingTrendBadge from '@/components/scheduling/SchedulingTrendBadge.vue'
 
 const { metric, diag, previous } = defineProps<{
@@ -45,7 +45,7 @@ const trend = computed(() =>
       class="flex items-center gap-x-1.5 text-sm leading-6 font-medium text-gray-400 dark:text-gray-200"
     >
       {{ metric.label }}
-      <SchedulingHelpPopover :label="metric.label" :help="metric.help" />
+      <HelpPopover :label="metric.label" :help="metric.help" />
     </dt>
     <dd v-if="trend">
       <SchedulingTrendBadge :trend="trend" />
