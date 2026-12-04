@@ -133,6 +133,26 @@ class TestGatewayViews(TestGatewayBase):
             mock_get.call_args[0][0], f"http://foo/v{get_version()}/job/42/metrics"
         )
 
+    @mock.patch("slurmweb.views.gateway.aiohttp.ClientSession.get")
+    def test_job_metrics_summary(self, mock_get):
+        self.app_set_agents({"foo": fake_slurmweb_agent("foo")})
+        summary = {
+            "cpu": 45.8,
+            "memory_peak": 53.1,
+            "memory_average": 30.8,
+            "gpu": None,
+            "gpu_memory_peak": None,
+            "gpu_memory_average": None,
+        }
+        _, mock_get.return_value = mock_agent_aio_response(content=summary)
+        response = self.client.get("/api/agents/foo/job/42/metrics/summary")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json, summary)
+        self.assertEqual(
+            mock_get.call_args[0][0],
+            f"http://foo/v{get_version()}/job/42/metrics/summary",
+        )
+
     @mock.patch("slurmweb.views.gateway.aiohttp.ClientSession.post")
     def test_cache_reset(self, mock_post):
         self.app_set_agents({"foo": fake_slurmweb_agent("foo")})
