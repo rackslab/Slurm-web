@@ -35,6 +35,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     permissions as job details and `jobs-metrics-view` action, for the latest
     run of the job or the run of requeued job selected with `run` query
     parameter (#288).
+  - Add `/job/<id>/metrics/summary` endpoint with summary of resources usage
+    by individual jobs over their lifetime in percent of allocated resources
+    (average CPU, peak and average memory, average GPU, peak and average GPU
+    memory), computed in Prometheus with instant queries, with the same
+    permissions and run selection as `/job/<id>/metrics` endpoint (#288).
 - gateway: Add `/api/agents/<cluster>/diag` endpoint to proxy scheduling
   statistics requests to agents (#272).
 - gateway: Add `/api/agents/<cluster>/job/<id>/{cancel,hold,release}`

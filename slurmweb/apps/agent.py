@@ -56,6 +56,10 @@ class SlurmwebAppAgent(SlurmwebWebApp, RFLTokenizedRBACWebApp):
             methods=["POST"],
         ),
         SlurmwebAppRoute(f"/v{get_version()}/job/<int:job>/metrics", views.job_metrics),
+        SlurmwebAppRoute(
+            f"/v{get_version()}/job/<int:job>/metrics/summary",
+            views.job_metrics_summary,
+        ),
         SlurmwebAppRoute(f"/v{get_version()}/nodes", views.nodes),
         SlurmwebAppRoute(f"/v{get_version()}/node/<name>", views.node),
         SlurmwebAppRoute(f"/v{get_version()}/partitions", views.partitions),

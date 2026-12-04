@@ -307,8 +307,10 @@ def job_release(job: int):
     return job_control(job, "release")
 
 
-@check_jwt
-def job_metrics(job: int):
+def job_metrics_check(job: int) -> Optional[int]:
+    """Check jobs metrics are enabled and the user is permitted to view jobs
+    metrics. Return the run of requeued job given in optional run query
+    parameter."""
     if current_app.job_metrics is None:
         error = "Jobs metrics are disabled, unable to query values"
         logger.warning(error)
@@ -325,28 +327,23 @@ def job_metrics(job: int):
         )
         abort(403, "Access to jobs metrics not permitted")
 
-    # Parse optional query parameters: run of requeued job, detail per node and per
-    # GPU, and requested time range in timestamps (seconds).
+    # Parse optional run of requeued job query parameter.
     run = request.args.get("run")
     if run is not None:
         try:
             run = int(run)
         except ValueError:
             abort(400, f"Invalid run parameter {run}")
-    detail = request.args.get("detail", "false").lower()
-    if detail not in ("true", "false"):
-        abort(400, f"Invalid detail parameter {detail}")
-    detail = detail == "true"
-    requested = {}
-    for parameter in ("start", "end"):
-        value = request.args.get(parameter)
-        if value is None:
-            continue
-        try:
-            requested[parameter] = int(value)
-        except ValueError:
-            abort(400, f"Invalid {parameter} parameter {value}")
+    return run
 
+
+def job_metrics_run(
+    job: int, run: Optional[int]
+) -> Optional[Tuple[Dict[str, Any], int, int]]:
+    """Check the user is permitted to view the given job and select the given run
+    of requeued job (latest run when None). Return the job data of the selected
+    run with its start and end timestamps (seconds), up to now for running jobs,
+    or None when the run is not started yet."""
     allowed = jobs_scope("user")
     if allowed is None:
         abort(403, "User is not allowed to view jobs")
@@ -362,17 +359,45 @@ def job_metrics(job: int):
             abort(404, f"Run {run} of job {job} not found")
         job_data = runs[run - 1]
 
-    # Select time range of the job. Return an empty set of metrics if the job is not
-    # started yet. For running jobs, the end time is either 0 or the expected end
-    # time in the future, then the range ends now.
+    # Select time range of the job. Return None if the job is not started yet. For
+    # running jobs, the end time is either 0 or the expected end time in the
+    # future, then the range ends now.
     times = job_data.get("time") or {}
     start = times.get("start") or 0
     end = times.get("end") or 0
     now = int(time.time())
     if not start or start > now:
-        return jsonify({})
+        return None
     if not end or end > now:
         end = now
+    return job_data, start, end
+
+
+@check_jwt
+def job_metrics(job: int):
+    run = job_metrics_check(job)
+
+    # Parse optional query parameters: detail per node and per GPU, and requested
+    # time range in timestamps (seconds).
+    detail = request.args.get("detail", "false").lower()
+    if detail not in ("true", "false"):
+        abort(400, f"Invalid detail parameter {detail}")
+    detail = detail == "true"
+    requested = {}
+    for parameter in ("start", "end"):
+        value = request.args.get(parameter)
+        if value is None:
+            continue
+        try:
+            requested[parameter] = int(value)
+        except ValueError:
+            abort(400, f"Invalid {parameter} parameter {value}")
+
+    # Return an empty set of metrics if the job is not started yet.
+    selected = job_metrics_run(job, run)
+    if selected is None:
+        return jsonify({})
+    job_data, start, end = selected
 
     # Restrict the time range to the requested range, within the job time range.
     start = max(start, requested.get("start", start))
@@ -389,6 +414,28 @@ def job_metrics(job: int):
 
     try:
         return jsonify(current_app.job_metrics.request(job, start, end, detail, nodes))
+    except SlurmwebMetricsDBError as err:
+        logger.warning(str(err))
+        abort(500, str(err))
+
+
+@check_jwt
+def job_metrics_summary(job: int):
+    """Return summary of resources usage by the job, or by the run of requeued job
+    selected with run query parameter, over its whole lifetime (up to now for
+    running jobs). Response is an object with cpu, memory_peak, memory_average,
+    gpu, gpu_memory_peak and gpu_memory_average keys, whose values are percentages
+    of resources allocated to the job, or null when no data is available. Response
+    is an empty object when the job is not started yet."""
+    run = job_metrics_check(job)
+    selected = job_metrics_run(job, run)
+    if selected is None:
+        return jsonify({})
+    _, start, end = selected
+    if start >= end:
+        return jsonify({})
+    try:
+        return jsonify(current_app.job_metrics.summary(job, start, end))
     except SlurmwebMetricsDBError as err:
         logger.warning(str(err))
         abort(500, str(err))

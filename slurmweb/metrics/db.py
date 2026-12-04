@@ -178,6 +178,24 @@ class SlurmwebMetricsDB:
                 f"Unexpected result on metrics query {query}"
             ) from err
 
+    @staticmethod
+    def query_path(promql: str, time: int) -> str:
+        """Return path and parameters of Prometheus HTTP API instant query evaluated
+        at the given timestamp, relative to API base path."""
+        return f"query?query={urllib.parse.quote(promql, safe='')}&time={time}"
+
+    async def query(self, promql: str, time: int):
+        """Send PromQL instant query evaluated at the given timestamp (in seconds).
+        Return the list of series in result, possibly empty."""
+        query = self.query_path(promql, time)
+        json = await self._get(query)
+        try:
+            return json["data"]["result"]
+        except (KeyError, TypeError) as err:
+            raise SlurmwebMetricsDBError(
+                f"Unexpected result on metrics query {query}"
+            ) from err
+
     async def _request(self, id, params, query):
         json = await self._get(query)
 

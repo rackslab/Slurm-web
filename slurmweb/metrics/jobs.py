@@ -29,6 +29,23 @@ logger = logging.getLogger(__name__)
 # - gpu_memory: GPU memory usage in percent, averaged over allocated GPUs
 JOB_METRICS = ("cpu", "memory", "memory_allocated", "gpu", "gpu_memory")
 
+# Ordered list of values in summary of job resources usage, all in percent of
+# resources allocated to the job over its lifetime:
+# - cpu: average CPU usage
+# - memory_peak: highest memory usage
+# - memory_average: average memory usage
+# - gpu: average GPU usage, averaged over allocated GPUs
+# - gpu_memory_peak: highest GPU memory usage, averaged over allocated GPUs
+# - gpu_memory_average: average GPU memory usage, averaged over allocated GPUs
+JOB_METRICS_SUMMARY = (
+    "cpu",
+    "memory_peak",
+    "memory_average",
+    "gpu",
+    "gpu_memory_peak",
+    "gpu_memory_average",
+)
+
 # Maximum number of points per series in job metrics.
 JOB_METRICS_MAX_POINTS = 300
 # Minimal step between points in seconds, about the scrape interval of exporters.
@@ -123,6 +140,92 @@ class SlurmwebJobMetrics:
         )
         window = max(JOB_METRICS_MIN_WINDOW, step)
         return step, window
+
+    @classmethod
+    def summary_resolution(cls, start: int, end: int) -> t.Tuple[int, int]:
+        """Return duration and step in seconds of subqueries over the whole time
+        range between start and end timestamps. The step is the same as in range
+        queries of charts, so peak values match the charts, but it is restricted to
+        the duration so very short jobs still get at least one point."""
+        duration = max(1, end - start)
+        step, _ = cls.resolution(start, end)
+        return duration, min(step, duration)
+
+    def summary_promql(self, key: str, job: int, start: int, end: int) -> str:
+        """Return PromQL expression of instant query, evaluated at end timestamp,
+        which evaluates to a single series with the value of the given key of the
+        summary of resources usage by the job between start and end timestamps."""
+        if key not in JOB_METRICS_SUMMARY:
+            raise SlurmwebMetricsDBError(f"Unsupported job metrics summary {key}")
+        duration, step = self.summary_resolution(start, end)
+        if key == "cpu":
+            # CPU time counters of compute units start at zero with the job cgroup,
+            # then the average CPU usage is the CPU time consumed divided by the
+            # allocated CPUs and the time elapsed between the job start and the
+            # latest sample. Contrary to rate(), this does not depend on a range
+            # window and it works for jobs shorter than the scrape interval with a
+            # single sample. Elapsed time is filtered to positive values, in case
+            # the latest sample in lookback period precedes the job start.
+            selector = self._selector(job)
+            user = f"ceems_compute_unit_cpu_user_seconds_total{selector}"
+            system = f"ceems_compute_unit_cpu_system_seconds_total{selector}"
+            return (
+                f"sum(max_over_time({user}[{duration}s]) + "
+                f"max_over_time({system}[{duration}s])) / "
+                f"sum(max_over_time(ceems_compute_unit_cpus{selector}[{duration}s])) "
+                f"/ (max(timestamp({user})) - {start} > 0) * 100"
+            )
+        if key.startswith("memory_"):
+            # Ratio of the whole job memory used and allocated, as in memory chart
+            expression = (
+                f"{self.promql('memory', job, step)} / "
+                f"{self.promql('memory_allocated', job, step)} * 100"
+            )
+        elif key == "gpu":
+            expression = self.promql("gpu", job, step)
+        else:
+            expression = self.promql("gpu_memory", job, step)
+        function = "max_over_time" if key.endswith("_peak") else "avg_over_time"
+        return f"{function}(({expression})[{duration}s:{step}s])"
+
+    def summary(self, job: int, start: int, end: int) -> t.Dict[str, t.Optional[float]]:
+        """Return dict of resources usage summary values of the given job between
+        start and end timestamps in seconds, with keys of JOB_METRICS_SUMMARY.
+        Values are percentages of resources allocated to the job, or None when no
+        data is available for the job."""
+        results = asyncio_run(self._summary_requests(job, start, end))
+        return dict(zip(JOB_METRICS_SUMMARY, results))
+
+    async def _summary_requests(self, job, start, end):
+        return await asyncio.gather(
+            *[
+                self._summary_request(key, job, start, end)
+                for key in JOB_METRICS_SUMMARY
+            ]
+        )
+
+    async def _summary_request(self, key, job, start, end):
+        series = await self.db.query(self.summary_promql(key, job, start, end), end)
+        if not series:
+            return None
+        if len(series) > 1:
+            logger.warning(
+                "Unexpected %d series for job %s metrics summary %s, keeping the "
+                "first one",
+                len(series),
+                job,
+                key,
+            )
+        try:
+            value = float(series[0]["value"][1])
+        except (KeyError, IndexError, TypeError, ValueError) as err:
+            raise SlurmwebMetricsDBError(
+                f"Unexpected result on job {job} metrics summary {key} query"
+            ) from err
+        # Division by zero or missing values result in infinite or NaN values
+        if not math.isfinite(value):
+            return None
+        return value
 
     def request(
         self,
