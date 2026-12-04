@@ -10,7 +10,13 @@
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue'
 import { QuestionMarkCircleIcon } from '@heroicons/vue/20/solid'
 
-const { label, help } = defineProps<{ label: string; help: string }>()
+/* Position classes of the panel relative to the button, centered by default. They
+ * can be overridden to keep the panel inside its container. */
+const {
+  label,
+  help,
+  position = 'left-1/2 -translate-x-1/2'
+} = defineProps<{ label: string; help: string; position?: string }>()
 </script>
 
 <template>
@@ -30,7 +36,8 @@ const { label, help } = defineProps<{ label: string; help: string }>()
       leave-to-class="opacity-0 translate-y-1"
     >
       <PopoverPanel
-        class="absolute top-6 left-1/2 z-20 w-72 -translate-x-1/2 rounded-lg bg-white p-4 text-sm font-normal text-gray-600 shadow-lg ring-1 ring-gray-900/5 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-100/10"
+        :class="position"
+        class="absolute top-6 z-20 w-72 rounded-lg bg-white p-4 text-sm font-normal text-gray-600 shadow-lg ring-1 ring-gray-900/5 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-100/10"
       >
         <p class="mb-1 font-semibold text-gray-900 dark:text-gray-100">{{ label }}</p>
         <p class="leading-relaxed">{{ help }}</p>
