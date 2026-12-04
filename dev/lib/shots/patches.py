@@ -20,7 +20,7 @@ import math
 import random
 import re
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any, Callable, ClassVar
 
 import jinja2
 import markdown
@@ -44,6 +44,8 @@ class Patch:
     scope: str
     method: str
     path: str
+    # True when the patch provides the whole response, recorded or not
+    provides: ClassVar[bool] = False
 
     def bind(self, dataset) -> None:
         """Give the patch access to the dataset, to read other responses."""
@@ -88,6 +90,7 @@ class StaticPatch(Patch):
     content_type: str = "application/octet-stream"
     content: bytes = b""
     status: int = 200
+    provides = True
 
     def apply(self, key: RequestKey, response: Response | None) -> Response | None:
         return self.status, self.content_type, self.content
@@ -503,6 +506,59 @@ class JobMetricsPatch(Patch):
         return status, content_type, json.dumps(data).encode()
 
 
+def _average(values: list[float]) -> float | None:
+    return sum(values) / len(values) if values else None
+
+
+@dataclass
+class JobMetricsSummaryPatch(Patch):
+    """Respond to jobs metrics summary requests with values computed from the
+    synthetic jobs metrics of the job, so the summary is consistent with the
+    charts. The summary is not recorded in dataset."""
+
+    cluster: str = ""
+    provides = True
+
+    def apply(self, key: RequestKey, response: Response | None) -> Response | None:
+        # Synthetic metrics of the whole job, as displayed in charts
+        metrics_key = RequestKey(
+            key.identity,
+            SCOPE_GATEWAY,
+            "GET",
+            key.path.removesuffix("/summary"),
+            key.query,
+        )
+        found = self.dataset.lookup(metrics_key)
+        if found is None:
+            return None
+        metrics = JobMetricsPatch(SCOPE_GATEWAY, "GET", metrics_key.path, self.cluster)
+        metrics.bind(self.dataset)
+        _, content_type, body = metrics.apply(
+            metrics_key, (200, "application/json", found[1])
+        )
+        data = json.loads(body)
+
+        def values(metric: str) -> list[float]:
+            return [value for _, value in data.get(metric) or []]
+
+        allocated = dict(data.get("memory_allocated") or [])
+        memory = [
+            value / allocated[timestamp] * 100
+            for timestamp, value in data.get("memory") or []
+            if allocated.get(timestamp)
+        ]
+        gpu_memory = values("gpu_memory")
+        summary = {
+            "cpu": _average(values("cpu")),
+            "memory_peak": max(memory, default=None),
+            "memory_average": _average(memory),
+            "gpu": _average(values("gpu")),
+            "gpu_memory_peak": max(gpu_memory, default=None),
+            "gpu_memory_average": _average(gpu_memory),
+        }
+        return 200, content_type, json.dumps(summary).encode()
+
+
 def fake_job_metrics(cluster: str) -> JobMetricsPatch:
     """Replace values of jobs metrics with a plausible synthetic usage of
     resources over the whole job time range. Jobs of development clusters load
@@ -510,6 +566,18 @@ def fake_job_metrics(cluster: str) -> JobMetricsPatch:
     collected some time after their start."""
     return JobMetricsPatch(
         SCOPE_GATEWAY, "GET", rf"/api/agents/{cluster}/job/\d+/metrics", cluster
+    )
+
+
+def fake_job_metrics_summary(cluster: str) -> JobMetricsSummaryPatch:
+    """Respond to jobs metrics summary requests with values computed from the
+    synthetic jobs metrics of the job (see fake_job_metrics()), without
+    recording."""
+    return JobMetricsSummaryPatch(
+        SCOPE_GATEWAY,
+        "GET",
+        rf"/api/agents/{cluster}/job/\d+/metrics/summary",
+        cluster,
     )
 
 
@@ -530,9 +598,7 @@ def no_login_message() -> StaticPatch:
 def provided(patches: list[Patch], key: RequestKey) -> bool:
     """Return True if a patch provides the whole response of the request, which
     then does not need to be recorded."""
-    return any(
-        isinstance(patch, StaticPatch) and patch.matches(key) for patch in patches
-    )
+    return any(patch.provides and patch.matches(key) for patch in patches)
 
 
 def flatten(patches: list) -> list[Patch]:

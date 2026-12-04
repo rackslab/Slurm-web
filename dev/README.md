@@ -400,8 +400,10 @@ Main `Shot` methods:
 Patches (`dev/lib/shots/patches.py`) modify backend responses served to the
 page, without changing the dataset: `node_state()`, `config()`,
 `branding(theme)`, `login_message(markdown)`, `no_login_message()`,
-`fake_history(cluster, metric, period, keep)`, `fake_job_metrics(cluster)` and
-`json_patch()` for other cases. The version in `/config.json` is always set to
+`fake_history(cluster, metric, period, keep)`, `fake_job_metrics(cluster)`,
+`fake_job_metrics_summary(cluster)` and `json_patch()` for other cases. The
+summary of jobs metrics is computed from the synthetic jobs metrics, it is not
+recorded. The version in `/config.json` is always set to
 the current project version, or to the version given to `render` with
 `--app-version` (ex: before the version is bumped for a release).
 

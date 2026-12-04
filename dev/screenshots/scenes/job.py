@@ -11,7 +11,7 @@ is opened by clicking the first row of the jobs list with some filters, so the
 job comes from the dataset.
 """
 
-from shots.patches import fake_job_metrics
+from shots.patches import fake_job_metrics, fake_job_metrics_summary
 from shots.prepare import MULTINODE_JOB
 from shots.registry import scene
 from shots.shot import Shot
@@ -26,8 +26,9 @@ COMPLETED_GPU_JOBS = "/nova/jobs/past?states=completed&partitions=gpu"
 MULTINODE_JOBS = f"/nova/jobs?states=running&name={MULTINODE_JOB}"
 # Minimal number of GPUs of the job
 MIN_GPUS = 3
-# Jobs of development clusters load just sleep: metrics values are synthetic.
-METRICS = [fake_job_metrics("nova")]
+# Jobs of development clusters load just sleep: metrics values are synthetic,
+# and the summary of metrics is computed from these synthetic values.
+METRICS = [fake_job_metrics("nova"), fake_job_metrics_summary("nova")]
 
 
 def open_job(shot: Shot, jobs: str, min_gpus: int = 0) -> None:
@@ -60,7 +61,7 @@ def open_metric(shot: Shot, metric: str) -> None:
     shot.click(chart.locator("[data-testid=job-metric-fullscreen]"))
 
 
-@scene("job_status", viewport=(1280, 1042))
+@scene("job_status", viewport=(1280, 1042), patches=[fake_job_metrics_summary("nova")])
 def job_status(shot: Shot) -> bytes:
     """Details and progress of a running GPU job."""
     open_job(shot, GPU_JOBS)
