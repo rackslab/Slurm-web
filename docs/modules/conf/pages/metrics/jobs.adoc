@@ -13,6 +13,30 @@ metrics collected by CEEMS exporter on compute nodes. The charts cover
 the whole job lifetime, from its start time to its end time, or now for running
 jobs. For requeued jobs, the charts cover the run selected in job details page.
 
+Above the charts, a row of gauges summarizes the resources usage of the job over
+its whole lifetime, in percentage of the resources allocated to the job, to see
+at a glance whether the job uses what it requested:
+
+* _CPU_: average usage of allocated CPUs, computed as the CPU time consumed by
+  the job processes (user and system) divided by the number of allocated CPUs
+  and the time elapsed since the job start. It does not depend on a rate window,
+  so it is also available for very short jobs.
+* _Memory peak_: highest memory used by the job, summed over all its nodes, in
+  percentage of memory allocated to the job, with the average over the job
+  lifetime drawn as a thin inner arc. The peak matters most, as memory must be
+  requested for the peak.
+* _GPU_: average usage of allocated GPUs, only for jobs with allocated GPUs.
+* _GPU memory peak_: highest usage of allocated GPUs memory, with the average
+  over the job lifetime drawn as a thin inner arc, only for jobs with allocated
+  GPUs.
+
+Memory and GPU values are computed on the same series as the charts, then the
+peaks match the highest points of the charts. Help popovers explain how every
+value is computed. The values cover the job from its start to its end, or to
+now for running jobs, in which case they are refreshed with the charts. For
+requeued jobs, they cover the run selected in job details page. When no metrics
+are available in Prometheus for the job, the gauges report _No data_.
+
 Every chart can be opened in fullscreen view. In this view, the _Options_ pane
 permits to display metrics per node (CPU and memory charts) or per GPU (GPU
 charts) instead of the job aggregate, to select the nodes or GPUs to display,
