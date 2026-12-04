@@ -4,6 +4,7 @@ import { useRuntimeStore } from '@/stores/runtime'
 import { init_plugins, getMockClusterDataPoller } from '../../lib/common'
 import JobMetricsCharts from '@/components/job/JobMetricsCharts.vue'
 import JobMetricChart from '@/components/job/JobMetricChart.vue'
+import JobMetricsSummary from '@/components/job/JobMetricsSummary.vue'
 import ErrorAlert from '@/components/ErrorAlert.vue'
 import jobRunning from '../../assets/job-running.json'
 import jobGpusRunning from '../../assets/job-gpus-running.json'
@@ -34,7 +35,9 @@ function setClusterJobMetrics(jobs: boolean) {
 
 function mountCharts(job: unknown, run?: number) {
   return mount(JobMetricsCharts, {
-    props: { cluster: 'foo', id: 1234, job: job as SlurmJobDetail, run }
+    props: { cluster: 'foo', id: 1234, job: job as SlurmJobDetail, run },
+    // Summary polls its own data, it is tested separately.
+    global: { stubs: { JobMetricsSummary: true } }
   })
 }
 
@@ -59,6 +62,15 @@ describe('JobMetricsCharts.vue', () => {
       job: 1234,
       run: 1
     })
+  })
+  test('display summary of the selected run above charts', () => {
+    const wrapper = mountCharts(jobGpusRunning, 2)
+    const summary = wrapper.findComponent(JobMetricsSummary)
+    expect(summary.exists()).toBe(true)
+    expect(summary.props()).toEqual({ cluster: 'foo', id: 1234, job: jobGpusRunning, run: 2 })
+    // Summary is rendered before the charts
+    const html = wrapper.html()
+    expect(html.indexOf('job-metrics-summary-stub')).toBeLessThan(html.indexOf('job-metric-cpu'))
   })
   test('display all charts for job with GPU', () => {
     const wrapper = mountCharts(jobGpusRunning)

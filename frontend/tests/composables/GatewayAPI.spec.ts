@@ -145,6 +145,12 @@ describe('requestClusterAPI', () => {
     expect(mockRestAPI.get).toHaveBeenCalledWith('/agents/foo/job/42/metrics?run=1')
   })
 
+  test('requests job metrics summary cluster API with query parameter', async () => {
+    mockRestAPI.get.mockResolvedValue({})
+    await requestClusterAPI(useGatewayAPI(), 'job_metrics_summary', 'foo', { job: 42, run: 2 })
+    expect(mockRestAPI.get).toHaveBeenCalledWith('/agents/foo/job/42/metrics/summary?run=2')
+  })
+
   test('returns result of cluster API', async () => {
     mockRestAPI.get.mockResolvedValue([{ name: 'cn1' }])
     expect(await requestClusterAPI(useGatewayAPI(), 'nodes', 'foo')).toStrictEqual([
@@ -188,5 +194,25 @@ describe('job_metrics', () => {
     mockRestAPI.get.mockResolvedValue({})
     await useGatewayAPI().job_metrics('foo', { job: 42, detail: false, end: 2000 })
     expect(mockRestAPI.get).toHaveBeenCalledWith('/agents/foo/job/42/metrics?end=2000')
+  })
+})
+
+describe('job_metrics_summary', () => {
+  afterEach(() => {
+    vi.clearAllMocks()
+  })
+
+  test('requests job metrics summary of latest run', async () => {
+    mockRestAPI.get.mockResolvedValue({ cpu: 12.5 })
+    expect(await useGatewayAPI().job_metrics_summary('foo', { job: 42 })).toStrictEqual({
+      cpu: 12.5
+    })
+    expect(mockRestAPI.get).toHaveBeenCalledWith('/agents/foo/job/42/metrics/summary')
+  })
+
+  test('requests job metrics summary of run', async () => {
+    mockRestAPI.get.mockResolvedValue({})
+    await useGatewayAPI().job_metrics_summary('foo', { job: 42, run: 1 })
+    expect(mockRestAPI.get).toHaveBeenCalledWith('/agents/foo/job/42/metrics/summary?run=1')
   })
 })
