@@ -10,6 +10,7 @@ import { init_plugins, getMockClusterDataPoller } from '../lib/common'
 import jobRunning from '../assets/job-running.json'
 import jobGpusRunning from '../assets/job-gpus-running.json'
 import jobRequeued from '../assets/job-requeued.json'
+import jobCompleted from '../assets/job-completed.json'
 import jobMetrics from '../assets/job-metrics.json'
 import jobMetricsDetail from '../assets/job-metrics-detail.json'
 import JobMetricSettingsPane from '@/components/job/JobMetricSettingsPane.vue'
@@ -77,6 +78,25 @@ describe('JobMetricView.vue', () => {
     mockMetricsDataPoller.data.value = jobMetrics
     mockMetricsDataPoller.loaded.value = true
     mockMetricsDataPoller.unable.value = false
+    vi.mocked(mockJobDataPoller.pause).mockClear()
+  })
+  test('pause polling of finished job once loaded', () => {
+    mountView('memory', jobCompleted)
+    expect(mockJobDataPoller.pause).toHaveBeenCalledOnce()
+  })
+  test('pause polling of job once it is finished', async () => {
+    mountView('memory')
+    expect(mockJobDataPoller.pause).not.toHaveBeenCalled()
+    // Job terminated 1 hour ago
+    const end = Math.floor(Date.now() / 1000) - 3600
+    mockJobDataPoller.data.value = {
+      ...jobGpusRunning,
+      time: { ...jobGpusRunning.time, end }
+    } as unknown as SlurmJobDetail
+    await nextTick()
+    // Views mounted by previous tests share the mocked poller, pause can be called
+    // by their watchers as well.
+    expect(mockJobDataPoller.pause).toHaveBeenCalled()
   })
   test('display chart of metric in fullscreen', () => {
     const wrapper = mountView('memory')
