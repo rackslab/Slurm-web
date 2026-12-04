@@ -17,7 +17,12 @@ import {
 } from '@heroicons/vue/24/outline'
 import { useClusterDataPoller } from '@/composables/DataPoller'
 import { useRuntimeStore } from '@/stores/runtime'
-import { isJobMetricChartId, useJobMetricsCharts } from '@/composables/JobMetricsCharts'
+import {
+  isJobMetricChartId,
+  JOB_METRICS_POLLING_INTERVAL,
+  jobMetricsFinished,
+  useJobMetricsCharts
+} from '@/composables/JobMetricsCharts'
 import type {
   JobMetricChartDefinition,
   JobMetricKind,
@@ -110,7 +115,9 @@ const relative = computed({
   set: (value: boolean) => updateSettings({ relative: value })
 })
 
-const job = useClusterDataPoller<SlurmJobDetail>(cluster, 'job', 5000, id)
+/* The job is polled for its time range, which ends now until the job is
+ * terminated, and its runs, at the interval of metrics. */
+const job = useClusterDataPoller<SlurmJobDetail>(cluster, 'job', JOB_METRICS_POLLING_INTERVAL, id)
 
 /* All runs of the job (more than one when the job has been requeued), sorted by
  * submission time. The latest run is the last item. */
@@ -119,6 +126,18 @@ const runs = computed((): SlurmJobDetail[] => {
   const { previous_runs, ...latest } = job.data.value
   return [...(previous_runs ?? []), latest]
 })
+
+/* Job does not change anymore once its latest run is finished, stop polling it
+ * once loaded, along with its metrics. */
+watch(
+  () => job.data.value,
+  () => {
+    if (job.loaded.value && jobMetricsFinished(runs.value.at(-1))) {
+      job.pause()
+    }
+  },
+  { immediate: true }
+)
 
 /* Run of requeued job selected in settings, kept until the job is loaded. Once
  * loaded, the latest run is selected (undefined) when the run is not a previous run
