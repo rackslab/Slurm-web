@@ -46,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   endpoints to proxy job control requests to agents (#282).
 - gateway: Add `/api/agents/<cluster>/job/<id>/metrics` endpoint to proxy jobs
   metrics requests to agents (#288).
+- gateway: Add `/api/agents/<cluster>/job/<id>/metrics/summary` endpoint to
+  proxy jobs metrics summary requests to agents (#288).
 - front:
   - Support `jobs-coord-view` and `jobs-past-coord-view` permissions in jobs
     menu, scope toggles and node jobs (#260).

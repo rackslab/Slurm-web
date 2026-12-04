@@ -292,6 +292,12 @@ def job_metrics(cluster: str, job: int):
 
 @check_jwt
 @validate_cluster
+def job_metrics_summary(cluster: str, job: int):
+    return proxy_agent(cluster, f"job/{job}/metrics/summary", request.token)
+
+
+@check_jwt
+@validate_cluster
 def nodes(cluster: str):
     return proxy_agent(cluster, "nodes", request.token)
 

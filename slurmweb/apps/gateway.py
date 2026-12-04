@@ -147,6 +147,10 @@ class SlurmwebAppGateway(SlurmwebWebApp, RFLTokenizedWebApp):
         SlurmwebAppRoute(
             "/api/agents/<cluster>/job/<int:job>/metrics", views.job_metrics
         ),
+        SlurmwebAppRoute(
+            "/api/agents/<cluster>/job/<int:job>/metrics/summary",
+            views.job_metrics_summary,
+        ),
         SlurmwebAppRoute("/api/agents/<cluster>/job/<int:job>", views.job),
         SlurmwebAppRoute(
             "/api/agents/<cluster>/job/<int:job>/cancel",
