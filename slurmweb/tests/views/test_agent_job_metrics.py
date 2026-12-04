@@ -10,7 +10,11 @@ import urllib.parse
 
 from slurmweb.version import get_version
 from slurmweb.errors import SlurmwebMetricsDBError
-from slurmweb.metrics.jobs import JOB_METRICS, SlurmwebJobMetrics
+from slurmweb.metrics.jobs import (
+    JOB_METRICS,
+    JOB_METRICS_SUMMARY,
+    SlurmwebJobMetrics,
+)
 
 from ..lib.agent import TestAgentBase, ModifyActionsInPolicy
 from ..lib.utils import load_json_asset, mock_prometheus_response
@@ -388,6 +392,92 @@ class TestAgentJobMetricsRequest(TestAgentBase):
             response = self.client.get(f"/v{get_version()}/job/42/metrics")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json, {metric: [] for metric in JOB_METRICS})
+
+
+class TestAgentJobMetricsSummaryRequest(TestAgentBase):
+    def setUp(self):
+        self.setup_client(metrics=True, jobs_metrics=True)
+
+    def tearDown(self):
+        self.app.metrics_collector.unregister()
+
+    def request_summary(self, job, summary=None, query=""):
+        with mock.patch.object(
+            self.app.slurmrestd, "job", return_value=job
+        ), mock.patch.object(
+            self.app.job_metrics, "summary", return_value=summary
+        ) as mock_summary:
+            response = self.client.get(
+                f"/v{get_version()}/job/42/metrics/summary{query}"
+            )
+        return response, mock_summary
+
+    def requeued_job(self):
+        # Requeued job with two previous runs before the latest run.
+        job = fake_job(5000, 6000)
+        job["previous_runs"] = [fake_job(1000, 2000), fake_job(3000, 4000)]
+        return job
+
+    def test_summary_completed(self):
+        summary = {key: 12.5 for key in JOB_METRICS_SUMMARY}
+        response, mock_summary = self.request_summary(fake_job(1000, 2000), summary)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json, summary)
+        mock_summary.assert_called_once_with(42, 1000, 2000)
+
+    def test_summary_null_values(self):
+        summary = {key: None for key in JOB_METRICS_SUMMARY}
+        response, _ = self.request_summary(fake_job(1000, 2000), summary)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json, summary)
+
+    def test_summary_run(self):
+        for run, (start, end) in enumerate(
+            [(1000, 2000), (3000, 4000), (5000, 6000)], start=1
+        ):
+            response, mock_summary = self.request_summary(
+                self.requeued_job(), {}, f"?run={run}"
+            )
+            self.assertEqual(response.status_code, 200)
+            mock_summary.assert_called_once_with(42, start, end)
+
+    def test_summary_permission_denied(self):
+        # Permission to view jobs is not enough, jobs-metrics-view is required.
+        with ModifyActionsInPolicy(self.app.policy, "user", remove="jobs-metrics-view"):
+            with self.assertLogs("slurmweb", level="WARNING"):
+                response, mock_summary = self.request_summary(fake_job(1000, 2000), {})
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(
+            response.json["description"], "Access to jobs metrics not permitted"
+        )
+        mock_summary.assert_not_called()
+
+    def test_summary_db_error(self):
+        with mock.patch.object(
+            self.app.slurmrestd, "job", return_value=fake_job(1000, 2000)
+        ), mock.patch.object(
+            self.app.job_metrics,
+            "summary",
+            side_effect=SlurmwebMetricsDBError("metrics error"),
+        ):
+            with self.assertLogs("slurmweb", level="WARNING") as cm:
+                response = self.client.get(f"/v{get_version()}/job/42/metrics/summary")
+        self.assertEqual(response.status_code, 500)
+        self.assertEqual(response.json["description"], "metrics error")
+        self.assertEqual(cm.output, ["WARNING:slurmweb.views.agent:metrics error"])
+
+    @mock.patch("slurmweb.metrics.db.aiohttp.ClientSession.get")
+    def test_summary_no_data(self, mock_get):
+        # Prometheus returns empty results for all values, eg. when the job is too
+        # old for Prometheus retention.
+        _, mock_get.return_value = mock_prometheus_response("unknown-metric")
+        with mock.patch.object(
+            self.app.slurmrestd, "job", return_value=fake_job(1000, 2000)
+        ):
+            response = self.client.get(f"/v{get_version()}/job/42/metrics/summary")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json, {key: None for key in JOB_METRICS_SUMMARY})
+        self.assertEqual(mock_get.call_count, len(JOB_METRICS_SUMMARY))
 
 
 class TestAgentJobMetricsRequestNoExporter(TestAgentBase):
