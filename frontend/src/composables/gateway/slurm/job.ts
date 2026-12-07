@@ -8,7 +8,7 @@
 
 import type { JobSortCriterion, JobSortOrder } from '@/stores/runtime/jobs'
 import { countGPUFromAllocatedTRES } from '@/composables/gateway/slurm/gres'
-import { compareSlurmOptionalNumber } from '@/composables/gateway/slurm/numbers'
+import { compareNumbers, compareSlurmOptionalNumber } from '@/composables/gateway/slurm/numbers'
 import type { SlurmJob, SlurmJobGPUFields } from '@/composables/gateway/slurm/types'
 
 export function compareJobs(
@@ -36,9 +36,11 @@ export function compareJobs(
   } else if (sort == 'priority') {
     return compareSlurmOptionalNumber(a.priority, b.priority, order)
   } else if (sort == 'resources') {
-    const cmp = compareSlurmOptionalNumber(a.node_count, b.node_count, order)
-    if (cmp) return cmp
-    return compareSlurmOptionalNumber(a.cpus, b.cpus, order)
+    const nodeCmp = compareSlurmOptionalNumber(a.node_count, b.node_count, order)
+    if (nodeCmp) return nodeCmp
+    const cpuCmp = compareSlurmOptionalNumber(a.cpus, b.cpus, order)
+    if (cpuCmp) return cpuCmp
+    return compareNumbers(jobResourcesGPU(a).count, jobResourcesGPU(b).count, order)
   } else {
     if (a.job_id > b.job_id) {
       return order == 'asc' ? 1 : -1

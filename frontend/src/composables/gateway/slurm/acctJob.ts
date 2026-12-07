@@ -8,7 +8,7 @@
 
 import type { JobSortCriterion, JobSortOrder } from '@/stores/runtime/jobs'
 import { countGPUFromAllocatedTRES } from '@/composables/gateway/slurm/gres'
-import { compareSlurmOptionalNumber } from '@/composables/gateway/slurm/numbers'
+import { compareNumbers, compareSlurmOptionalNumber } from '@/composables/gateway/slurm/numbers'
 import { extractSlurmTRESResources } from '@/composables/gateway/slurm/tres'
 import type { SlurmAcctJob } from '@/composables/gateway/slurm/types'
 
@@ -41,21 +41,11 @@ export function compareAcctJobs(
   } else if (sort == 'resources') {
     const aRes = acctJobResources(a)
     const bRes = acctJobResources(b)
-    if (aRes.node > bRes.node) {
-      return order == 'asc' ? 1 : -1
-    }
-    if (aRes.node < bRes.node) {
-      return order == 'asc' ? -1 : 1
-    }
-    const aCpus = aRes.cpu >= 0 ? aRes.cpu : 0
-    const bCpus = bRes.cpu >= 0 ? bRes.cpu : 0
-    if (aCpus > bCpus) {
-      return order == 'asc' ? 1 : -1
-    }
-    if (aCpus < bCpus) {
-      return order == 'asc' ? -1 : 1
-    }
-    return 0
+    const nodeCmp = compareNumbers(aRes.node, bRes.node, order)
+    if (nodeCmp) return nodeCmp
+    const cpuCmp = compareNumbers(Math.max(aRes.cpu, 0), Math.max(bRes.cpu, 0), order)
+    if (cpuCmp) return cpuCmp
+    return compareNumbers(acctJobAllocatedGPU(a), acctJobAllocatedGPU(b), order)
   } else if (sort == 'end') {
     const aEnd = endTimestamp(a)
     const bEnd = endTimestamp(b)

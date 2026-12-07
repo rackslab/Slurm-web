@@ -41,6 +41,19 @@ export function compareSlurmOptionalNumber(
   return 0
 }
 
+/* Compare two plain numbers.
+ * Return 0 if equal. On ascending order, return 1 if a is over b else -1.
+ * Values are inverted in descending order. */
+export function compareNumbers(a: number, b: number, order: JobSortOrder): number {
+  if (a > b) {
+    return order == 'asc' ? 1 : -1
+  }
+  if (a < b) {
+    return order == 'asc' ? -1 : 1
+  }
+  return 0
+}
+
 export function renderSlurmOptionalNumber(optionalNumber: SlurmOptionalNumber): string {
   if (!optionalNumber.set) {
     return '-'
