@@ -220,6 +220,49 @@ describe('compareJobs', () => {
     expect(compareJobs(jobA, jobB, 'resources', 'asc')).toBe(0)
     expect(compareJobs(jobA, jobB, 'resources', 'desc')).toBe(0)
   })
+  function gpuJob(cpus: number, gresDetail: string[]) {
+    const job = { ...jobs[1] }
+    job.node_count = { set: true, infinite: false, number: 1 }
+    job.cpus = { set: true, infinite: false, number: cpus }
+    job.gres_detail = gresDetail
+    return job
+  }
+  test('compare sort by resources gpus number', () => {
+    const jobA = gpuJob(4, ['gpu:2'])
+    const jobB = gpuJob(4, ['gpu:4'])
+    // A < B
+    expect(compareJobs(jobA, jobB, 'resources', 'asc')).toBe(-1)
+    expect(compareJobs(jobA, jobB, 'resources', 'desc')).toBe(1)
+  })
+  test('compare sort by resources gpus none', () => {
+    const jobA = gpuJob(4, ['gpu:1'])
+    const jobB = gpuJob(4, [])
+    // A > B
+    expect(compareJobs(jobA, jobB, 'resources', 'asc')).toBe(1)
+    expect(compareJobs(jobA, jobB, 'resources', 'desc')).toBe(-1)
+  })
+  test('compare sort by resources gpus number equal', () => {
+    const jobA = gpuJob(4, ['gpu:h100:2(IDX:0-1)'])
+    const jobB = gpuJob(4, ['gpu:2'])
+    expect(compareJobs(jobA, jobB, 'resources', 'asc')).toBe(0)
+    expect(compareJobs(jobA, jobB, 'resources', 'desc')).toBe(0)
+  })
+  test('compare sort by resources gpus with cpus number', () => {
+    const jobA = gpuJob(8, ['gpu:1'])
+    const jobB = gpuJob(4, ['gpu:4'])
+    // A > B (GPUs ignored)
+    expect(compareJobs(jobA, jobB, 'resources', 'asc')).toBe(1)
+    expect(compareJobs(jobA, jobB, 'resources', 'desc')).toBe(-1)
+  })
+  test('compare sort by resources gpus requested', () => {
+    const jobA = gpuJob(4, [])
+    const jobB = gpuJob(4, [])
+    jobA.tres_per_node = 'gres/gpu:2'
+    jobB.tres_per_node = 'gres/gpu:1'
+    // A > B
+    expect(compareJobs(jobA, jobB, 'resources', 'asc')).toBe(1)
+    expect(compareJobs(jobA, jobB, 'resources', 'desc')).toBe(-1)
+  })
 })
 describe('jobAllocatedGPU', () => {
   // test specific values

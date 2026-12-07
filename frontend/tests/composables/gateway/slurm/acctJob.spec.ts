@@ -72,6 +72,24 @@ describe('compareAcctJobs resources', () => {
     expect(compareAcctJobs(a, b, 'resources', 'asc')).toBe(-1)
     expect(compareAcctJobs(b, a, 'resources', 'asc')).toBe(1)
   })
+  test('sort by GPU when node and cpu are equal', () => {
+    const a = acctJobFixture()
+    const b = acctJobFixture()
+    b.job_id = 2
+    a.tres.allocated.push({ type: 'gres', name: 'gpu', id: 1001, count: 2 })
+    b.tres.allocated.push({ type: 'gres', name: 'gpu', id: 1001, count: 4 })
+    expect(compareAcctJobs(a, b, 'resources', 'asc')).toBe(-1)
+    expect(compareAcctJobs(a, b, 'resources', 'desc')).toBe(1)
+  })
+  test('cpu takes precedence over GPU', () => {
+    const a = acctJobFixture()
+    const b = acctJobFixture()
+    b.job_id = 2
+    a.tres.allocated[0].count = 16
+    b.tres.allocated.push({ type: 'gres', name: 'gpu', id: 1001, count: 4 })
+    expect(compareAcctJobs(a, b, 'resources', 'asc')).toBe(1)
+    expect(compareAcctJobs(a, b, 'resources', 'desc')).toBe(-1)
+  })
 })
 
 describe('compareAcctJobs end', () => {
