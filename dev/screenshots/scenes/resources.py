@@ -13,8 +13,21 @@ from shots.registry import scene
 from shots.shot import Shot
 
 
+# The emulated cluster does not keep nodes states set by administrators: nodes
+# with issues are patched, in all scenes of titan racks so they are shown
+# consistently in all screenshots.
+NODES_ISSUES = [
+    node_state("titan", "cn055", ["IDLE", "DRAIN"], "ECC memory error"),
+    node_state("titan", "cn083", ["DOWN"], "CPU dead"),
+    node_state("titan", "cn093", ["IDLE", "DRAIN"], "ECC memory error"),
+]
+
+# Nodes names are hidden in racks diagrams, as they are hardly readable in
+# screenshots scaled down in documentation.
+HIDE_NODES_NAMES = {"showNodeNames": False}
+
 # Hovered node, drained to show both node and allocation states in the tooltip
-HOVERED_NODE = "cn051"
+HOVERED_NODE = "cn093"
 
 
 def node_position(shot: Shot, canvas: Locator, node: str) -> tuple[float, float]:
@@ -62,10 +75,7 @@ def node_position(shot: Shot, canvas: Locator, node: str) -> tuple[float, float]
     return tuple(position)
 
 
-@scene(
-    "nodes_hovering",
-    patches=[node_state("titan", HOVERED_NODE, ["IDLE", "DRAIN"], "ECC memory error")],
-)
+@scene("nodes_hovering", patches=NODES_ISSUES, storage=HIDE_NODES_NAMES)
 def nodes_hovering(shot: Shot) -> bytes:
     """Tooltip of a node hovered in the racks diagram."""
     shot.goto("/titan/resources")
@@ -125,7 +135,7 @@ def move_camera_3d(shot: Shot, rotation: float, zoom: float) -> None:
     shot.settle(delay=1000)
 
 
-@scene("cores_3d", viewport=(1316, 856))
+@scene("cores_3d", viewport=(1316, 856), patches=NODES_ISSUES)
 def cores_3d(shot: Shot) -> bytes:
     """3D view of the racks with cores allocation."""
     shot.goto("/titan/resources/3d/cores")
@@ -147,25 +157,21 @@ def responsive_smartphone(shot: Shot) -> bytes:
 
 @scene(
     "nodes_issues",
-    viewport=(1440, 1000),
-    # The emulated cluster does not keep nodes states set by administrators:
-    # nodes with issues are patched.
-    patches=[
-        node_state("titan", "cn021", ["IDLE", "DRAIN"], "ECC memory error"),
-        node_state("titan", "cn055", ["IDLE", "DRAIN"], "ECC memory error"),
-        node_state("titan", "cn099", ["DOWN"], "CPU dead"),
-    ],
+    viewport=(1440, 1060),
+    patches=NODES_ISSUES,
 )
 def nodes_issues(shot: Shot) -> bytes:
     """Nodes filtered on issues states."""
     shot.goto("/titan/resources?states=drain,down,fail,error")
-    return shot.clip("main", size=(1138, 835), anchor="top-left", offset=(1, 82))
+    return shot.clip("main", size=(1138, 892), anchor="top-left", offset=(1, 82))
 
 
 @scene(
     "{mode}_tablet",
     params={"mode": ["nodes", "cores"]},
     viewport=(1076, 797),
+    patches=NODES_ISSUES,
+    storage=HIDE_NODES_NAMES,
 )
 def diagram_tablet(shot: Shot, mode: str) -> bytes:
     """Racks diagram in fullscreen on a tablet, in nodes and cores modes."""
@@ -176,7 +182,12 @@ def diagram_tablet(shot: Shot, mode: str) -> bytes:
 
 # Ratio of the monitor screen in nodes fullscreen assembly
 # (assets/screenshots/assemblies/slurm-web_nodes_fullscreen.svg).
-@scene("nodes_monitor", viewport=(1920, 1087))
+@scene(
+    "nodes_monitor",
+    viewport=(1920, 1087),
+    patches=NODES_ISSUES,
+    storage=HIDE_NODES_NAMES,
+)
 def nodes_monitor(shot: Shot) -> bytes:
     """Racks diagram in fullscreen on a large monitor."""
     shot.goto("/titan/resources/diagram/nodes")

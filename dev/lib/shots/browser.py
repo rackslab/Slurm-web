@@ -136,7 +136,8 @@ class Browser:
         return Shot(self, scene, context, page, tracker)
 
     def _bootstrap(self, context: BrowserContext, scene: Scene) -> None:
-        """Force the font and open the identity session in local storage."""
+        """Force the font, open the identity session and set entries of the scene
+        in local storage."""
         context.add_init_script(
             "document.addEventListener('DOMContentLoaded', () => {"
             "  const style = document.createElement('style');"
@@ -145,15 +146,19 @@ class Browser:
             "  document.head.appendChild(style);"
             "});"
         )
-        if scene.identity == LOGGED_OUT:
+        storage = {key: json.dumps(value) for key, value in scene.storage.items()}
+        if scene.identity != LOGGED_OUT:
+            identity = self.identities[scene.identity]
+            storage.update(
+                {
+                    "token": identity.token or "recorded-session",
+                    "username": identity.login,
+                    "fullname": identity.fullname,
+                    "groups": json.dumps(identity.groups),
+                }
+            )
+        if not storage:
             return
-        identity = self.identities[scene.identity]
-        storage = {
-            "token": identity.token or "recorded-session",
-            "username": identity.login,
-            "fullname": identity.fullname,
-            "groups": json.dumps(identity.groups),
-        }
         context.add_init_script(
             f"if (window.location.origin === {json.dumps(self.frontend)}) {{"
             f"  for (const [key, value] of Object.entries({json.dumps(storage)})) {{"

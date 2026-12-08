@@ -166,12 +166,19 @@ def version(value: str | None = None) -> JsonPatch:
 def node_state(
     cluster: str, node: str, states: list[str], reason: str = ""
 ) -> list[Patch]:
-    """Set state and reason of a node in nodes list and node details."""
+    """Set state and reason of a node in nodes list and node details. Without
+    ALLOCATED or MIXED state, the CPUs of the node are released, so cores
+    allocation is consistent with the state."""
+    allocated = "ALLOCATED" in states or "MIXED" in states
 
     def update(item: dict) -> None:
         if item.get("name") == node:
             item["state"] = states
             item["reason"] = reason
+            if not allocated and "alloc_cpus" in item:
+                item["alloc_cpus"] = 0
+                if "alloc_idle_cpus" in item:
+                    item["alloc_idle_cpus"] = item.get("cpus", 0)
 
     def update_list(data: list) -> None:
         for item in data:

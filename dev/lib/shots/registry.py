@@ -38,6 +38,9 @@ class Scene:
     mobile: bool = False
     dark: bool = False
     patches: list = field(default_factory=list)
+    # Entries set in local storage of the frontend before the page is loaded
+    # (ex: user settings), values are encoded in JSON.
+    storage: dict[str, Any] = field(default_factory=dict)
     # Regular expressions of paths of polled requests whose successive
     # responses are recorded and replayed in sequence (ex: to display trends)
     sequences: list[str] = field(default_factory=list)

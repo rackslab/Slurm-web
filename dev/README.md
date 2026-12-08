@@ -375,7 +375,8 @@ def nodes_hovering(shot: Shot) -> bytes:
 `render` writes the image in `assets/screenshots/raw/screenshot_<name>.png`. Options
 of `@scene`: `identity` (`admin`, `restricted` or `LOGGED_OUT`), `viewport`,
 `scale` (device scale factor, 2 for HiDPI), `mobile`, `dark`, `patches`,
-`sequences` and `params` to declare variants (ex: `params={"scheme": ["light", "dark"]}` with
+`storage` (entries set in frontend local storage, ex: user settings such as
+`{"showNodeNames": False}`), `sequences` and `params` to declare variants (ex: `params={"scheme": ["light", "dark"]}` with
 name `dashboard_{scheme}`).
 
 Main `Shot` methods:
@@ -398,7 +399,8 @@ Main `Shot` methods:
 - `page`: Playwright page for anything else.
 
 Patches (`dev/lib/shots/patches.py`) modify backend responses served to the
-page, without changing the dataset: `node_state()`, `config()`,
+page, without changing the dataset: `node_state()` (also releases the CPUs of
+nodes set neither allocated nor mixed), `config()`,
 `branding(theme)`, `login_message(markdown)`, `no_login_message()`,
 `fake_history(cluster, metric, period, keep)`, `fake_job_metrics(cluster)`,
 `fake_job_metrics_summary(cluster)` and `json_patch()` for other cases. The
