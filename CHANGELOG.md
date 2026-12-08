@@ -177,6 +177,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     jobs by resources.
   - Update dependencies to fix:
     - cross-spawn: CVE-2026-137197, CVE-2026-137198, CVE-2026-137199
+    - glob: CVE-2026-118773
+    - minimatch: CVE-2026-118764, CVE-2026-140006
 - gateway: Report LDAP errors in `/api/users` responses, for example when the
   LDAP server size limit is exceeded, instead of a generic internal server error
   (#794).
