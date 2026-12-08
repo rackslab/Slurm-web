@@ -512,7 +512,7 @@ the default value only.
 
 
 
-*Default:* `7.0.0`
+*Default:* `8.0.0`
 
 |-
 

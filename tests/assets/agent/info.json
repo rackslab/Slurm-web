@@ -13,5 +13,5 @@
   "slurmdbd": {
     "jobs_max_hours": 168
   },
-  "version": "7.1.0"
+  "version": "8.0.0"
 }

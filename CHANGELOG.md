@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [unreleased]
+## [8.0.0] - 2026-12-08
 
 ### Added
 - Add support for Slurm REST API v0.0.46 provided by Slurm 26.11+ (#781).
@@ -115,6 +115,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Bump minimal required version of RFL.authentication to 1.11.0 for paged
     LDAP search support (#795).
 - conf:
+  - Bump default value of `[agents]` > `version` gateway setting to _8.0.0_.
   - Bump default value of `[agents]` > `racksdb_version` gateway setting to
     _0.8.0_ (#289).
   - Add `job_state` and `state_reason` in default `[filters]` > `ctldjob` agent
@@ -1089,7 +1090,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [3.0.0] - 2024-05-13
 
-[unreleased]: https://github.com/rackslab/Slurm-web/compare/v7.1.0...HEAD
+[unreleased]: https://github.com/rackslab/Slurm-web/compare/v8.0.0...HEAD
+[8.0.0]: https://github.com/rackslab/Slurm-web/releases/tag/v8.0.0
 [7.1.0]: https://github.com/rackslab/Slurm-web/releases/tag/v7.1.0
 [7.0.0]: https://github.com/rackslab/Slurm-web/releases/tag/v7.0.0
 [6.1.0]: https://github.com/rackslab/Slurm-web/releases/tag/v6.1.0

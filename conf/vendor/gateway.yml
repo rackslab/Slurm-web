@@ -226,7 +226,7 @@ agents:
     ex: /path/to/certificate.pem
   version:
     type: str
-    default: 7.0.0
+    default: 8.0.0
     doc: |
       Minimal support version of Slurm-web agent API
 
