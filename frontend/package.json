@@ -53,7 +53,7 @@
     "prettier-plugin-tailwindcss": "^0.8.0",
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3",
-    "vite": "^8.3.5",
+    "vite": "^8.4.4",
     "vitest": "^4.1.11",
     "vue-router-mock": "^2.0.2",
     "vue-tsc": "^3.3.2"
