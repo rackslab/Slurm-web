@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - front: Update dependencies to fix:
   - vite: CVE-2026-140097
   - postcss-selector-parser: CVE-2026-144684
+  - axios: CVE-2026-139876
 
 ## [8.0.0] - 2026-12-08
 
