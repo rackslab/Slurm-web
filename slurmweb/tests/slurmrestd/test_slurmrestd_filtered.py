@@ -88,6 +88,40 @@ class TestSlurmrestdFiltered(TestSlurmrestdBase):
         self.assertNotIn("job_state", job)
         self.assertNotIn("state_reason", job)
 
+    def test_job_comments_from_slurmctld(self):
+        # slurmdbd has no job comment until the job ends; the comments of a job
+        # known to slurmctld come from slurmctld, in the slurmdbd shape.
+        acct = [
+            {
+                "job_id": 182,
+                "time": {"submission": 1000, "end": 0},
+                "comment": {"administrator": "", "job": "", "system": ""},
+            }
+        ]
+        ctld = [
+            {
+                "job_id": 182,
+                "comment": "IAM row e",
+                "admin_comment": "",
+                "system_comment": "requeued",
+            }
+        ]
+
+        def fake_request(component, endpoint, key, ignore_notfound=False, params=None):
+            if component == "slurmdb":
+                return acct
+            return ctld
+
+        with mock.patch.object(self.slurmrestd, "_request", side_effect=fake_request):
+            job = self.slurmrestd.job(182)
+
+        self.assertEqual(
+            job["comment"],
+            {"administrator": "", "job": "IAM row e", "system": "requeued"},
+        )
+        for key in ("admin_comment", "system_comment"):
+            self.assertNotIn(key, job)
+
     def test_job_requeued_previous_runs(self):
         # A requeued job is several slurmdbd rows. Detail returns the run with the
         # greatest time.submission at top-level, even when that row is not first,
