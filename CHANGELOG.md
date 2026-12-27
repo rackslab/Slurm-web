@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [unreleased]
 
 ### Fixed
+- agent: Return the comments of pending and running jobs reported by
+  slurmctld in individual job responses. slurmdbd records the job comment
+  in the job completion record only, so the job details page showed no
+  comment for active jobs.
 - front: Update dependencies to fix:
   - vite: CVE-2026-140097
   - postcss-selector-parser: CVE-2026-144684
