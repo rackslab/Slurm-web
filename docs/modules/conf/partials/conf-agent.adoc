@@ -507,9 +507,13 @@ unique job, all other fields are filtered out.
 
 * `accrue_time`
 
+* `admin_comment`
+
 * `batch_flag`
 
 * `command`
+
+* `comment`
 
 * `cpus`
 
@@ -536,6 +540,8 @@ unique job, all other fields are filtered out.
 * `stdin_expanded`
 
 * `stdout_expanded`
+
+* `system_comment`
 
 * `tasks`
 
