@@ -251,8 +251,10 @@ filters:
     content: str
     default:
     - accrue_time
+    - admin_comment
     - batch_flag
     - command
+    - comment
     - cpus
     - current_working_directory
     - gres_detail
@@ -266,6 +268,7 @@ filters:
     - stderr_expanded
     - stdin_expanded
     - stdout_expanded
+    - system_comment
     - tasks
     - tres_per_job
     - tres_per_node
