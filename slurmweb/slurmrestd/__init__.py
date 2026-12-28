@@ -758,6 +758,19 @@ class SlurmrestdFiltered(SlurmrestdAdapter):
                 "current": ctldjob.pop("job_state"),
                 "reason": ctldjob.pop("state_reason"),
             }
+        # slurmdbd records the job comment only when the job ends (and only with
+        # AccountingStoreFlags=job_comment), so a job still known to slurmctld takes
+        # its comments from slurmctld, in the slurmdbd shape the frontend reads.
+        comment = dict(result.get("comment") or {})
+        for ctld_key, key in (
+            ("comment", "job"),
+            ("admin_comment", "administrator"),
+            ("system_comment", "system"),
+        ):
+            if ctld_key in ctldjob:
+                comment[key] = ctldjob.pop(ctld_key)
+        if comment:
+            result["comment"] = comment
         result.update(ctldjob)
         return result
 
